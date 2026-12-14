@@ -1,0 +1,253 @@
+---
+import Base from '../layouts/Base.astro';
+import DriverBar from '../components/DriverBar.astro';
+import type { Lang } from '../schema/i18n';
+import { DRIVERS, KINDS, PHASES, RINGS, SCALES, VERIFICATION } from '../schema';
+import { L, RING_ORDER } from '../lib/labels';
+import { getMethods, repoSummary, daysSince } from '../lib/content';
+import { driverScore } from '../lib/driver';
+import { href, fmtDate, fmtNum } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = L(lang);
+const ja = lang === 'ja';
+const methods = await getMethods(lang);
+const arr = (v: unknown) => (Array.isArray(v) ? v : []);
+
+const rows = methods.map((m) => {
+  const d = m.data;
+  const repo = repoSummary(d.repos);
+  return {
+    m,
+    repo,
+    attrs: {
+      'data-kind': d.kind,
+      'data-ring': d.radar?.ring ?? 'none',
+      'data-initiation': String(d.driving.initiation.value),
+      'data-decision': String(d.driving.decision.value),
+      'data-scale': arr(d.teamScale.value).join(' '),
+      'data-phase': arr(d.lifecycle.value).join(' '),
+      'data-verify': arr(d.verification.value).join(' '),
+      'data-s-name': d.name.toLowerCase(),
+      'data-s-ring': String(d.radar ? RING_ORDER[d.radar.ring] : 9),
+      'data-s-driver': String(driverScore(d) ?? 0.5),
+      'data-s-stars': String(repo?.stars ?? -1),
+      'data-s-trend': String(repo?.delta30 ?? -1),
+      'data-s-push': repo ? String(-new Date(repo.pushedAt).getTime()) : '0',
+      'data-s-first': d.origin.firstSeen.value === 'unknown' ? '9999' : String(d.origin.firstSeen.value),
+    },
+  };
+});
+
+const groups = [
+  ['kind', t.ui.kind, KINDS.map((k) => [k, t.kind[k]])],
+  ['ring', t.ui.ring, [...RINGS.map((r) => [r, t.ring[r]]), ['none', ja ? '推奨度なし' : 'Not rated']]],
+  ['initiation', t.axes.initiation[0], DRIVERS.map((k) => [k, t.driver[k]])],
+  ['decision', t.axes.decision[0], DRIVERS.map((k) => [k, t.driver[k]])],
+  ['scale', t.axes.teamScale[0], SCALES.map((k) => [k, t.scale[k]])],
+  ['phase', t.axes.lifecycle[0], PHASES.map((k) => [k, t.phase[k]])],
+  ['verify', t.axes.verification[0], VERIFICATION.map((k) => [k, t.verify[k]])],
+] as const;
+
+const sorts = [
+  ['name', t.ui.name],
+  ['ring', t.ui.ring],
+  ['driver', t.ui.driver],
+  ['stars', t.ui.stars],
+  ['trend', t.ui.trend30],
+  ['push', t.ui.lastPush],
+  ['first', t.ui.firstSeen],
+] as const;
+---
+
+<Base lang={lang} title={t.ui.nav.methods} wide>
+  <h1>{t.ui.nav.methods}</h1>
+  <p class="measure mt-3">
+    {
+      ja
+        ? '比較軸で絞り込み、並べ替えられる。同じ軸の中で複数選ぶと「どれか」、軸をまたぐと「すべて」に当てはまるものが残る。'
+        : 'Narrow the list by any axis and sort it. Several choices within one axis match any of them; choices across axes must all match.'
+    }
+  </p>
+
+  <form id="filters" class="mt-6 space-y-2" aria-label={t.ui.filter}>
+    {
+      groups.map(([key, label, opts]) => (
+        <fieldset class="flex flex-wrap items-baseline gap-2">
+          <legend class="mr-1 w-full text-[0.85rem] muted sm:w-40 sm:float-left">{label}</legend>
+          {opts.map(([v, l]) => (
+            <button type="button" class="chip" aria-pressed="false" data-group={key} data-value={v}>
+              {l}
+            </button>
+          ))}
+        </fieldset>
+      ))
+    }
+    <div class="flex flex-wrap items-center gap-4 pt-3">
+      <label class="text-[0.9rem]"
+        >{t.ui.sort}
+        <select id="sort" class="ml-2 rounded border border-[var(--line)] bg-[var(--paper)] px-2 py-1">
+          {sorts.map(([v, l]) => <option value={v}>{l}</option>)}
+        </select>
+      </label>
+      <button type="button" id="clear" class="text-[0.9rem] underline">{t.ui.clear}</button>
+      <output id="count" class="muted text-[0.9rem]" data-tpl-en="{n} of {total} methods" data-tpl-ja="{total} 件中 {n} 件"
+        >{t.ui.showing(rows.length, rows.length)}</output
+      >
+    </div>
+  </form>
+
+  <div class="mt-6 overflow-x-auto">
+    <table class="data min-w-[900px]">
+      <thead>
+        <tr>
+          <th scope="col">{t.ui.name}</th>
+          <th scope="col" class="w-[180px]">{t.ui.driver}</th>
+          <th scope="col">{t.ui.ring}</th>
+          <th scope="col">{t.axes.lifecycle[0]}</th>
+          <th scope="col">{t.axes.teamScale[0]}</th>
+          <th scope="col">{t.ui.stars}</th>
+          <th scope="col">{t.ui.lastPush}</th>
+          <th scope="col">{t.ui.firstSeen}</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        {
+          rows.map(({ m, repo, attrs }) => {
+            const d = m.data;
+            const phases = arr(d.lifecycle.value);
+            return (
+              <tr {...attrs}>
+                <td>
+                  <a href={href(lang, `methods/${m.id}/`)} class="font-bold">
+                    {d.name}
+                  </a>
+                  <div class="muted small">{t.kind[d.kind]}</div>
+                  <div class="mt-1 max-w-[34ch] small">{d.summary}</div>
+                </td>
+                <td>
+                  <DriverBar m={d} lang={lang} class="mt-2" />
+                  <div class="mt-2 small muted">
+                    {t.driver[d.driving.initiation.value as 'human'] ?? t.ui.unknown}
+                    {ja ? ' が開始 / ' : ' starts, '}
+                    {t.driver[d.driving.decision.value as 'human'] ?? t.ui.unknown}
+                    {ja ? ' が決定' : ' decides'}
+                  </div>
+                </td>
+                <td>
+                  {d.radar ? <span class:list={['ring-tag', `ring-${d.radar.ring}`]}>{t.ring[d.radar.ring]}</span> : <span class="muted small">{t.ui.notRated}</span>}
+                </td>
+                <td>
+                  {phases.length ? (
+                    <span class="flex gap-[3px]" role="img" aria-label={phases.map((p) => t.phase[p]).join(', ')} title={phases.map((p) => t.phase[p]).join(', ')}>
+                      {PHASES.map((p) => (
+                        <span class="inline-block h-3 w-3 rounded-[2px]" style={phases.includes(p) ? 'background:var(--ink)' : 'border:1px solid var(--line)'} />
+                      ))}
+                    </span>
+                  ) : (
+                    <span class="muted small">{t.ui.unknown}</span>
+                  )}
+                </td>
+                <td class="small">{Array.isArray(d.teamScale.value) ? d.teamScale.value.map((s) => t.scale[s]).join(ja ? '、' : ', ') : t.ui.unknown}</td>
+                <td class="small whitespace-nowrap">
+                  {repo ? (
+                    <>
+                      {fmtNum(repo.stars, lang)}
+                      {repo.delta30 !== null && <div class="muted">{(repo.delta30 >= 0 ? '+' : '') + fmtNum(repo.delta30, lang)}</div>}
+                    </>
+                  ) : (
+                    <span class="muted">-</span>
+                  )}
+                </td>
+                <td class="small whitespace-nowrap">
+                  {repo ? (ja ? `${daysSince(repo.pushedAt)} 日前` : `${daysSince(repo.pushedAt)} days ago`) : <span class="muted">-</span>}
+                </td>
+                <td class="small whitespace-nowrap">
+                  {d.origin.firstSeen.value === 'unknown' ? <span class="muted">{t.ui.unknown}</span> : fmtDate(String(d.origin.firstSeen.value), lang)}
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-3 small muted">
+    {ja ? '工程の欄は左から 要件・設計・実装・テスト・レビュー・デプロイ・運用。' : 'Lifecycle squares, left to right: requirements, design, implementation, testing, review, deploy, operations.'}
+  </p>
+</Base>
+
+<script>
+  const form = document.getElementById('filters')!;
+  const tbody = document.getElementById('rows')!;
+  const rows = [...tbody.querySelectorAll<HTMLTableRowElement>('tr')];
+  const sort = document.getElementById('sort') as HTMLSelectElement;
+  const count = document.getElementById('count')!;
+  const lang = document.documentElement.lang;
+  const tpl = count.dataset[lang === 'ja' ? 'tplJa' : 'tplEn']!;
+
+  function state() {
+    const sel: Record<string, string[]> = {};
+    form.querySelectorAll<HTMLButtonElement>('button[aria-pressed="true"]').forEach((b) => {
+      (sel[b.dataset.group!] ??= []).push(b.dataset.value!);
+    });
+    return sel;
+  }
+
+  function apply() {
+    const sel = state();
+    let n = 0;
+    for (const r of rows) {
+      const ok = Object.entries(sel).every(([g, vals]) => {
+        const have = (r.dataset[g] ?? '').split(' ');
+        return vals.some((v) => have.includes(v));
+      });
+      r.hidden = !ok;
+      if (ok) n++;
+    }
+    const key = sort.value;
+    const k = `s${key[0].toUpperCase()}${key.slice(1)}` as keyof DOMStringMap;
+    const desc = key === 'stars' || key === 'trend';
+    const sorted = [...rows].sort((a, b) => {
+      const x = a.dataset[k]!;
+      const y = b.dataset[k]!;
+      const nx = Number(x);
+      const ny = Number(y);
+      const c = Number.isNaN(nx) || Number.isNaN(ny) ? x.localeCompare(y) : nx - ny;
+      return desc ? -c : c;
+    });
+    sorted.forEach((r) => tbody.appendChild(r));
+    count.textContent = tpl.replace('{n}', String(n)).replace('{total}', String(rows.length));
+    const params = new URLSearchParams();
+    for (const [g, v] of Object.entries(sel)) params.set(g, v.join(','));
+    if (key !== 'name') params.set('sort', key);
+    history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
+  }
+
+  form.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-group]');
+    if (!b) return;
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+    apply();
+  });
+  sort.addEventListener('change', apply);
+  document.getElementById('clear')!.addEventListener('click', () => {
+    form.querySelectorAll('button[aria-pressed="true"]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    sort.value = 'name';
+    apply();
+  });
+
+  // restore from the URL so filtered views can be shared
+  const q = new URLSearchParams(location.search);
+  q.forEach((v, g) => {
+    if (g === 'sort') sort.value = v;
+    else
+      v.split(',').forEach((val) =>
+        form.querySelector(`button[data-group="${g}"][data-value="${val}"]`)?.setAttribute('aria-pressed', 'true'),
+      );
+  });
+  apply();
+</script>

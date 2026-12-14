@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import MethodDetail from '../../views/MethodDetail.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('methods')).map((m) => ({ params: { id: m.id } }));
+}
+const { id } = Astro.params;
+---
+
+<MethodDetail lang="en" id={id!} />
