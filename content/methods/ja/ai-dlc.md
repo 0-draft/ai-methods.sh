@@ -45,7 +45,7 @@ novelty:
     - Amazon の Working Backwards (PRFAQ)
     - ADR とステージゲート型の承認
 radar:
-  rationale: 承認ゲートと監査の作り込みは他の手法より厚い。ただし v0.1 から v2 で構造が丸ごと変わり、今も preview がほぼ毎日出ている。効果を裏付けるのも AWS 自身の記述だけで、第三者の評価はまだない。今は仕組みを理解しておく段階である。
+  rationale: 承認ゲートと監査の作り込みは他の手法より厚い。ただし v0.1 から v2 で構造が丸ごと変わり、今も preview がほぼ毎日出ている。効果の報告は AWS の記事と採用企業自身の投稿 (ConnectiveRx、Benevity) で、どれも数字の測り方を書いていない。今は仕組みを理解しておく段階である。
   history:
     - note: 初回掲載
 relations:
@@ -76,6 +76,18 @@ events:
   - label: GitHub Release v0.1.0 (ルールファイル版)
   - label: GitHub Release v1.0.0
   - label: v2.12.0 (5 フェーズ・33 ステージ・14 エージェント)
+adoption:
+  - what: "AWS と段階的に AI-DLC を導入した。小さなチームが Kiro で bolt を回すところから始め、11 チームが参加する 2 日間の全社ハッカソンを開いた。"
+    outcome: "「68-87% effort reduction per use case」、約 180 時間の作業が約 24 時間で済んだと報告している。"
+  - what: "2025 年 12 月に AI-DLC の検討を始め、2026 年 4 月までに開発組織の半分を移行し、6 月に開発組織全体を移す計画だとしている。"
+    outcome: "最も成果の出たチームは従来のスプリントの「roughly six times the normalized velocity」に達したという。ベロシティの測り方は書かれていない。"
+  - what: "データサイエンスのチームが、AWS Summit Seoul 2026 の AI-DLC チャレンジの受賞作として、社内のコラボレーションマッチング基盤を AI-DLC で作った。"
+    outcome: "要件定義から開発まで約 6 時間で終えた (「약 6시간 만에 완료할 수 있었다」)。チャレンジでの試作で、全社展開ではない。"
+    org: "現代海上火災保険"
+  - what: "AI アーキテクトのチームが、同じ AWS Summit Seoul のチャレンジで、最大 200 ページの RFP から要件・リスク・WBS・要員計画を作るツールを作った。"
+  - what: "4 人が AWS の AI-DLC Unicorn Gym に参加したあと、PdM 7 人とエンジニア 26 人の計 33 人、7 チームで 2 日間の社内 AI-DLC ワークショップを開いた。"
+    outcome: "報告されているのは参加者アンケート (5 段階で総合 4.12) だけで、開発の成果は書かれていない。"
+    org: "カンリー"
 ---
 
 ## 一言でいうと

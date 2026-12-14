@@ -71,6 +71,14 @@ events:
   - label: v6 初の安定版 6.0.1
   - label: v7.0.0 (Agent Skills ベースで作り直し)
   - label: Thoughtworks Radar Vol.35 が documentation sprawl の例に挙げる
+adoption:
+  - what: "BMAD の作者が Extend に勤めており、BMAD を枠組みにした AI SDLC への転換を率いている。手でコードを打たない 2 週間のスプリントも行った。話し手が手法の作者である点に注意。"
+    outcome: "定性的な評価のみ (「has spread across the organization」)。"
+  - what: "小さなソフトウェア会社が、固定価格の仕様作成工程で BMAD を使い、顧客案件のブリーフと PRD を作っている。"
+    outcome: "匿名化したある顧客の例で「Nine contradictions had become decision points for the client before day one of development」。"
+  - what: "BMAD は「one of several tools driving SDD inside Nearform」だとしている。案件や規模は書かれていない。"
+  - what: "IT サービス企業が、BMAD を自社の開発チームの土台にしていると書いている。自社サービスの宣伝ページである。"
+    outcome: "自社製品が「went from concept to production in 90 days」と主張するが、裏付けは示していない。"
 ---
 
 ## 一言でいうと

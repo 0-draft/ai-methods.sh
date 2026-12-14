@@ -54,6 +54,26 @@ sources:
     title: "Thoughtworks Technology Radar Vol.35 (2026-11): AI-driven documentation sprawl"
     kind: secondary
     checked: 2026-12-14
+  - id: adopt-extend
+    url: https://techleadjournal.dev/episodes/255/
+    title: "#255 Stop Vibe Coding: Spec-Driven Development with The BMad Method (Tech Lead Journal)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-razoyo
+    url: https://www.razoyo.com/posts/2026/12/04/what-is-the-bmad-method/
+    title: "What Is the BMAD Method? A Buyer's Guide (Razoyo)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-nearform
+    url: https://nearform.com/insights/beyond-the-code-a-candid-chat-with-bmad-creator-brian-madison/
+    title: "Beyond the code: A candid chat with BMad creator, Brian Madison (Nearform)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-charter
+    url: https://www.charterglobal.com/bmad-method-ai-driven-software-development/
+    title: "What is the BMAD Method? (Charter Global)"
+    kind: primary
+    checked: 2026-12-15
 driving:
   initiation:
     value: mixed
@@ -173,6 +193,30 @@ tryIt:
     - "Tell the `bmad` agent what you want to build and follow the next steps it proposes (Clarify → Plan → Build and verify)"
     - Use the fast lane (bmad-build) for a small change to see how it differs from the heavy flow
     - Read the ticket tree and story files left in _bmad-output/
+adoption:
+  - org: "Extend"
+    date: 2026-04-20
+    what: "BMAD's creator works at Extend and leads its AI SDLC transformation using BMAD, including a two-week sprint with no hand-typed code. Conflict of interest: the speaker is the method's author."
+    outcome: "Qualitative only: it \"has spread across the organization\"."
+    evidence: vendor
+    src: [adopt-extend]
+  - org: "Razoyo"
+    date: 2026-12-04
+    what: "A small software firm uses BMAD in its fixed-price spec step to produce a brief and PRD for client projects."
+    outcome: "On one anonymized client: \"Nine contradictions had become decision points for the client before day one of development\"."
+    evidence: self
+    src: [adopt-razoyo]
+  - org: "Nearform"
+    date: 2026-06-03
+    what: "Says BMAD is \"one of several tools driving SDD inside Nearform\". No project or scope is given."
+    evidence: self
+    src: [adopt-nearform]
+  - org: "Charter Global"
+    date: 2026-06-29
+    what: "An IT services firm says BMAD is the basis of its delivery teams. The page markets its own services."
+    outcome: "Claims its own product \"went from concept to production in 90 days\", without supporting detail."
+    evidence: self
+    src: [adopt-charter]
 repos: [bmad-code-org/BMAD-METHOD]
 events:
   - date: 2025-04-13
@@ -193,7 +237,7 @@ events:
   - date: 2026-11
     label: Thoughtworks Radar Vol.35 cites it as an example of documentation sprawl
     src: [tw-vol35]
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 ## In one line

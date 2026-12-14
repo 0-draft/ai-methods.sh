@@ -64,6 +64,36 @@ sources:
     title: "Thoughtworks Technology Radar Vol.35 (2026-11): AI-driven documentation sprawl"
     kind: secondary
     checked: 2026-12-14
+  - id: adopt-tabcorp
+    url: https://aws.amazon.com/solutions/case-studies/tabcorp-kiro-case-study/
+    title: "Tabcorp accelerates AI-assisted software development with Kiro (AWS customer story)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-rehrig
+    url: https://kiro.dev/case-studies/rehrig-pacific/
+    title: "Rehrig Pacific compressed software development from three years to seven weeks (Kiro case study)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-nissan
+    url: https://kiro.dev/case-studies/nissan/
+    title: "Nissan scaled AI-native engineering from pilot to 34 use cases in months (Kiro case study)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-smugmug
+    url: https://kiro.dev/case-studies/smugmug/
+    title: "SmugMug modernizes a 20-year-old photo platform with a lean team using Kiro (Kiro case study)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-fixer
+    url: https://tech-blog.cloud-config.jp/2026-05-21-spec-kit-develop-1
+    title: "Spec Kitを用いたチーム開発記録 part 1 (cloud.config Tech Blog, FIXER)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-tw-speckit
+    url: https://www.thoughtworks.com/radar/languages-and-frameworks/github-spec-kit
+    title: "GitHub Spec Kit (Thoughtworks Technology Radar Vol.35, Assess)"
+    kind: primary
+    checked: 2026-12-15
 driving:
   initiation:
     value: human
@@ -183,6 +213,42 @@ tryIt:
     - Run the commands one at a time in the order constitution → specify → plan → tasks → implement, and read the output each time
     - "Read the spec.md / plan.md / tasks.md left in `specs/` the way you would read code in a normal review"
     - Ask the agent for the same feature without a spec and compare how much rework each needs
+adoption:
+  - org: "Tabcorp"
+    date: 2026
+    what: "Used Kiro's spec mode (feature specs, steering files, hooks) to rebuild its retail wagering terminal software, including a Node.js upgrade across 39 microservices. Over 280 users."
+    outcome: "The COO is quoted: \"We've seen productivity gains of 2-3x and reduced feature delivery times by around 50%.\""
+    evidence: vendor
+    src: [adopt-tabcorp]
+  - org: "Rehrig Pacific"
+    date: 2026
+    what: "A 35-person development team moved production work to Kiro's spec workflow, using 84 spec files in place of Jira stories for one MVP and covering about half of active projects."
+    outcome: "The VP of Technology is quoted: \"We have so far delivered work that we expected to take roughly 3 years in the last 7 weeks with a single developer\"."
+    evidence: vendor
+    src: [adopt-rehrig]
+  - org: "Nissan Technical Center North America"
+    date: 2026
+    what: "Piloted Kiro with 70 users across 11 engineering functions. Engineers write a structured .feature spec and Kiro generates the code and tests."
+    outcome: "Claims \"1,500+\" hours saved a year and \"$1M+\" in business value from the first rollout, over 34 documented use cases."
+    evidence: vendor
+    src: [adopt-nissan]
+  - org: "SmugMug"
+    date: 2026
+    what: "A small team adopted Kiro's spec model, which requires requirements, design and tasks before code, to modernize a 20-year-old photo platform including Flickr's fraud mitigation."
+    evidence: vendor
+    src: [adopt-smugmug]
+  - org: "FIXER"
+    date: 2026-05-21
+    what: "A Scrum team on client work adopted spec-kit to cut rework and raise test coverage. It was the team's first use."
+    outcome: "More backlog items fit in a sprint and there was almost no rework, though velocity in the first sprint was lower than expected (\"手戻りはほとんど発生していません\")."
+    evidence: self
+    src: [adopt-fixer]
+  - org: "Thoughtworks"
+    date: 2026-04-15
+    what: "Several Thoughtworks teams are experimenting with spec-kit, mostly on brownfield codebases. This is experimentation, rated Assess."
+    outcome: "Qualitative only: it \"helped surface issues earlier\", with \"unnecessary defensive checks and overly verbose markdown outputs\" as rough edges."
+    evidence: self
+    src: [adopt-tw-speckit]
 repos: [github/spec-kit]
 events:
   - date: 2004
@@ -215,7 +281,7 @@ events:
   - date: 2026-12-09
     label: spec-kit v1.5.0
     src: [releases]
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 ## In one line

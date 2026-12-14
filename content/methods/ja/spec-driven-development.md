@@ -76,6 +76,19 @@ events:
   - label: spec-kit 1.0.0
   - label: Thoughtworks Radar Vol.35 が AI-driven documentation sprawl を Caution に
   - label: spec-kit v1.5.0
+adoption:
+  - what: "Kiro の spec モード (機能仕様、steering ファイル、hooks) で店舗の投票端末ソフトウェアを作り直した。39 のマイクロサービスの Node.js 更新も含む。利用者は 280 人超。"
+    outcome: "COO の発言として「We've seen productivity gains of 2-3x and reduced feature delivery times by around 50%.」を載せている。"
+  - what: "35 人の開発チームが本番の作業を Kiro の spec の流れに移した。ある MVP では Jira のストーリーの代わりに 84 の spec ファイルを使い、進行中の案件の約半分に適用した。"
+    outcome: "技術担当 VP の発言として「We have so far delivered work that we expected to take roughly 3 years in the last 7 weeks with a single developer」を載せている。"
+  - what: "11 の技術部門の 70 人で Kiro を試験導入した。エンジニアが構造化した .feature の仕様を書き、Kiro がコードとテストを生成する。"
+    outcome: "年間「1,500+」時間の削減と、初期展開での「$1M+」の事業価値を、記録された 34 件の用途から主張している。"
+    org: "Nissan Technical Center North America"
+  - what: "小さなチームが、コードの前に要件・設計・タスクを書かせる Kiro の spec の流れを採り入れ、Flickr の不正対策を含む 20 年もののフォト基盤を刷新した。"
+  - what: "受託開発のスクラムチームが、手戻りを減らしテストの網羅性を上げるために spec-kit を導入した。チームとして初めての利用。"
+    outcome: "「スプリント内で消化できるPBIの量は増えた」「手戻りはほとんど発生していません」。一方で「最初のスプリントは想定よりベロシティが伸びませんでした」。"
+  - what: "Thoughtworks の複数のチームが、主に既存コードベースで spec-kit を試している。評価は Assess で、試行の段階。"
+    outcome: "定性的な評価のみ。「helped surface issues earlier」とする一方、「unnecessary defensive checks and overly verbose markdown outputs」を難点に挙げる。"
 ---
 
 ## 一言でいうと

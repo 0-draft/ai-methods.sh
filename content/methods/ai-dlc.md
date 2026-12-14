@@ -49,6 +49,26 @@ sources:
     title: aidlc-workflows releases
     kind: primary
     checked: 2026-12-14
+  - id: adopt-connectiverx
+    url: https://aws.amazon.com/blogs/publicsector/how-connectiverx-accelerated-innovation-with-ai-dlc/
+    title: "How ConnectiveRx Accelerated Innovation with AI-DLC (AWS Public Sector Blog, co-written with ConnectiveRx)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-benevity
+    url: https://benevity.com/blog/ai-dlc-software-development-agile-unleashed
+    title: "Agile was the last revolution: AI-DLC is the next one (Benevity blog)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-zdnet-kr
+    url: https://zdnet.co.kr/view/?no=20260716115241
+    title: "[현장] \"개발 방식이 달라졌다\"…현대해상·LG유플러스·SK AX가 써본 'AI-DLC' (ZDNet Korea)"
+    kind: secondary
+    checked: 2026-12-15
+  - id: adopt-kanly
+    url: https://note.com/canly/n/n85ba9c85de57
+    title: "AI-DLC workshop for 33 PdMs and engineers (Kanly official note)"
+    kind: primary
+    checked: 2026-12-15
 driving:
   initiation:
     value: mixed
@@ -122,7 +142,7 @@ novelty:
   src: [paper]
 radar:
   ring: assess
-  rationale: The approval gates and audit trail are more developed than in the other methods here. But the structure was replaced wholesale between v0.1 and v2, and previews still ship almost daily. The only evidence for its effect is AWS's own writing, with no third-party evaluation yet. Worth understanding how it works for now.
+  rationale: The approval gates and audit trail are more developed than in the other methods here. But the structure was replaced wholesale between v0.1 and v2, and previews still ship almost daily. Reported results come from AWS write-ups and adopters' own posts (ConnectiveRx, Benevity), and none of them say how the numbers were measured. Worth understanding how it works for now.
   history:
     - date: 2026-12-14
       ring: assess
@@ -177,6 +197,36 @@ tryIt:
     - "Start Claude Code and pass a one-line Intent, such as `/aidlc Build a REST API for inventory management`"
     - Answer the AI's questions, and approve or send back each stage when it ends
     - Read the outputs under intents/ and the audit log to see where a human made the call
+adoption:
+  - org: "ConnectiveRx"
+    date: 2026-09-20
+    what: "Rolled AI-DLC out in phases with AWS, starting with small teams running bolt sessions in Kiro, then ran a two-day company-wide hackathon with 11 teams."
+    outcome: "Reported \"68-87% effort reduction per use case\" and work of \"approximately 180 hours\" done in \"approximately 24 hours\"."
+    evidence: vendor
+    src: [adopt-connectiverx]
+  - org: "Benevity"
+    date: 2026-05-22
+    what: "Started exploring AI-DLC in December 2025, moved half of engineering to it by April 2026, and planned to move the whole development organization in June 2026."
+    outcome: "The best team reached \"roughly six times the normalized velocity of a comparable traditional sprint\". How velocity was measured is not given."
+    evidence: self
+    src: [adopt-benevity]
+  - org: "Hyundai Marine & Fire Insurance"
+    date: 2026-07-16
+    what: "A data science team built an internal collaboration-matching platform with AI-DLC as a winning entry in the AWS Summit Seoul 2026 AI-DLC challenge."
+    outcome: "Requirements through development took about six hours (\"약 6시간 만에 완료할 수 있었다\"). A challenge entry, not an organization-wide rollout."
+    evidence: independent
+    src: [adopt-zdnet-kr]
+  - org: "SK AX"
+    date: 2026-07-16
+    what: "An AI architect team built a tool that turns RFPs of up to 200 pages into requirements, risks, a WBS and a staffing plan, in the same AWS Summit Seoul challenge."
+    evidence: independent
+    src: [adopt-zdnet-kr]
+  - org: "Kanly"
+    date: 2026-05-15
+    what: "After four staff attended AWS's AI-DLC Unicorn Gym, ran a two-day internal AI-DLC workshop for 33 people (7 PdMs, 26 engineers) in 7 teams."
+    outcome: "Only a participant survey is reported (4.12 out of 5 overall). No delivery result."
+    evidence: self
+    src: [adopt-kanly]
 repos: [awslabs/aidlc-workflows]
 events:
   - date: 2025-07-24
@@ -200,7 +250,7 @@ events:
   - date: 2026-12-09
     label: v2.12.0 (5 phases, 33 stages, 14 agents)
     src: [releases, glossary]
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 ## In one line
