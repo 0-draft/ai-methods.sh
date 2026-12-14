@@ -1,0 +1,33 @@
+name: Propose a method
+description: Suggest an AI-driven development method, practice or toolkit to add.
+title: "Method: "
+labels: [new-method]
+body:
+  - type: markdown
+    attributes:
+      value: Entries need a primary source and a concrete procedure, set of artifacts or roles. The full criteria are in the README under "What gets listed".
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary sources
+      description: The proposer's own writing, official repository or documentation.
+    validations:
+      required: true
+  - type: textarea
+    id: procedure
+    attributes:
+      label: What it makes people do
+      description: The steps, files or roles it defines. Who approves what, if you know.
+    validations:
+      required: true
+  - type: textarea
+    id: overlap
+    attributes:
+      label: Overlap with listed methods
+      description: Which listed methods or older practices it resembles, and how it differs.

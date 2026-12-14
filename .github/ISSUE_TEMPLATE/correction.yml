@@ -1,0 +1,33 @@
+name: Correction
+description: A value on the site is wrong, outdated or missing a source.
+title: "Correction: "
+labels: [correction]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: URL of the page, or the file under content/.
+      placeholder: https://0-draft.github.io/ai-methods.sh/methods/ai-dlc/
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: Quote the value as it appears now.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: A link to the primary source (the proposer's own docs, repository or release notes) and the date you read it.
+    validations:
+      required: true

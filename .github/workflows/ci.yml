@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  content:
+    name: Content and README
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Validate content (schema, sources, translations, templates)
+        run: npm run validate
+      - name: Markdown lint
+        run: npm run lint:md
+      - name: Map image and README tables are up to date
+        run: |
+          npm run export:map
+          if ! git diff --exit-code -- docs/map.svg README.md README.ja.md; then
+            echo "::error::Run 'npm run export:map' and commit the result."
+            exit 1
+          fi
+
+  site:
+    name: Type check, build, internal links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: astro check
+        run: npm run check
+      - name: Build
+        run: npm run build
+      - name: Internal links in dist/
+        run: npm run check:links

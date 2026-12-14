@@ -1,0 +1,123 @@
+# Every Monday: refresh GitHub stats, regenerate the README tables, redeploy,
+# check every source URL, and open the weekly catch-up issue.
+name: Weekly
+
+on:
+  schedule:
+    - cron: '17 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Repo stats
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    outputs:
+      summary: ${{ steps.sync.outputs.summary }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - id: sync
+        name: Sync repo stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SYNC_SUMMARY: ${{ runner.temp }}/summary.md
+        run: |
+          npm run sync:repos
+          cat "$SYNC_SUMMARY" >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo 'summary<<EOF_SUMMARY'
+            cat "$SYNC_SUMMARY"
+            echo 'EOF_SUMMARY'
+          } >> "$GITHUB_OUTPUT"
+      - run: npm run export:map
+      - run: npm run validate
+      - name: Commit and redeploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git add content/data/repo-stats.json docs/map.svg README.md README.ja.md
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "chore(data): weekly repo stats $(date -u +%Y-%m-%d)"
+          git push
+          # A push made with GITHUB_TOKEN does not start other workflows; a dispatch does.
+          gh workflow run deploy.yml --ref main
+
+  links:
+    name: Source URLs
+    runs-on: ubuntu-latest
+    outputs:
+      exit: ${{ steps.lychee.outputs.exit_code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          # 403 and 429 are accepted: x.com, thoughtworks.com and others refuse bots.
+          args: >-
+            --no-progress --max-concurrency 8 --accept 200..=299,403,429
+            'content/**/*.md' README.md README.ja.md CONTRIBUTING.md 'docs/*.md'
+          output: ${{ runner.temp }}/lychee.md
+          fail: false
+      - run: cat "${{ runner.temp }}/lychee.md" >> "$GITHUB_STEP_SUMMARY"
+
+  issue:
+    name: Catch-up issue
+    needs: [sync, links]
+    if: always() && needs.sync.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open the weekly catch-up issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          SUMMARY: ${{ needs.sync.outputs.summary }}
+          LINKS_EXIT: ${{ needs.links.outputs.exit }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          week=$(date -u +%G-W%V)
+          title="Weekly catch-up $week"
+          existing=$(gh issue list --state all --search "\"$title\" in:title" --json title -q '.[].title')
+          if grep -qxF "$title" <<< "$existing"; then
+            echo "Issue already exists."
+            exit 0
+          fi
+          links_line="Every source URL answered."
+          if [ "$LINKS_EXIT" != "0" ]; then
+            links_line="Some source URLs failed. The list is in the Source URLs job of $RUN_URL"
+          fi
+          body="$RUNNER_TEMP/body.md"
+          {
+            echo "Summary from [this run]($RUN_URL). The procedure is in [docs/weekly.md]($REPO_URL/blob/main/docs/weekly.md)."
+            echo
+            echo "$SUMMARY"
+            echo
+            echo "### Source links"
+            echo
+            echo "$links_line"
+            echo
+            echo "### Checklist"
+            echo
+            echo "- [ ] Read the release notes above and decide which ones get a log entry (templates/log.md)"
+            echo "- [ ] Go through the watch list in docs/weekly.md for new methods and ring changes"
+            echo "- [ ] Replace or fix dead source URLs and update their checked date"
+            echo "- [ ] Update the affected method entries, their events and ring history"
+          } > "$body"
+          gh issue create --title "$title" --label catch-up --body-file "$body"
