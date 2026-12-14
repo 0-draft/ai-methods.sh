@@ -52,10 +52,18 @@ export const UNKNOWN = 'unknown' as const;
 /* ---------- primitives ---------- */
 
 /** YYYY, YYYY-MM or YYYY-MM-DD. Precision is kept, never invented. */
-export const fuzzyDate = z
-  .string()
-  .regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, 'date must be YYYY, YYYY-MM or YYYY-MM-DD');
-export const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD');
+// YAML parsers turn `2004` into a number and `2025-07-14` into a Date
+// (Astro's frontmatter parser does the latter). Normalise both back to text.
+const asDateText = (v: unknown) =>
+  v instanceof Date ? v.toISOString().slice(0, 10) : typeof v === 'number' ? String(v) : v;
+export const fuzzyDate = z.preprocess(
+  asDateText,
+  z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, 'date must be YYYY, YYYY-MM or YYYY-MM-DD'),
+);
+export const isoDate = z.preprocess(
+  asDateText,
+  z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD'),
+);
 
 /** ids of entries in this file's `sources` list */
 const srcIds = z.array(z.string()).default([]);

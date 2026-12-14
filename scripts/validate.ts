@@ -126,8 +126,9 @@ for (const e of rootEntries) {
     continue;
   }
   checkSections(e.file, e.body, ROOT_SECTIONS);
-  const used = checkSources(e.file, r.data);
-  for (const s of r.data.sources) if (!used.has(s.id)) err(e.file, `source "${s.id}" is never cited`);
+  // roots cite sources from the prose body, so only firstSeen is checked structurally
+  checkSources(e.file, r.data);
+  if (!r.data.sources.some((s) => s.kind === 'primary')) err(e.file, 'needs at least one primary source');
 }
 
 /* ---------- history ---------- */
