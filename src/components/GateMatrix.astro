@@ -46,12 +46,14 @@ function cell(m: Method, p: (typeof PHASES)[number]) {
       {!strip && <col class="gm-c-name" />}
       {PHASES.map(() => <col />)}
       {!strip && <col class="gm-c-ring" />}
+      {!strip && <col class="gm-c-adopt" />}
     </colgroup>
     <thead>
       <tr>
         {!strip && <th scope="col" class="gm-name"><span class="sr-only">{ja ? '手法' : 'Method'}</span></th>}
         {PHASES.map((p) => <th scope="col" class="gm-phase">{t.phase[p]}</th>)}
         {!strip && <th scope="col" class="gm-ring">{t.axes.radar[0]}</th>}
+        {!strip && <th scope="col" class="gm-ring gm-adopt" title={ja ? '名前の出ている組織による採用・制限の報告' : 'Reports of use or restriction by named organizations'}>{ja ? '採用報告' : 'Adopters'}</th>}
       </tr>
     </thead>
     <tbody>
@@ -86,6 +88,17 @@ function cell(m: Method, p: (typeof PHASES)[number]) {
             {!strip && (
               <td class="gm-ring">
                 {r.data.radar ? <span class={`ring-tag ring-${r.data.radar.ring}`}>{t.ring[r.data.radar.ring]}</span> : <span class="muted small">{t.ui.notRated}</span>}
+              </td>
+            )}
+            {!strip && (
+              <td class="gm-ring gm-adopt">
+                {r.data.adoption.length ? (
+                  <a href={href(lang, `methods/${r.id}/`)} title={r.data.adoption.map((a) => a.org).join(', ')}>
+                    {r.data.adoption.length}
+                  </a>
+                ) : (
+                  <span class="muted">0</span>
+                )}
               </td>
             )}
           </tr>

@@ -295,8 +295,10 @@ table.data th {
 .gm { overflow-x: auto; }
 .gm-table { border-collapse: separate; border-spacing: 4px; width: 100%; min-width: 860px; table-layout: fixed; }
 .gm-table col.gm-c-name { width: 12.5rem; }
-@media (max-width: 640px) { .gm-table col.gm-c-name { width: 8.5rem; } .gm-name { white-space: normal !important; font-size: 0.9rem !important; line-height: 1.25; } }
+@media (max-width: 640px) { .gm-table col.gm-c-name { width: 7.5rem; } .gm-name { white-space: normal !important; font-size: 0.9rem !important; line-height: 1.25; } }
 .gm-table col.gm-c-ring { width: 11rem; }
+.gm-table col.gm-c-adopt { width: 6rem; }
+.gm-adopt { text-align: right !important; font-variant-numeric: tabular-nums; }
 .gm-strip .gm-table { min-width: 560px; }
 .gm-table th { font-weight: 500; text-align: left; }
 .gm-phase { font-size: 0.8rem; color: var(--muted); text-align: center !important; padding: 0 2px 4px; white-space: nowrap; }
@@ -322,3 +324,11 @@ table.data th {
 .gm-mini { display: flex; align-items: center; justify-content: center; height: 1.6rem; }
 .gm-mini .gm-dot { width: 10px; height: 10px; }
 .gm-mini-labels span { text-align: center; font-size: 0.7rem; overflow: hidden; }
+@media (max-width: 640px) {
+  .gm-table, .gm-strip .gm-table { min-width: 0; border-spacing: 2px; }
+  .gm-table col.gm-c-ring, .gm-table col.gm-c-adopt, .gm-table .gm-ring { display: none; }
+  .gm-phase { writing-mode: vertical-rl; text-align: left !important; height: 4.8rem; vertical-align: bottom; font-size: 0.72rem; padding: 0 0 4px; }
+  .gm-cell { height: 2rem; }
+  .gm-dot { width: 10px; height: 10px; }
+  .gm-dots { gap: 2px; }
+}
