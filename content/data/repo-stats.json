@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-14T13:48:35.722Z",
+  "generatedAt": "2026-12-14T14:51:15.516Z",
   "repos": {
     "awslabs/aidlc-workflows": {
-      "stars": 6549,
-      "forks": 1195,
+      "stars": 6551,
+      "forks": 1197,
       "openIssues": 386,
-      "pushedAt": "2026-12-14T03:26:52Z",
+      "pushedAt": "2026-12-14T14:16:03Z",
       "createdAt": "2025-11-13T22:05:08Z",
       "archived": false,
       "license": "MIT-0",
@@ -16,12 +16,12 @@
       "snapshots": [
         {
           "date": "2026-12-14",
-          "stars": 6549
+          "stars": 6551
         }
       ]
     },
     "bmad-code-org/BMAD-METHOD": {
-      "stars": 56673,
+      "stars": 56677,
       "forks": 6264,
       "openIssues": 31,
       "pushedAt": "2026-12-14T08:49:10Z",
@@ -35,13 +35,13 @@
       "snapshots": [
         {
           "date": "2026-12-14",
-          "stars": 56673
+          "stars": 56677
         }
       ]
     },
     "github/spec-kit": {
-      "stars": 155510,
-      "forks": 13948,
+      "stars": 155521,
+      "forks": 13949,
       "openIssues": 276,
       "pushedAt": "2026-12-11T20:40:56Z",
       "createdAt": "2025-08-21T22:54:31Z",
@@ -54,12 +54,12 @@
       "snapshots": [
         {
           "date": "2026-12-14",
-          "stars": 155510
+          "stars": 155521
         }
       ]
     },
     "humanlayer/12-factor-agents": {
-      "stars": 27697,
+      "stars": 27698,
       "forks": 2088,
       "openIssues": 29,
       "pushedAt": "2025-09-21T14:37:40Z",
@@ -70,13 +70,13 @@
       "snapshots": [
         {
           "date": "2026-12-14",
-          "stars": 27697
+          "stars": 27698
         }
       ]
     },
     "obra/superpowers": {
-      "stars": 337639,
-      "forks": 30149,
+      "stars": 337671,
+      "forks": 30153,
       "openIssues": 237,
       "pushedAt": "2026-12-12T00:33:23Z",
       "createdAt": "2025-10-09T19:45:18Z",
@@ -89,7 +89,7 @@
       "snapshots": [
         {
           "date": "2026-12-14",
-          "stars": 337639
+          "stars": 337671
         }
       ]
     },
