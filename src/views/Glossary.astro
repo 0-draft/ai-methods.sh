@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../schema/i18n';
+import { L } from '../lib/labels';
+import { getGlossary, getMethods } from '../lib/content';
+import { href } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = L(lang);
+const ja = lang === 'ja';
+const entries = await getGlossary(lang);
+const methods = new Map((await getMethods(lang)).map((m) => [m.id, m]));
+const rendered = await Promise.all(entries.map(async (e) => ({ e, Content: (await e.render()).Content })));
+const pairs = entries.flatMap((e) => e.data.confusedWith.map((c) => ({ a: e, b: c.term, diff: c.difference })));
+---
+
+<Base lang={lang} title={t.ui.nav.glossary}>
+  <h1>{t.ui.nav.glossary}</h1>
+  <p class="measure mt-3">
+    {ja ? '略語の正式名称と、取り違えやすい用語の区別。' : 'Abbreviations spelled out, and terms that are easy to mix up.'}
+  </p>
+
+  {
+    pairs.length > 0 && (
+      <section>
+        <h2>{ja ? '混同しやすい用語' : 'Easily confused'}</h2>
+        <div class="overflow-x-auto">
+          <table class="data min-w-[560px]">
+            <thead>
+              <tr>
+                <th scope="col">{ja ? '用語' : 'Term'}</th>
+                <th scope="col">{ja ? '混同される相手' : 'Confused with'}</th>
+                <th scope="col">{ja ? '違い' : 'Difference'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pairs.map((p) => (
+                <tr>
+                  <td class="font-bold">
+                    <a href={`#${p.a.id}`}>{p.a.data.term}</a>
+                  </td>
+                  <td>{p.b}</td>
+                  <td>{p.diff}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )
+  }
+
+  <section>
+    <h2>{ja ? '用語' : 'Terms'}</h2>
+    <dl>
+      {
+        rendered.map(({ e, Content }) => (
+          <div id={e.id} class="scroll-mt-6 border-b border-[var(--line)] py-5">
+            <dt>
+              <span class="text-[1.15rem] font-bold">{e.data.term}</span>
+              {e.data.full && <span class="ml-2">{e.data.full}</span>}
+              {e.data.aliases.length > 0 && <span class="muted small ml-2">{e.data.aliases.join(ja ? '、' : ', ')}</span>}
+            </dt>
+            <dd class="mt-2">
+              <p class="measure">{e.data.summary}</p>
+              <div class="prose mt-2 small">
+                <Content />
+              </div>
+              {e.data.methods.length > 0 && (
+                <p class="small mt-2">
+                  {e.data.methods.map((m) => (
+                    <a href={href(lang, `methods/${m}/`)} class="mr-3">
+                      {methods.get(m)?.data.name}
+                    </a>
+                  ))}
+                </p>
+              )}
+              <p class="small muted mt-2">
+                {e.data.sources.map((s, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={s.url}>{s.title}</a>
+                  </>
+                ))}
+              </p>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</Base>

@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../schema/i18n';
+import { RINGS } from '../schema';
+import { L } from '../lib/labels';
+import { REPO_URL } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = L(lang);
+const ja = lang === 'ja';
+const axisKeys = ['initiation', 'decision', 'gates', 'artifacts', 'lifecycle', 'teamScale', 'autonomy', 'verification', 'origin', 'maturity', 'radar', 'novelty'];
+---
+
+<Base lang={lang} title={t.ui.nav.about}>
+  <h1>{t.ui.nav.about}</h1>
+  <div class="prose mt-6">
+    {
+      ja ? (
+        <>
+          <p>AI Methods は、AI 駆動開発まわりの手法を同じ物差しで比べるための知識ベース。リンク集でも用語集でもなく、中心にあるのは「誰が運転しているのか」という問いだ。作業を始めるのは誰か、決めるのは誰か、承認のゲートはどこにあるか、何がリポジトリに残るか。</p>
+          <p>中身はすべて GitHub リポジトリの Markdown にある。1 つの手法が 1 つのファイルで、比較軸は frontmatter の構造化データとして持っている。このサイトはそれを描画しているだけだ。</p>
+        </>
+      ) : (
+        <>
+          <p>AI Methods is a knowledge base for comparing AI-driven development methods on the same axes. It is not a link list or a glossary. The question at its centre is who is driving: who starts the work, who decides, where the approval gates are, and what stays in the repository.</p>
+          <p>Everything lives as Markdown in the GitHub repository. One method is one file, and the comparison axes are structured frontmatter. This site only renders it.</p>
+        </>
+      )
+    }
+  </div>
+
+  <h2>{ja ? '比較軸' : 'Axes'}</h2>
+  <table class="data">
+    <tbody>
+      {
+        axisKeys.map((k) => (
+          <tr>
+            <th scope="row" class="w-[12rem]">
+              {t.axes[k][0]}
+            </th>
+            <td>{t.axes[k][1]}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <h3>{t.axes.autonomy[0]}</h3>
+  <ol class="space-y-1">
+    {
+      [1, 2, 3, 4, 5].map((n) => (
+        <li>
+          <b>{n}</b> {t.autonomy[n]}
+        </li>
+      ))
+    }
+  </ol>
+  <h3>{ja ? '運転者バーの位置' : 'Where the driver bar points'}</h3>
+  <p class="measure">
+    {
+      ja
+        ? '「誰が開始するか」「誰が決めるか」を 人間 = 0、混在 = 0.5、AI = 1 として、自律性を 0〜1 に直した値と平均したもの。未確認の値は計算に入れない。全部未確認なら位置を出さない。'
+        : 'The mean of "who starts the work" and "who decides" (human = 0, mixed = 0.5, AI = 1) and autonomy rescaled to 0 to 1. Unverified values are left out. If everything is unverified, no position is shown.'
+    }
+  </p>
+
+  <h2>{t.axes.radar[0]}</h2>
+  <ul class="space-y-1">
+    {
+      RINGS.map((r) => (
+        <li class={`ring-${r}`}>
+          <span class="ring-tag">{t.ring[r]}</span> {t.ringDesc[r]}
+        </li>
+      ))
+    }
+  </ul>
+  <p class="measure mt-3">
+    {
+      ja
+        ? '推奨度は編集上の判断で、必ず理由と日付付きの履歴を残す。傘概念 (AIDD、Agentic SDLC など) には固有の手順がないので付けない。'
+        : 'Rings are an editorial call and always come with a reason and a dated history. Umbrella terms such as AIDD and Agentic SDLC have no procedure of their own, so they get no ring.'
+    }
+  </p>
+
+  <h2>{ja ? '掲載基準' : 'What gets listed'}</h2>
+  <ul class="list-disc space-y-1 pl-6 measure">
+    {
+      ja ? (
+        <>
+          <li>提唱者・公式リポジトリ・公式ドキュメントなどの一次情報がある。</li>
+          <li>手順か成果物か役割のどれかが具体的に定義されている。傘概念はこの例外で、広く使われている言葉なら「傘概念」として載せる。</li>
+          <li>単一製品の機能名ではない。</li>
+          <li>宣伝文句を写さず、確認できた事実だけで項目を埋められる。</li>
+        </>
+      ) : (
+        <>
+          <li>There is a primary source: the proposer, an official repository or official documentation.</li>
+          <li>It defines a procedure, artifacts or roles concretely. Umbrella terms are the exception: widely used labels are listed as umbrella terms.</li>
+          <li>It is not just the name of a single product feature.</li>
+          <li>The entry can be filled from verified facts, without copying marketing copy.</li>
+        </>
+      )
+    }
+  </ul>
+  <h2>{ja ? '除外基準' : 'What gets left out'}</h2>
+  <ul class="list-disc space-y-1 pl-6 measure">
+    {
+      ja ? (
+        <>
+          <li>一次情報がない造語。</li>
+          <li>特定ベンダーの製品紹介にとどまるもの。</li>
+          <li>6 か月以上更新も言及もない手法 (既存の項目は Hold に移したうえで履歴を残す)。</li>
+        </>
+      ) : (
+        <>
+          <li>Coined terms with no primary source.</li>
+          <li>Pages that are only a vendor's product pitch.</li>
+          <li>Methods with no updates or mentions for six months or more. Existing entries move to Hold and keep their history.</li>
+        </>
+      )
+    }
+  </ul>
+
+  <h2>{ja ? '出典の扱い' : 'Sources'}</h2>
+  <p class="measure">
+    {
+      ja
+        ? '比較軸の値にはすべて出典を付け、出典には確認日を付ける。確認できなかった値は空欄にせず「未確認」と書く。CI はこれらのルールと、日本語訳の形が英語版と揃っているかを検査している。'
+        : 'Every axis value cites a source, and every source has the date it was checked. Values we could not verify are marked as unverified rather than guessed. CI checks these rules, and checks that each Japanese translation has the same shape as the English entry.'
+    }
+  </p>
+
+  <h2>{ja ? '追加・修正するには' : 'Adding or fixing an entry'}</h2>
+  <p class="measure">
+    {ja ? '手順とテンプレートはリポジトリの docs/ と templates/ にある。' : 'The steps and templates are in docs/ and templates/ in the repository.'}{' '}
+    <a href={REPO_URL}>{REPO_URL.replace('https://', '')}</a>
+  </p>
+</Base>

@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import LogEntry from '../../../views/LogEntry.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('log')).map((l) => ({ params: { id: l.id } }));
+}
+const { id } = Astro.params;
+---
+
+<LogEntry lang="ja" id={id!} />

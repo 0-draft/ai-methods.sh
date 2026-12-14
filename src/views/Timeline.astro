@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../schema/i18n';
+import { L } from '../lib/labels';
+import { getEras, getLog, getMethods } from '../lib/content';
+import { href, fmtDate } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = L(lang);
+const ja = lang === 'ja';
+const methods = await getMethods(lang);
+const eras = await getEras(lang);
+const logs = await getLog(lang);
+
+type Ev = { date: string; label: string; method?: string; methodName?: string; era?: string; link?: string; url?: string };
+const evs: Ev[] = [
+  ...methods.flatMap((m) =>
+    m.data.events.map((e) => ({
+      date: e.date,
+      label: e.label,
+      method: m.id,
+      methodName: m.data.name,
+      url: m.data.sources.find((s) => s.id === e.src[0])?.url,
+    })),
+  ),
+  ...eras.flatMap((e) =>
+    e.data.events
+      .filter((ev) => ev.methods.length === 0)
+      .map((ev) => ({ date: ev.date, label: ev.label, era: e.data.title, url: e.data.sources.find((s) => s.id === ev.src[0])?.url })),
+  ),
+  ...logs.map((l) => ({ date: l.data.date, label: l.data.title, link: href(lang, `log/${l.id}/`) })),
+];
+const key = (d: string) => (d + '-99-99').slice(0, 10);
+evs.sort((a, b) => key(a.date).localeCompare(key(b.date)));
+const years = [...new Set(evs.map((e) => e.date.slice(0, 4)))];
+
+// swimlane chart for the AI era: one lane per method
+const Y0 = 2024;
+const Y1 = 2027;
+const W = 1000;
+const LX = 190;
+const x = (d: string) => {
+  const [y, m = '6', day = '15'] = d.split('-');
+  const t0 = Number(y) + (Number(m) - 1) / 12 + (Number(day) - 1) / 365;
+  return LX + ((t0 - Y0) / (Y1 - Y0)) * (W - LX - 20);
+};
+const lanes = methods.filter((m) => m.data.events.some((e) => Number(e.date.slice(0, 4)) >= Y0));
+const LH = 34;
+const H = 40 + lanes.length * LH;
+---
+
+<Base lang={lang} title={t.ui.nav.timeline} wide>
+  <h1>{t.ui.nav.timeline}</h1>
+  <p class="measure mt-3">
+    {
+      ja
+        ? '各手法の初出と主な出来事、歴史ページの出来事、キャッチアップログを 1 本の時系列にまとめた。上の図は 2024 年以降を手法ごとの段に分けたもの。'
+        : 'First appearances and major events for each method, the events from the history page, and catch-up log entries, on one timeline. The chart shows 2024 onwards with one lane per method.'
+    }
+  </p>
+
+  <div class="mt-8 overflow-x-auto">
+    <svg viewBox={`0 0 ${W} ${H}`} class="min-w-[820px]" role="img" aria-label={t.ui.nav.timeline} font-size="12">
+      {
+        Array.from({ length: Y1 - Y0 + 1 }, (_, i) => Y0 + i).map((y) => (
+          <g>
+            <line x1={x(`${y}-01-01`)} x2={x(`${y}-01-01`)} y1="18" y2={H} stroke="var(--line)" />
+            <text x={x(`${y}-01-01`) + 4} y="14" fill="var(--muted)">
+              {y}
+            </text>
+          </g>
+        ))
+      }
+      {
+        lanes.map((m, i) => {
+          const y = 40 + i * LH;
+          const pts = m.data.events.filter((e) => Number(e.date.slice(0, 4)) >= Y0);
+          return (
+            <g>
+              <a href={href(lang, `methods/${m.id}/`)}>
+                <text x="0" y={y + 4} fill="var(--ink)" font-weight="700">
+                  {m.data.name}
+                </text>
+              </a>
+              <line x1={x(pts[0].date)} x2={x(pts[pts.length - 1].date)} y1={y} y2={y} stroke="var(--line)" stroke-width="2" />
+              {pts.map((e) => (
+                <circle cx={x(e.date)} cy={y} r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2">
+                  <title>
+                    {fmtDate(e.date, lang)}: {e.label}
+                  </title>
+                </circle>
+              ))}
+            </g>
+          );
+        })
+      }
+    </svg>
+  </div>
+
+  {
+    years.reverse().map((y) => (
+      <section>
+        <h2 class="text-[1.3rem]!">{y}</h2>
+        <ol class="border-l border-[var(--line)] pl-5">
+          {evs
+            .filter((e) => e.date.startsWith(y))
+            .reverse()
+            .map((e) => (
+              <li class="relative mb-3 grid gap-x-4 sm:grid-cols-[9rem_1fr]">
+                <span class="absolute -left-[25px] top-[0.6em] h-2 w-2 rounded-full" style={`background:${e.method ? 'var(--ink)' : e.link ? 'var(--human)' : 'var(--muted)'}`} />
+                <span class="small muted">{fmtDate(e.date, lang)}</span>
+                <div>
+                  {e.url ? <a href={e.url}>{e.label}</a> : e.link ? <a href={e.link}>{e.label}</a> : e.label}
+                  <div class="small muted">
+                    {e.method ? <a href={href(lang, `methods/${e.method}/`)}>{e.methodName}</a> : e.era ? e.era : t.ui.nav.log}
+                  </div>
+                </div>
+              </li>
+            ))}
+        </ol>
+      </section>
+    ))
+  }
+</Base>

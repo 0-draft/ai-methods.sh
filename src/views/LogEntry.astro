@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../schema/i18n';
+import { L } from '../lib/labels';
+import { getLog, getMethods } from '../lib/content';
+import { href, fmtDate } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const t = L(lang);
+const l = (await getLog(lang)).find((x) => x.id === id)!;
+const { Content } = await l.render();
+const methods = new Map((await getMethods(lang)).map((m) => [m.id, m]));
+---
+
+<Base lang={lang} title={l.data.title} file={l.file}>
+  <p class="muted"><a href={href(lang, 'log/')}>{t.ui.nav.log}</a> / {fmtDate(l.data.date, lang)} / {t.change[l.data.change]}</p>
+  <h1 class="mt-2">{l.data.title}</h1>
+  {
+    l.data.methods.length > 0 && (
+      <p class="mt-2">
+        {l.data.methods.map((m) => (
+          <a href={href(lang, `methods/${m}/`)} class="mr-3">
+            {methods.get(m)?.data.name}
+          </a>
+        ))}
+      </p>
+    )
+  }
+  <article class="prose mt-6"><Content /></article>
+  <section>
+    <h2>{t.ui.sources}</h2>
+    <ol class="list-decimal space-y-1 pl-6 small">
+      {
+        l.data.sources.map((s) => (
+          <li>
+            <a href={s.url}>{s.title}</a> <span class="muted">({s.kind === 'primary' ? t.ui.primary : t.ui.secondary}, {t.ui.checked} {s.checked})</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Base>

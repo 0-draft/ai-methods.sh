@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../schema/i18n';
+import { L } from '../lib/labels';
+import { getLog, getMethods } from '../lib/content';
+import { href, fmtDate } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = L(lang);
+const ja = lang === 'ja';
+const logs = await getLog(lang);
+const methods = new Map((await getMethods(lang)).map((m) => [m.id, m]));
+---
+
+<Base lang={lang} title={t.ui.nav.log}>
+  <h1>{t.ui.nav.log}</h1>
+  <p class="measure mt-3">
+    {
+      ja
+        ? '新しい動きを日付順に記録する。各エントリは「何が変わったか」「なぜ大事か」「既存の何と重なるか」の 3 つに答える。'
+        : 'New developments, newest first. Each entry answers three questions: what changed, why it matters, and what it overlaps with.'
+    }
+    <a href={href(lang, 'log/rss.xml')}>{t.ui.rss}</a>
+  </p>
+  <ol class="mt-8 space-y-6">
+    {
+      logs.map((l) => (
+        <li class="border-b border-[var(--line)] pb-6">
+          <p class="small muted">
+            {fmtDate(l.data.date, lang)} / {t.change[l.data.change]}
+          </p>
+          <h2 class="mt-1! text-[1.3rem]!">
+            <a href={href(lang, `log/${l.id}/`)}>{l.data.title}</a>
+          </h2>
+          {l.data.methods.length > 0 && (
+            <p class="small mt-1">
+              {l.data.methods.map((m) => (
+                <a href={href(lang, `methods/${m}/`)} class="mr-3">
+                  {methods.get(m)?.data.name}
+                </a>
+              ))}
+            </p>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</Base>
