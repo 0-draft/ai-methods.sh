@@ -15,7 +15,7 @@ const { lang } = Astro.props;
 const t = L(lang);
 const ja = lang === 'ja';
 const methods = await getMethods(lang);
-const arr = (v: unknown) => (Array.isArray(v) ? v : []);
+const arr = <T = string>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 
 const rows = methods.map((m) => {
   const d = m.data;
@@ -118,7 +118,7 @@ const sorts = [
         {
           rows.map(({ m, repo, attrs }) => {
             const d = m.data;
-            const phases = arr(d.lifecycle.value);
+            const phases = arr<(typeof PHASES)[number]>(d.lifecycle.value);
             return (
               <tr {...attrs}>
                 <td>
