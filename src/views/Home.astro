@@ -44,21 +44,25 @@ const panel = Object.fromEntries(
     }
   </p>
 
-  <section class="mt-8 grid gap-6 lg:grid-cols-[1fr_300px]" aria-label={t.ui.nav.map}>
-    <div class="overflow-x-auto">
-      <div id="map" class="min-w-[760px]" set:html={svg} />
+  <section class="mt-8" aria-label={t.ui.nav.map}>
+    <div class="-mx-5 overflow-x-auto px-5">
+      <div id="map" class="min-w-[880px]" set:html={svg} />
     </div>
-    <aside id="panel" class="lg:sticky lg:top-6 lg:self-start" aria-live="polite">
+    <aside id="panel" class="mt-4 min-h-[9rem] border-t border-[var(--line)] pt-4" aria-live="polite">
       <p class="muted small" id="panel-empty">
         {ja ? '手法を選ぶと、ここに要約と関係が出る。' : 'Select a method to see its summary and relations here.'}
       </p>
-      <div id="panel-body" hidden>
-        <p class="small muted" data-f="kind"></p>
-        <h2 class="mt-1! text-[1.4rem]!" data-f="name"></h2>
-        <div class="driver mt-3" data-f="bar"><span class="driver-mark"></span></div>
-        <p class="mt-3" data-f="summary"></p>
-        <p class="mt-3 small"><span class="muted">{t.ui.ring}: </span><span class="ring-tag" data-f="ring"></span></p>
-        <p class="mt-4"><a data-f="href">{t.ui.openDetail}</a></p>
+      <div id="panel-body" class="grid gap-x-10 gap-y-2 md:grid-cols-[minmax(0,1fr)_260px]" hidden>
+        <div>
+          <p class="small muted" data-f="kind"></p>
+          <h2 class="mt-0! text-[1.4rem]!" data-f="name"></h2>
+          <p class="mt-2 measure" data-f="summary"></p>
+        </div>
+        <div class="md:pt-6">
+          <div class="driver" data-f="bar"><span class="driver-mark"></span></div>
+          <p class="mt-3 small"><span class="muted">{t.ui.ring}: </span><span class="ring-tag" data-f="ring"></span></p>
+          <p class="mt-2"><a data-f="href">{t.ui.openDetail}</a></p>
+        </div>
       </div>
     </aside>
   </section>

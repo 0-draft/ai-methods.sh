@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../schema/i18n';
+import { L } from '../lib/labels';
+import { getEras, getMethods, getRoots } from '../lib/content';
+import { href, fmtDate } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = L(lang);
+const ja = lang === 'ja';
+const eras = await getEras(lang);
+const methods = new Map((await getMethods(lang)).map((m) => [m.id, m]));
+const roots = new Map((await getRoots(lang)).map((r) => [r.id, r]));
+const rendered = await Promise.all(eras.map(async (e) => ({ e, Content: (await e.render()).Content })));
+const pos = { human: 8, mixed: 50, ai: 92 } as const;
+---
+
+<Base lang={lang} title={t.ui.nav.history}>
+  <h1>{t.ui.nav.history}</h1>
+  <p class="measure mt-3">
+    {
+      ja
+        ? 'ソフトウェア開発で「誰が運転しているか」は、この数十年で何度か動いた。仕様と承認ゲートを人間が握っていた時代から、AI が次の数行を出す時代、エージェントがループを回す時代を経て、人間が仕様と儀式で AI を縛る今に至る。'
+        : "Who drives software development has shifted several times. Humans held the specs and the approval gates; then the AI suggested the next few lines; then agents ran the loop themselves; now humans constrain agents with specs, rituals and standing instructions."
+    }
+  </p>
+
+  <ol class="mt-8 grid gap-2 sm:grid-cols-5" aria-label={ja ? '時代' : 'Eras'}>
+    {
+      eras.map((e) => (
+        <li>
+          <a href={`#${e.id}`} class="block no-underline">
+            <div class="driver">
+              <span class="driver-mark" style={`left:${pos[e.data.driver]}%`} />
+            </div>
+            <div class="mt-2 small font-bold leading-snug">{e.data.title}</div>
+            <div class="small muted">
+              {e.data.from.slice(0, 4)}–{e.data.to ? e.data.to.slice(0, 4) : ja ? '現在' : 'now'}
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+
+  {
+    rendered.map(({ e, Content }) => (
+      <section id={e.id} class="scroll-mt-6">
+        <h2>{e.data.title}</h2>
+        <p class="muted small">
+          {fmtDate(e.data.from, lang)} – {e.data.to ? fmtDate(e.data.to, lang) : ja ? '現在' : 'now'} / {t.ui.whoDrove}: <b style={`color:var(--${e.data.driver === 'ai' ? 'ai' : e.data.driver === 'human' ? 'human' : 'ink'})`}>{t.driver[e.data.driver]}</b>
+        </p>
+        <p class="measure mt-3 text-[1.05rem]">{e.data.summary}</p>
+        <div class="prose mt-4 [&_h2]:text-[1.05rem] [&_h2]:mt-6 [&_h2]:text-[var(--muted)]">
+          <Content />
+        </div>
+        <ol class="mt-6 border-l border-[var(--line)] pl-5">
+          {e.data.events.map((ev) => {
+            const srcs = ev.src.map((id) => e.data.sources.find((s) => s.id === id)!).filter(Boolean);
+            return (
+              <li class="relative mb-3">
+                <span class="absolute -left-[25px] top-[0.6em] h-2 w-2 rounded-full bg-[var(--ink)]" />
+                <span class="small muted">{fmtDate(ev.date, lang)}</span>
+                <div>
+                  {ev.label}
+                  {srcs.map((s, i) => (
+                    <sup>
+                      <a href={s.url} class="no-underline muted ml-0.5" title={s.title}>
+                        [{i + 1}]
+                      </a>
+                    </sup>
+                  ))}
+                </div>
+                {(ev.methods.length > 0 || ev.roots.length > 0) && (
+                  <div class="small">
+                    {ev.methods.map((m) => (
+                      <a href={href(lang, `methods/${m}/`)} class="mr-3">
+                        {methods.get(m)?.data.name}
+                      </a>
+                    ))}
+                    {ev.roots.map((r) => (
+                      <a href={href(lang, `roots/#${r}`)} class="mr-3 muted">
+                        {roots.get(r)?.data.name}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))
+  }
+</Base>

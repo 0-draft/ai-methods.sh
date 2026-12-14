@@ -12,7 +12,7 @@ export interface MapMethod {
 }
 export interface MapRoot {
   id: string;
-  data: Pick<Root, 'name'>;
+  data: Pick<Root, 'name' | 'aka'>;
 }
 
 export interface MapOptions {
@@ -35,7 +35,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 /** rough text width: CJK glyphs are ~1em, latin ~0.58em */
 export function textWidth(s: string, size: number) {
   let w = 0;
-  for (const ch of s) w += /[　-鿿＀-￯]/.test(ch) ? size : size * 0.6;
+  for (const ch of s) w += /[　-鿿＀-￯]/.test(ch) ? size * 1.02 : /[A-Z]/.test(ch) ? size * 0.68 : size * 0.58;
   return w;
 }
 
@@ -49,6 +49,7 @@ interface Placed {
   score: number | null;
   root: boolean;
   href: string;
+  full?: string;
 }
 
 /** push overlapping boxes apart horizontally inside one band, keeping order */
@@ -82,7 +83,7 @@ export function layoutMap(methods: MapMethod[], roots: MapRoot[]) {
       .map((m): Placed => {
         const score = driverScore(m.data);
         const label = m.data.name;
-        const w = textWidth(label, 15) + 30;
+        const w = textWidth(label, 15) + 40;
         return {
           id: m.id,
           label,
@@ -105,29 +106,32 @@ export function layoutMap(methods: MapMethod[], roots: MapRoot[]) {
   const rootNodes = usedRoots.map((r): Placed => {
     const heirs = methods.filter((m) => m.data.roots.some((x) => x.target === r.id));
     const xs = heirs.map((h) => placed.find((p) => p.id === h.id)!.x);
-    const label = r.data.name;
+    // the shortest of name / aliases keeps the row readable (TDD, RAG, DDD...); the full name is in <title>
+    const label = [r.data.name, ...r.data.aka].filter((x) => x.length >= 2).sort((a, b) => a.length - b.length)[0];
     return {
       id: r.id,
       label,
       x: xs.reduce((a, b) => a + b, 0) / xs.length,
       y: rootY,
-      w: textWidth(label, 13) + 22,
+      w: textWidth(label, 13) + 24,
       h: 28,
       score: null,
       root: true,
+      full: r.data.name,
       href: `roots/#${r.id}`,
     };
   });
-  // two staggered rows so long labels fit
+  // staggered rows so labels never collide
   rootNodes.sort((a, b) => a.x - b.x);
-  const rowA = rootNodes.filter((_, i) => i % 2 === 0);
-  const rowB = rootNodes.filter((_, i) => i % 2 === 1);
-  rowB.forEach((n) => (n.y += 44));
-  declutter(rowA, 18);
-  declutter(rowB, 18);
-  placed.push(...rowA, ...rowB);
+  const ROWS = 3;
+  for (let r = 0; r < ROWS; r++) {
+    const row = rootNodes.filter((_, i) => i % ROWS === r);
+    row.forEach((n) => (n.y += r * 38));
+    declutter(row, 16);
+    placed.push(...row);
+  }
 
-  const height = rootNodes.length ? rootY + 44 + 50 : TOP + BANDS.length * BAND_H + 30;
+  const height = rootNodes.length ? rootY + (ROWS - 1) * 38 + 70 : TOP + BANDS.length * BAND_H + 30;
   return { placed, height, rootY };
 }
 
@@ -211,7 +215,7 @@ export function renderMap(methods: MapMethod[], roots: MapRoot[], opts: MapOptio
       const b = rootById.get(r.target);
       if (!b) continue;
       out.push(
-        `<path d="${curve(a, b)}" stroke="var(--line)" stroke-width="1.2" data-from="${m.id}" data-to="${r.target}" class="aim-edge aim-edge-root"/>`,
+        `<path d="${curve(a, b)}" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="${m.id}" data-to="${r.target}" class="aim-edge aim-edge-root"/>`,
       );
     }
   }
@@ -256,6 +260,7 @@ export function renderMap(methods: MapMethod[], roots: MapRoot[], opts: MapOptio
     const href = opts.base + p.href;
     out.push(
       `<a href="${esc(href)}" class="aim-node${p.root ? ' aim-node-root' : ''}" data-node="${p.id}"${p.root ? ' data-root="1"' : ''}>`,
+      p.full && p.full !== p.label ? `<title>${esc(p.full)}</title>` : '',
       `<rect x="${x}" y="${y}" width="${p.w}" height="${p.h}" rx="${p.h / 2}" fill="var(--paper)" stroke="${stroke}" stroke-width="${p.root ? 1 : 2}"${p.score === null && !p.root ? ' stroke-dasharray="4 3"' : ''}/>`,
       p.root
         ? ''

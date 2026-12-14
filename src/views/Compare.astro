@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../schema/i18n';
+import { L } from '../lib/labels';
+import { getMethods, repoSummary } from '../lib/content';
+import { claimText } from '../lib/claims';
+import { driverScore } from '../lib/driver';
+import { href, fmtDate, fmtNum } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = L(lang);
+const ja = lang === 'ja';
+const methods = await getMethods(lang);
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const sep = ja ? '、' : ', ';
+
+// Each row: [key, label, plain value used for the diff, html]
+const data = methods.map((m) => {
+  const d = m.data;
+  const repo = repoSummary(d.repos);
+  const score = driverScore(d);
+  const rows: [string, string, string, string][] = [
+    ['kind', t.ui.kind, d.kind, esc(t.kind[d.kind])],
+    [
+      'driver',
+      t.ui.driver,
+      score === null ? 'unknown' : String(Math.round(score * 10)),
+      score === null
+        ? `<div class="driver" data-unknown></div><div class="small muted mt-1">${t.ui.positionUnknown}</div>`
+        : `<div class="driver"><span class="driver-mark" style="left:${Math.round(score * 100)}%"></span></div>`,
+    ],
+    ['ring', t.ui.ring, d.radar?.ring ?? 'none', d.radar ? `<span class="ring-tag ring-${d.radar.ring}">${t.ring[d.radar.ring]}</span>` : `<span class="muted">${t.ui.notRated}</span>`],
+    ...(['initiation', 'decision'] as const).map(
+      (k): [string, string, string, string] => [k, t.axes[k][0], String(d.driving[k].value), esc(claimText(lang, k, d.driving[k].value))],
+    ),
+    [
+      'gates',
+      t.axes.gates[0],
+      d.driving.gates.map((g) => `${g.phase}:${g.approver}`).join(','),
+      d.driving.gates.length
+        ? `<ul class="space-y-1">${d.driving.gates.map((g) => `<li><span class="muted">${t.phase[g.phase]}</span> ${t.driver[g.approver]}: ${esc(g.what)}</li>`).join('')}</ul>`
+        : `<span class="muted">${ja ? 'なし' : 'None'}</span>`,
+    ],
+    ['autonomy', t.axes.autonomy[0], String(d.autonomy.value), esc(d.autonomy.value === 'unknown' ? t.ui.unknown : `${d.autonomy.value} / 5`)],
+    ...(['artifacts', 'lifecycle', 'teamScale', 'verification', 'maturity'] as const).map(
+      (k): [string, string, string, string] => [k, t.axes[k][0], JSON.stringify(d[k].value), esc(claimText(lang, k, d[k].value))],
+    ),
+    ['novelty', t.axes.novelty[0], d.novelty.verdict, esc(t.novelty[d.novelty.verdict])],
+    [
+      'origin',
+      t.axes.origin[0],
+      String(d.origin.firstSeen.value),
+      esc([d.origin.proposers.join(sep), d.origin.org].filter(Boolean).join(' / ')) +
+        `<div class="small muted">${d.origin.firstSeen.value === 'unknown' ? t.ui.unknown : fmtDate(String(d.origin.firstSeen.value), lang)}</div>`,
+    ],
+    ['stars', t.ui.stars, String(repo?.stars ?? ''), repo ? `${fmtNum(repo.stars, lang)} <span class="muted small">${esc(repo.repo)}</span>` : '<span class="muted">-</span>'],
+    ['try', t.ui.tryIt, '', d.tryIt.install[0] ? `<code class="font-mono text-[0.85em] break-all">${esc(d.tryIt.install[0].cmd)}</code>` : ''],
+  ];
+  return { id: m.id, name: d.name, href: href(lang, `methods/${m.id}/`), rows };
+});
+---
+
+<Base lang={lang} title={t.ui.nav.compare} wide>
+  <h1>{t.ui.nav.compare}</h1>
+  <p class="measure mt-3">{t.ui.compareHint}</p>
+
+  <form id="pick" class="mt-6 flex flex-wrap items-center gap-2" aria-label={t.ui.compareAdd}>
+    {
+      data.map((m) => (
+        <button type="button" class="chip" aria-pressed="false" data-id={m.id}>
+          {m.name}
+        </button>
+      ))
+    }
+    <label class="ml-4 flex items-center gap-2 text-[0.9rem]"><input type="checkbox" id="diff" checked />{t.ui.compareDiff}</label>
+  </form>
+
+  <noscript><p class="mt-6 muted">{t.ui.noJs}</p></noscript>
+  <div class="mt-8 overflow-x-auto">
+    <table class="data min-w-[640px] table-fixed" id="cmp"></table>
+  </div>
+  <script is:inline type="application/json" id="cmp-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<style is:global>
+  #cmp tr.differs th {
+    color: var(--ink);
+  }
+  #cmp tr.differs td {
+    background: color-mix(in oklab, var(--human) 7%, transparent);
+  }
+  #cmp th[scope='row'] {
+    width: 11rem;
+  }
+</style>
+
+<script>
+  type M = { id: string; name: string; href: string; rows: [string, string, string, string][] };
+  const data = JSON.parse(document.getElementById('cmp-data')!.textContent!) as M[];
+  const pick = document.getElementById('pick')!;
+  const table = document.getElementById('cmp')!;
+  const diff = document.getElementById('diff') as HTMLInputElement;
+  const MAX = 3;
+
+  const chosen = () => [...pick.querySelectorAll<HTMLButtonElement>('button[aria-pressed="true"]')].map((b) => b.dataset.id!);
+
+  function draw() {
+    const ids = chosen();
+    const ms = ids.map((id) => data.find((d) => d.id === id)!).filter(Boolean);
+    pick.querySelectorAll<HTMLButtonElement>('button[data-id]').forEach((b) => {
+      b.disabled = ms.length >= MAX && b.getAttribute('aria-pressed') !== 'true';
+      b.style.opacity = b.disabled ? '0.4' : '';
+    });
+    const q = ids.length ? `?m=${ids.join(',')}` : location.pathname;
+    history.replaceState(null, '', q);
+    if (!ms.length) {
+      table.innerHTML = '';
+      return;
+    }
+    const head = `<thead><tr><th></th>${ms.map((m) => `<th scope="col"><a href="${m.href}" class="text-[1.05rem] text-[var(--ink)]">${m.name}</a></th>`).join('')}</tr></thead>`;
+    const body = ms[0].rows
+      .map((_, i) => {
+        const vals = ms.map((m) => m.rows[i]);
+        const differs = ms.length > 1 && new Set(vals.map((v) => v[2])).size > 1 && vals[0][2] !== '';
+        return `<tr class="${diff.checked && differs ? 'differs' : ''}"><th scope="row">${vals[0][1]}</th>${vals.map((v) => `<td>${v[3]}</td>`).join('')}</tr>`;
+      })
+      .join('');
+    table.innerHTML = head + `<tbody>${body}</tbody>`;
+  }
+
+  pick.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-id]');
+    if (!b || b.disabled) return;
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+    draw();
+  });
+  diff.addEventListener('change', draw);
+
+  const initial = (new URLSearchParams(location.search).get('m') ?? 'spec-driven-development,ai-dlc,superpowers').split(',');
+  initial.slice(0, MAX).forEach((id) => pick.querySelector(`button[data-id="${id}"]`)?.setAttribute('aria-pressed', 'true'));
+  draw();
+</script>

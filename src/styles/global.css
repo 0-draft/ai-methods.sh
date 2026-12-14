@@ -258,6 +258,10 @@ table.data th {
   opacity: 1;
   stroke: var(--ink);
 }
+.aim-map.has-focus .aim-edge-root.is-lit {
+  stroke: var(--muted);
+  stroke-width: 1.4;
+}
 .aim-map.has-focus .aim-node:not(.is-lit) {
   opacity: 0.35;
 }
