@@ -6,7 +6,8 @@ import { join } from 'node:path';
 import type { z } from 'astro/zod';
 import { eraSchema, glossarySchema, logSchema, methodSchema, rootSchema, SECTIONS, UNKNOWN } from '../src/schema';
 import { applyOverlay, checkOverlay } from '../src/schema/i18n';
-import { CONTENT, readCollection, type RawEntry } from './lib/load';
+import { parse as parseYaml } from 'yaml';
+import { CONTENT, ROOT, readCollection, type RawEntry } from './lib/load';
 
 const errors: string[] = [];
 const err = (file: string, msg: string) => errors.push(`${file}: ${msg}`);
@@ -190,6 +191,37 @@ if (existsSync(statsFile)) {
   const stats = JSON.parse(readFileSync(statsFile, 'utf8')) as { repos: Record<string, unknown> };
   for (const m of methods)
     for (const r of m.data.repos) if (!stats.repos[r]) err(m.file, `repo "${r}" missing from repo-stats.json (run npm run sync:repos)`);
+}
+
+/* ---------- templates stay in step with the schema ---------- */
+
+const TEMPLATES: [string, z.ZodTypeAny, keyof typeof SECTIONS | null][] = [
+  ['method', methodSchema, 'methods'],
+  ['root', rootSchema, 'roots'],
+  ['era', eraSchema, 'history'],
+  ['glossary', glossarySchema, null],
+  ['log', logSchema, 'log'],
+];
+for (const [name, schema, col] of TEMPLATES) {
+  for (const lang of ['en', 'ja'] as const) {
+    const file = `templates/${lang === 'ja' ? 'ja/' : ''}${name}.md`;
+    const path = join(ROOT, file);
+    if (!existsSync(path)) {
+      err(file, 'missing template');
+      continue;
+    }
+    const m = readFileSync(path, 'utf8').match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+    if (!m) {
+      err(file, 'missing frontmatter');
+      continue;
+    }
+    const data = parseYaml(m[1]);
+    if (lang === 'en') {
+      const r = schema.safeParse(data);
+      if (!r.success) for (const i of r.error.issues) err(file, `${i.path.join('.')}: ${i.message}`);
+    }
+    if (col) checkSections(file, m[2], SECTIONS[col][lang]);
+  }
 }
 
 /* ---------- stray files ---------- */

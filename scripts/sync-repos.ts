@@ -1,12 +1,13 @@
 // Fetch star count / last push / latest release for every repo listed in
 // content/methods/*.md `repos:` and append a dated snapshot.
-// Run: GITHUB_TOKEN=... npm run sync:repos   (weekly in .github/workflows/sync-repos.yml)
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+// Run: GITHUB_TOKEN=... npm run sync:repos   (weekly in .github/workflows/weekly.yml)
+// With SYNC_SUMMARY=<file>, also writes a Markdown summary of what moved since
+// the previous run (new releases, archived repos, star changes) for the weekly issue.
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { methodSchema } from '../src/schema';
 import type { RepoStats } from '../src/schema/stats';
 import { CONTENT, parseCollection } from './lib/load';
-
 
 const FILE = join(CONTENT, 'data', 'repo-stats.json');
 const MAX_SNAPSHOTS = 104; // two years of weekly runs
@@ -59,3 +60,29 @@ for (const full of wanted) {
 
 writeFileSync(FILE, JSON.stringify(next, null, 2) + '\n');
 console.log(`wrote ${Object.keys(next.repos).length} repos to content/data/repo-stats.json`);
+
+const summaryFile = process.env.SYNC_SUMMARY;
+if (summaryFile) {
+  const lines: string[] = [];
+  const releases = wanted.filter((r) => {
+    const now = next.repos[r].latestRelease;
+    return now && now.tag !== prev.repos[r]?.latestRelease?.tag;
+  });
+  lines.push('### New releases since the last sync', '');
+  if (releases.length)
+    for (const r of releases) {
+      const rel = next.repos[r].latestRelease!;
+      lines.push(`- [${r} ${rel.tag}](https://github.com/${r}/releases/tag/${encodeURIComponent(rel.tag)}) (${rel.publishedAt.slice(0, 10)})`);
+    }
+  else lines.push('None.');
+  lines.push('', '### Stars', '', '| Repo | Stars | Change |', '| --- | --- | --- |');
+  for (const r of wanted) {
+    const before = prev.repos[r]?.stars;
+    const now = next.repos[r].stars;
+    const diff = before === undefined ? 'new' : `${now - before >= 0 ? '+' : ''}${now - before}`;
+    lines.push(`| ${r} | ${now} | ${diff} |`);
+  }
+  const archived = wanted.filter((r) => next.repos[r].archived);
+  if (archived.length) lines.push('', '### Archived', '', ...archived.map((r) => `- ${r}`));
+  appendFileSync(summaryFile, lines.join('\n') + '\n');
+}

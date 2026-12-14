@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "version": "0.1.0",
+  "license": "MIT",
+  "repository": "github:0-draft/ai-methods.sh",
   "scripts": {
     "dev": "astro dev",
     "validate": "node --import tsx scripts/validate.ts",
@@ -10,7 +12,9 @@
     "build": "npm run validate && astro build",
     "preview": "astro preview",
     "sync:repos": "node --import tsx scripts/sync-repos.ts",
-    "export:map": "node --import tsx scripts/export-map.ts"
+    "export:map": "node --import tsx scripts/export-map.ts",
+    "check:links": "node --import tsx scripts/check-links.ts",
+    "lint:md": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#dist\""
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -25,6 +29,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.12",
+    "markdownlint-cli2": "^0.24.2",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3"
   }
