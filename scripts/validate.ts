@@ -3,6 +3,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
+  ERA_SECTIONS,
+  eraSchema,
+  ROOT_SECTIONS,
+  rootSchema,
   glossarySchema,
   LOG_SECTIONS,
   logSchema,
@@ -70,6 +74,8 @@ function checkSources(file: string, data: { sources: { id: string; url: string }
 
 const methodEntries = readCollection('methods');
 const methodIds = new Set(methodEntries.map((e) => e.id));
+const rootEntries = readCollection('roots');
+const rootIds = new Set(rootEntries.map((e) => e.id));
 const parsedMethods: { id: string; file: string; data: ReturnType<typeof methodSchema.parse> }[] = [];
 
 for (const e of methodEntries) {
@@ -94,6 +100,8 @@ for (const e of methodEntries) {
     if (rel.target === e.id) err(e.file, 'relation points to itself');
   }
 
+  for (const r of d.roots) if (!rootIds.has(r.target)) err(e.file, `root "${r.target}" does not exist in content/roots`);
+
   if (d.kind === 'concept' && d.radar) err(e.file, 'umbrella concepts are not rated: set radar: null');
   if (d.kind !== 'concept' && !d.radar) err(e.file, 'non-concept entries need a radar ring');
   if (d.radar) {
@@ -106,6 +114,45 @@ for (const e of methodEntries) {
 
   if (d.kind !== 'concept' && d.tryIt.install.length === 0)
     err(e.file, 'methodologies, practices and toolkits need at least one install command');
+}
+
+/* ---------- roots ---------- */
+
+for (const e of rootEntries) {
+  checkForbidden(e.file, readFileSync(join(CONTENT, '..', e.file), 'utf8'));
+  const r = rootSchema.safeParse(e.data);
+  if (!r.success) {
+    for (const i of r.error.issues) err(e.file, `${i.path.join('.')}: ${i.message}`);
+    continue;
+  }
+  checkSections(e.file, e.body, ROOT_SECTIONS);
+  const used = checkSources(e.file, r.data);
+  for (const s of r.data.sources) if (!used.has(s.id)) err(e.file, `source "${s.id}" is never cited`);
+}
+
+/* ---------- history ---------- */
+
+const orders = new Set<number>();
+for (const e of readCollection('history')) {
+  checkForbidden(e.file, readFileSync(join(CONTENT, '..', e.file), 'utf8'));
+  const r = eraSchema.safeParse(e.data);
+  if (!r.success) {
+    for (const i of r.error.issues) err(e.file, `${i.path.join('.')}: ${i.message}`);
+    continue;
+  }
+  const d = r.data;
+  if (orders.has(d.order)) err(e.file, `duplicate era order ${d.order}`);
+  orders.add(d.order);
+  checkSections(e.file, e.body, ERA_SECTIONS);
+  const used = checkSources(e.file, d);
+  for (const s of d.sources) if (!used.has(s.id)) err(e.file, `source "${s.id}" is never cited`);
+  for (const ev of d.events) {
+    if (ev.src.length === 0) err(e.file, `event "${ev.label}" has no src`);
+    for (const m of ev.methods) if (!methodIds.has(m)) err(e.file, `event "${ev.label}": method "${m}" does not exist`);
+    for (const m of ev.roots) if (!rootIds.has(m)) err(e.file, `event "${ev.label}": root "${m}" does not exist`);
+  }
+  for (let i = 1; i < d.events.length; i++)
+    if (d.events[i].date < d.events[i - 1].date) err(e.file, `events must be in date order ("${d.events[i].label}")`);
 }
 
 /* ---------- glossary ---------- */

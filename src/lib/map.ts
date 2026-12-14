@@ -1,0 +1,277 @@
+// "Who's driving?" map, rendered to an SVG string at build time.
+// Used by the home page and by scripts/export-map.ts (README image), so it
+// must stay free of Astro imports.
+import type { Method, Root } from '../schema';
+import { KIND, RELATION } from './labels';
+import { driverScore } from './driver';
+
+export interface MapMethod {
+  id: string;
+  data: Pick<Method, 'name' | 'kind' | 'driving' | 'autonomy' | 'relations' | 'roots' | 'radar'>;
+}
+export interface MapRoot {
+  id: string;
+  data: Pick<Root, 'name'>;
+}
+
+export interface MapOptions {
+  /** href prefix, e.g. "/ai-methods.sh/" */
+  base: string;
+  /** standalone = self-contained colours for use as an <img> (README) */
+  standalone?: boolean;
+}
+
+const W = 1120;
+const X0 = 170;
+const X1 = W - 60;
+const BAND_H = 96;
+const TOP = 70;
+const BANDS = ['concept', 'methodology', 'practice', 'toolkit'] as const;
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** rough text width: CJK glyphs are ~1em, latin ~0.58em */
+export function textWidth(s: string, size: number) {
+  let w = 0;
+  for (const ch of s) w += /[　-鿿＀-￯]/.test(ch) ? size : size * 0.6;
+  return w;
+}
+
+interface Placed {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  score: number | null;
+  root: boolean;
+  href: string;
+}
+
+/** push overlapping boxes apart horizontally inside one band, keeping order */
+function declutter(nodes: Placed[], gap = 14) {
+  nodes.sort((a, b) => a.x - b.x);
+  for (let pass = 0; pass < 40; pass++) {
+    let moved = false;
+    for (let i = 1; i < nodes.length; i++) {
+      const a = nodes[i - 1];
+      const b = nodes[i];
+      const overlap = a.x + a.w / 2 + gap - (b.x - b.w / 2);
+      if (overlap > 0) {
+        a.x -= overlap / 2;
+        b.x += overlap / 2;
+        moved = true;
+      }
+    }
+    // keep inside the plot
+    for (const n of nodes) {
+      n.x = Math.max(X0 + n.w / 2 - 40, Math.min(X1 - n.w / 2, n.x));
+    }
+    if (!moved) break;
+  }
+}
+
+export function layoutMap(methods: MapMethod[], roots: MapRoot[]) {
+  const placed: Placed[] = [];
+  for (const [bi, kind] of BANDS.entries()) {
+    const band = methods
+      .filter((m) => m.data.kind === kind)
+      .map((m): Placed => {
+        const score = driverScore(m.data);
+        const label = m.data.name;
+        const w = textWidth(label, 15) + 30;
+        return {
+          id: m.id,
+          label,
+          x: X0 + (score ?? 0.5) * (X1 - X0),
+          y: TOP + bi * BAND_H + BAND_H / 2,
+          w,
+          h: 34,
+          score,
+          root: false,
+          href: `methods/${m.id}/`,
+        };
+      });
+    declutter(band);
+    placed.push(...band);
+  }
+
+  // roots sit under the methods that inherit them
+  const rootY = TOP + BANDS.length * BAND_H + 70;
+  const usedRoots = roots.filter((r) => methods.some((m) => m.data.roots.some((x) => x.target === r.id)));
+  const rootNodes = usedRoots.map((r): Placed => {
+    const heirs = methods.filter((m) => m.data.roots.some((x) => x.target === r.id));
+    const xs = heirs.map((h) => placed.find((p) => p.id === h.id)!.x);
+    const label = r.data.name;
+    return {
+      id: r.id,
+      label,
+      x: xs.reduce((a, b) => a + b, 0) / xs.length,
+      y: rootY,
+      w: textWidth(label, 13) + 22,
+      h: 28,
+      score: null,
+      root: true,
+      href: `roots/#${r.id}`,
+    };
+  });
+  // two staggered rows so long labels fit
+  rootNodes.sort((a, b) => a.x - b.x);
+  const rowA = rootNodes.filter((_, i) => i % 2 === 0);
+  const rowB = rootNodes.filter((_, i) => i % 2 === 1);
+  rowB.forEach((n) => (n.y += 44));
+  declutter(rowA, 18);
+  declutter(rowB, 18);
+  placed.push(...rowA, ...rowB);
+
+  const height = rootNodes.length ? rootY + 44 + 50 : TOP + BANDS.length * BAND_H + 30;
+  return { placed, height, rootY };
+}
+
+function curve(a: Placed, b: Placed) {
+  const dy = b.y - a.y;
+  if (Math.abs(dy) < 4) {
+    // same band: arc above
+    const mx = (a.x + b.x) / 2;
+    const lift = Math.min(60, Math.abs(b.x - a.x) / 3);
+    return `M${a.x},${a.y - a.h / 2} Q${mx},${a.y - a.h / 2 - lift} ${b.x},${b.y - b.h / 2}`;
+  }
+  const sy = a.y + (dy > 0 ? a.h / 2 : -a.h / 2);
+  const ey = b.y + (dy > 0 ? -b.h / 2 : b.h / 2);
+  const my = (sy + ey) / 2;
+  return `M${a.x},${sy} C${a.x},${my} ${b.x},${my} ${b.x},${ey}`;
+}
+
+export function renderMap(methods: MapMethod[], roots: MapRoot[], opts: MapOptions): string {
+  const { placed, height, rootY } = layoutMap(methods, roots);
+  const byId = new Map(placed.filter((p) => !p.root).map((p) => [p.id, p]));
+  const rootById = new Map(placed.filter((p) => p.root).map((p) => [p.id, p]));
+  const out: string[] = [];
+
+  out.push(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${height}" class="aim-map" role="img" aria-labelledby="aim-map-title aim-map-desc" font-family="ui-sans-serif, system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif">`,
+    `<title id="aim-map-title">Who's driving? — AI 駆動開発の手法マップ</title>`,
+    `<desc id="aim-map-desc">横軸は作業を誰が運転するか (左が人間、右が AI)。縦は抽象度。線は手法同士の関係、下段はもとになった考え方。</desc>`,
+  );
+
+  if (opts.standalone) {
+    out.push(`<style>
+      .aim-map{--ink:#1c1b19;--muted:#6b6760;--line:#d9d4ca;--paper:#faf8f3;--human:#1f6f8b;--ai:#d1491c;--compete:#b3261e}
+      @media (prefers-color-scheme: dark){.aim-map{--ink:#ece8df;--muted:#a19c92;--line:#3a3833;--paper:#16150f;--human:#5bb1cf;--ai:#f07a4b;--compete:#f2867d}}
+    </style>`);
+    out.push(`<rect width="${W}" height="${height}" fill="var(--paper)"/>`);
+  }
+
+  out.push(`<defs>
+    <marker id="aim-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+    <linearGradient id="aim-axis" x1="0" x2="1"><stop offset="0" stop-color="var(--human)"/><stop offset="1" stop-color="var(--ai)"/></linearGradient>
+  </defs>`);
+
+  // axis
+  const axisY = 34;
+  out.push(
+    `<g class="aim-axis">`,
+    `<rect x="${X0 - 40}" y="${axisY - 3}" width="${X1 - X0 + 40}" height="6" rx="3" fill="url(#aim-axis)"/>`,
+    `<text x="${X0 - 40}" y="${axisY - 12}" font-size="13" fill="var(--human)" font-weight="600">← 人間が運転する</text>`,
+    `<text x="${X1}" y="${axisY - 12}" font-size="13" fill="var(--ai)" font-weight="600" text-anchor="end">AI が運転する →</text>`,
+    `</g>`,
+  );
+
+  // bands
+  for (const [bi, kind] of BANDS.entries()) {
+    const y = TOP + bi * BAND_H;
+    out.push(
+      `<line x1="20" x2="${W - 20}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`,
+      `<text x="24" y="${y + BAND_H / 2 + 5}" font-size="13" fill="var(--muted)" letter-spacing="0.06em">${KIND[kind]}</text>`,
+    );
+  }
+  if (placed.some((p) => p.root)) {
+    const y = rootY - 40;
+    out.push(
+      `<line x1="20" x2="${W - 20}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/>`,
+      `<text x="24" y="${rootY + 22}" font-size="13" fill="var(--muted)">もとになった</text>`,
+      `<text x="24" y="${rootY + 40}" font-size="13" fill="var(--muted)">考え方</text>`,
+    );
+  }
+
+  // lineage edges (faint)
+  out.push(`<g class="aim-edges-roots" fill="none">`);
+  for (const m of methods) {
+    const a = byId.get(m.id)!;
+    for (const r of m.data.roots) {
+      const b = rootById.get(r.target);
+      if (!b) continue;
+      out.push(
+        `<path d="${curve(a, b)}" stroke="var(--line)" stroke-width="1.2" data-from="${m.id}" data-to="${r.target}" class="aim-edge aim-edge-root"/>`,
+      );
+    }
+  }
+  out.push(`</g>`);
+
+  // method relations
+  out.push(`<g class="aim-edges" fill="none">`);
+  const seen = new Set<string>();
+  for (const m of methods) {
+    for (const rel of m.data.relations) {
+      const a = byId.get(m.id);
+      const b = byId.get(rel.target);
+      if (!a || !b) continue;
+      // competes / complements are symmetric: draw once
+      if (rel.type === 'competes' || rel.type === 'complements') {
+        const key = [m.id, rel.target].sort().join('|') + rel.type;
+        if (seen.has(key)) continue;
+        seen.add(key);
+      }
+      const style =
+        rel.type === 'includes'
+          ? `stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)"`
+          : rel.type === 'competes'
+            ? `stroke="var(--compete)" stroke-width="1.6" stroke-dasharray="6 5"`
+            : rel.type === 'complements'
+              ? `stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"`
+              : `stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="7 4" marker-end="url(#aim-arrow)"`;
+      out.push(
+        `<path d="${curve(a, b)}" ${style} data-from="${m.id}" data-to="${rel.target}" class="aim-edge"><title>${esc(a.label)} → ${RELATION[rel.type]} → ${esc(b.label)}</title></path>`,
+      );
+    }
+  }
+  out.push(`</g>`);
+
+  // nodes
+  out.push(`<g class="aim-nodes">`);
+  for (const p of placed) {
+    const x = p.x - p.w / 2;
+    const y = p.y - p.h / 2;
+    const pct = p.score === null ? 50 : Math.round(p.score * 100);
+    const stroke = p.root ? 'var(--muted)' : `color-mix(in oklab, var(--human), var(--ai) ${pct}%)`;
+    const href = opts.base + p.href;
+    out.push(
+      `<a href="${esc(href)}" class="aim-node${p.root ? ' aim-node-root' : ''}" data-node="${p.id}"${p.root ? ' data-root="1"' : ''}>`,
+      `<rect x="${x}" y="${y}" width="${p.w}" height="${p.h}" rx="${p.h / 2}" fill="var(--paper)" stroke="${stroke}" stroke-width="${p.root ? 1 : 2}"${p.score === null && !p.root ? ' stroke-dasharray="4 3"' : ''}/>`,
+      p.root
+        ? ''
+        : `<circle cx="${x + 14}" cy="${p.y}" r="4" fill="${stroke}"/>`,
+      `<text x="${p.root ? p.x : p.x + 5}" y="${p.y + (p.root ? 4.5 : 5)}" font-size="${p.root ? 13 : 15}" text-anchor="middle" fill="var(--ink)" font-weight="${p.root ? 400 : 600}">${esc(p.label)}</text>`,
+      `</a>`,
+    );
+  }
+  out.push(`</g>`);
+
+  // legend
+  const ly = height - 18;
+  if (!placed.some((p) => p.root)) out.push(`<g/>`);
+  out.push(
+    `<g font-size="12" fill="var(--muted)" class="aim-legend">`,
+    `<line x1="${X0}" x2="${X0 + 34}" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)"/><text x="${X0 + 42}" y="${ly}">包含</text>`,
+    `<line x1="${X0 + 90}" x2="${X0 + 124}" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="7 4" marker-end="url(#aim-arrow)"/><text x="${X0 + 132}" y="${ly}">派生・実装</text>`,
+    `<line x1="${X0 + 214}" x2="${X0 + 248}" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--compete)" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${X0 + 256}" y="${ly}">競合</text>`,
+    `<line x1="${X0 + 304}" x2="${X0 + 338}" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/><text x="${X0 + 346}" y="${ly}">補完</text>`,
+    `<line x1="${X0 + 394}" x2="${X0 + 428}" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--line)" stroke-width="1.2"/><text x="${X0 + 436}" y="${ly}">受け継いだ考え方</text>`,
+    `<rect x="${X0 + 560}" y="${ly - 12}" width="30" height="14" rx="7" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/><text x="${X0 + 598}" y="${ly}">位置が未確認</text>`,
+    `</g>`,
+  );
+
+  out.push(`</svg>`);
+  return out.join('\n');
+}

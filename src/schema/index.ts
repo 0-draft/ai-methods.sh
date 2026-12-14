@@ -157,6 +157,19 @@ export const methodSchema = z.object({
     minimal: z.array(z.string()).min(1).max(5),
   }),
 
+  /** Pre-existing ideas this method builds on (content/roots/). */
+  roots: z
+    .array(
+      z.object({
+        target: z.string(),
+        how: z.string(),
+        /** true = the method's own docs name it; false = editorial inference */
+        named: z.boolean(),
+        src: srcIds,
+      }),
+    )
+    .default([]),
+
   repos: z.array(z.string().regex(/^[\w.-]+\/[\w.-]+$/)).default([]),
 
   events: z
@@ -167,6 +180,50 @@ export const methodSchema = z.object({
 });
 
 export type Method = z.infer<typeof methodSchema>;
+
+/* ---------- roots: the ideas the methods are built from ---------- */
+
+export const ROOT_KINDS = ['process', 'practice', 'principle', 'technique'] as const;
+
+export const rootSchema = z.object({
+  name: z.string(),
+  aka: z.array(z.string()).default([]),
+  kind: z.enum(ROOT_KINDS),
+  summary: z.string().min(10).max(200),
+  proposers: z.array(z.string()).default([]),
+  firstSeen: claim(fuzzyDate),
+  sources: z.array(source).min(1),
+  updated: isoDate,
+});
+
+export type Root = z.infer<typeof rootSchema>;
+
+/* ---------- history: eras ---------- */
+
+export const eraSchema = z.object({
+  title: z.string(),
+  order: z.number().int(),
+  from: fuzzyDate,
+  to: fuzzyDate.nullable(),
+  /** who was driving in this era */
+  driver: z.enum(DRIVERS),
+  summary: z.string().min(10).max(240),
+  events: z
+    .array(
+      z.object({
+        date: fuzzyDate,
+        label: z.string(),
+        src: srcIds,
+        methods: z.array(z.string()).default([]),
+        roots: z.array(z.string()).default([]),
+      }),
+    )
+    .min(1),
+  sources: z.array(source).min(1),
+  updated: isoDate,
+});
+
+export type Era = z.infer<typeof eraSchema>;
 
 /* ---------- glossary ---------- */
 
@@ -206,5 +263,8 @@ export const METHOD_SECTIONS = [
   '試し方',
   '一次情報',
 ] as const;
+
+export const ROOT_SECTIONS = ['考え方', 'AI 時代にどう引き継がれたか'] as const;
+export const ERA_SECTIONS = ['何が起きたか', '誰が運転していたか'] as const;
 
 export const LOG_SECTIONS = ['何が変わったか', 'なぜ大事か', '既存の何と重なるか'] as const;

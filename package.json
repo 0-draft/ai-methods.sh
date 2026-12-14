@@ -5,12 +5,12 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
-    "validate": "tsx scripts/validate.ts",
+    "validate": "node --import tsx scripts/validate.ts",
     "check": "astro check",
     "build": "npm run validate && astro build",
     "preview": "astro preview",
-    "sync:repos": "tsx scripts/sync-repos.ts",
-    "export:map": "tsx scripts/export-map.ts"
+    "sync:repos": "node --import tsx scripts/sync-repos.ts",
+    "export:map": "node --import tsx scripts/export-map.ts"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
