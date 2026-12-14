@@ -171,10 +171,3 @@ Vendor articles often cite productivity numbers, but independent verification is
 ## Try it
 
 On GitHub, assign Copilot to an issue and a PR comes back (cloud agent must be enabled). With Claude Code, run `/install-github-app` to install the GitHub App and workflow, then comment `@claude` on an issue or PR.
-
-## Primary sources
-
-- [Microsoft Azure Blog: Agentic DevOps](https://azure.microsoft.com/en-us/blog/agentic-devops-evolving-software-development-with-github-copilot-and-microsoft-azure/)
-- [GitHub Docs: Copilot cloud agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github)
-- [Claude Code docs: GitHub Actions](https://code.claude.com/docs/en/github-actions)
-- [Thoughtworks: agentic software development life cycle](https://www.thoughtworks.com/insights/articles/preparing-your-team-for-agentic-software-development-life-cycle)

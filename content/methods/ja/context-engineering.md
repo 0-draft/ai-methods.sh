@@ -83,12 +83,3 @@ events:
 ## 試し方
 
 Claude Code なら `/init` で CLAUDE.md の叩き台ができる。AGENTS.md を使うエージェント (Codex、Cursor、Copilot coding agent など) と共用するなら、AGENTS.md を正本にして CLAUDE.md から `@AGENTS.md` で読み込む構成もある。
-
-## 一次情報
-
-- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
-- [LangChain: Context Engineering for Agents](https://www.langchain.com/blog/context-engineering-for-agents)
-- [Tobi Lütke の投稿](https://x.com/tobi/status/1935533422589399127)
-- [Karpathy の投稿](https://x.com/karpathy/status/1937902205765607626)
-- [Claude Code docs: memory](https://code.claude.com/docs/en/memory)
-- [AGENTS.md](https://agents.md/)

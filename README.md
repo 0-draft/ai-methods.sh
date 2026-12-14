@@ -14,14 +14,14 @@ New names for AI-assisted ways of building software show up every few weeks. Mos
 
 | Method | Kind | Ring | In one line | GitHub ★ |
 | --- | --- | --- | --- | --- |
-| [Context Engineering](https://0-draft.github.io/ai-methods.sh/methods/context-engineering/) | Practice | Adopt | Designing everything passed to the LLM (instruction files, retrieved information, tools, compressed history) so that each inference gets the minimum it needs. | [28k](https://github.com/humanlayer/12-factor-agents) |
+| [Context Engineering](https://0-draft.github.io/ai-methods.sh/methods/context-engineering/) | Practice | Adopt | Designing everything passed to the LLM (instruction files, retrieved information, tools, compressed history) so that each inference gets the minimum it needs. |  |
 | [Spec-Driven Development](https://0-draft.github.io/ai-methods.sh/methods/spec-driven-development/) | Methodology | Trial | Writing and reviewing the spec, plan and tasks in Markdown before the AI writes code, and keeping them as input for the AI. The best-known implementation is github/spec-kit. | [156k](https://github.com/github/spec-kit) |
 | [Superpowers](https://0-draft.github.io/ai-methods.sh/methods/superpowers/) | Toolkit | Trial | A plugin that makes a coding agent follow a design → plan → TDD implementation → review procedure, written as skills. A human approves at design, plan and merge. | [338k](https://github.com/obra/superpowers) |
 | [AI-DLC](https://0-draft.github.io/ai-methods.sh/methods/ai-dlc/) | Methodology | Assess | A development lifecycle defined by AWS. The AI proposes a plan and asks questions, and a human approves at the end of each stage. | [6.6k](https://github.com/awslabs/aidlc-workflows) |
 | [BMAD Method](https://0-draft.github.io/ai-methods.sh/methods/bmad-method/) | Methodology | Assess | A framework that assigns roles such as analyst, PM, architect and developer to AI personas and runs the work from planning to implementation like an agile team. | [57k](https://github.com/bmad-code-org/BMAD-METHOD) |
 | [Vibe Coding](https://0-draft.github.io/ai-methods.sh/methods/vibe-coding/) | Practice | Hold | Building by chatting with the AI, accepting all generated code without reading it, and checking only whether it seems to work. Named by Karpathy in February 2025. |  |
 | [Agentic SDLC](https://0-draft.github.io/ai-methods.sh/methods/agentic-sdlc/) | Umbrella term | Not rated (umbrella term) | An umbrella term for a development lifecycle in which agents handle planning, implementation, testing, review, release and operations, while humans state the intent and oversee the results. |  |
-| [AIDD](https://0-draft.github.io/ai-methods.sh/methods/aidd/) | Umbrella term | Not rated (umbrella term) | An umbrella term for making AI the main producer in development. There is no proposer and no standard definition, and its meaning ranges from "humans stay accountable" to "fully automated" depending on who uses it. | [391](https://github.com/paralleldrive/aidd) |
+| [AIDD](https://0-draft.github.io/ai-methods.sh/methods/aidd/) | Umbrella term | Not rated (umbrella term) | An umbrella term for making AI the main producer in development. There is no proposer and no standard definition, and its meaning ranges from "humans stay accountable" to "fully automated" depending on who uses it. |  |
 
 Stars as of 2026-12-14.
 

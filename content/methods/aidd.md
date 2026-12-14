@@ -116,7 +116,7 @@ tryIt:
   minimal:
     - Read the 4 values and 12 principles at ai-driven-development.org and compare them with how your team works now
     - Using "Do not delegate what you cannot evaluate" as the test, review the work you currently hand to agents
-repos: [paralleldrive/aidd]
+repos: []
 events:
   - date: 2024-03-13
     label: Microsoft researchers publish AutoDev (Automated AI-Driven Development)
@@ -167,10 +167,3 @@ For a concrete shape, look at specific methods such as AI-DLC, Spec-Driven Devel
 ## Try it
 
 There is no standard way to adopt it. Of the frameworks using the AIDD name, paralleldrive/aidd can be tried with `npx aidd`. It contains a TDD skill and the /discover, /task, /execute and /review commands.
-
-## Primary sources
-
-- [AutoDev: Automated AI-Driven Development (arXiv)](https://arxiv.org/abs/2403.08299)
-- [The Manifesto for AI-Driven Development](https://www.ai-driven-development.org/)
-- [Basalo: AIDD Manifesto (archived 2024-12)](http://web.archive.org/web/20241224102049/https://aiddbot.com/aidd-manifesto)
-- [paralleldrive/aidd](https://github.com/paralleldrive/aidd)

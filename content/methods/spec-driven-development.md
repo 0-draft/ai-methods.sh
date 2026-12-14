@@ -268,12 +268,3 @@ Her assessment is that current tools are in practice spec-first. Only Tessl goes
 3. In the agent, run the commands in order starting from constitution
 
 In Copilot's skills mode the commands are `/speckit-*`, and in Codex they are `$speckit-*`. The `/specify` and `uvx --from git+...` forms in 2025 articles are outdated.
-
-## Primary sources
-
-- [github/spec-kit](https://github.com/github/spec-kit)
-- [spec-driven.md](https://github.com/github/spec-kit/blob/main/spec-driven.md)
-- [agentic-sdd.md (commands and gates)](https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md)
-- [GitHub Blog introduction](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/)
-- [Introducing Kiro](https://kiro.dev/blog/introducing-kiro/)
-- [Böckeler: Understanding Spec-Driven-Development](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)

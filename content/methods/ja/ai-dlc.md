@@ -117,11 +117,3 @@ AWS の Raja SP らがまとめた、要件から運用までのライフサイ�
 4. 質問に答え、ステージごとに承認する
 
 旧 v0.1.5 のルールファイル版は、`core-workflow.md` を `CLAUDE.md` としてコピーするだけで試せる。手順は v0.1.5 の README にある。
-
-## 一次情報
-
-- [AI-DLC Method Definition (PDF)](https://prod.d13rzhkk8cj2z0.amplifyapp.com/aidlc.pdf)
-- [AWS DevOps Blog: AI-Driven Development Life Cycle](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/)
-- [AWS DevOps Blog: Open-Sourcing Adaptive Workflows for AI-DLC](https://aws.amazon.com/blogs/devops/open-sourcing-adaptive-workflows-for-ai-driven-development-life-cycle-ai-dlc/)
-- [awslabs/aidlc-workflows](https://github.com/awslabs/aidlc-workflows)
-- [Glossary (v2)](https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/glossary.md)

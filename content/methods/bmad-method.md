@@ -254,10 +254,3 @@ In v7 the Scrum Master and QA were removed from the core personas, and testing m
 3. Tell the `bmad` agent what you want to build
 
 To use the old v6, run `npx bmad-method@6 install`.
-
-## Primary sources
-
-- [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)
-- [How BMad works (v7)](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/start/how-bmad-works.md)
-- [Agents (v7)](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/agents/agents.md)
-- [v4.39.0 user guide](https://github.com/bmad-code-org/BMAD-METHOD/blob/v4.39.0/docs/user-guide.md)

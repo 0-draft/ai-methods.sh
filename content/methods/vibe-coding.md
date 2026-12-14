@@ -171,9 +171,3 @@ This knowledge base uses the **original definition** (not reading the code).
 ## Try it
 
 Any agentic editor works. Karpathy was talking to Cursor's Composer by voice input. Build something for about an hour using the minimal steps above, then read the code at the end. You will see clearly what was going on.
-
-## Primary sources
-
-- [Karpathy's post (2025-02-02)](https://x.com/karpathy/status/1886192184808149383)
-- [Karpathy's post (2026-02-04)](https://x.com/karpathy/status/2019137879310836075)
-- [Simon Willison: Not all AI-assisted programming is vibe coding](https://simonwillison.net/2025/Mar/19/vibe-coding/)

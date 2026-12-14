@@ -98,10 +98,3 @@ Superpowers は、これらを人間が規律として守るものから、エ�
 ## 試し方
 
 Claude Code なら `/plugin install superpowers@claude-plugins-official` で入る。Codex、Cursor、Gemini CLI、Copilot CLI など、ほかの実行環境のコマンドは README にある。導入後に小さな機能を頼み、設計と計画の承認を一周すると流れが掴める。
-
-## 一次情報
-
-- [obra/superpowers](https://github.com/obra/superpowers)
-- [skills/](https://github.com/obra/superpowers/tree/main/skills)
-- [Jesse Vincent: Superpowers (2025-10-09)](https://blog.fsck.com/2025/10/09/superpowers/)
-- [v7.1.0 release](https://github.com/obra/superpowers/releases/tag/v7.1.0)

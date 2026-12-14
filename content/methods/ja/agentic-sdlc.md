@@ -80,10 +80,3 @@ AI-DLC はフェーズ、儀式、リポジトリを備えた具体的な手順�
 ## 試し方
 
 GitHub なら、issue に Copilot をアサインすると PR が返ってくる (cloud agent の有効化が必要)。Claude Code なら `/install-github-app` で GitHub App とワークフローを入れ、issue や PR に `@claude` とコメントする。
-
-## 一次情報
-
-- [Microsoft Azure Blog: Agentic DevOps](https://azure.microsoft.com/en-us/blog/agentic-devops-evolving-software-development-with-github-copilot-and-microsoft-azure/)
-- [GitHub Docs: Copilot cloud agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github)
-- [Claude Code docs: GitHub Actions](https://code.claude.com/docs/en/github-actions)
-- [Thoughtworks: agentic software development life cycle](https://www.thoughtworks.com/insights/articles/preparing-your-team-for-agentic-software-development-life-cycle)

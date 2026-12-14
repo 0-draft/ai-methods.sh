@@ -110,10 +110,3 @@ Brian Madison が始めたフレームワークで、アジャイルチームの
 3. `bmad` エージェントに作りたいものを伝える
 
 旧 v6 を使う場合は `npx bmad-method@6 install` を実行する。
-
-## 一次情報
-
-- [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)
-- [How BMad works (v7)](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/start/how-bmad-works.md)
-- [Agents (v7)](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/agents/agents.md)
-- [v4.39.0 user guide](https://github.com/bmad-code-org/BMAD-METHOD/blob/v4.39.0/docs/user-guide.md)

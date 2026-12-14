@@ -117,12 +117,3 @@ Böckeler は SDD を 3 段階に分けている。
 3. エージェント上で constitution から順にコマンドを実行する
 
 Copilot の skills モードではコマンドが `/speckit-*`、Codex では `$speckit-*` になる。2025 年の記事にある `/specify` や `uvx --from git+...` は古い書き方。
-
-## 一次情報
-
-- [github/spec-kit](https://github.com/github/spec-kit)
-- [spec-driven.md](https://github.com/github/spec-kit/blob/main/spec-driven.md)
-- [agentic-sdd.md (コマンドとゲート)](https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md)
-- [GitHub Blog の紹介記事](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/)
-- [Introducing Kiro](https://kiro.dev/blog/introducing-kiro/)
-- [Böckeler: Understanding Spec-Driven-Development](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)

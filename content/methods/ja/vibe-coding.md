@@ -75,9 +75,3 @@ Karpathy の元の投稿の言葉を借りれば、"forget that the code even ex
 ## 試し方
 
 エージェント型のエディタなら何でもよい。Karpathy は Cursor の Composer に音声入力で話しかけていた。上の minimal の手順で 1 時間ほど作ってみて、最後にコードを読むと、何が起きていたかがよく分かる。
-
-## 一次情報
-
-- [Karpathy の投稿 (2025-02-02)](https://x.com/karpathy/status/1886192184808149383)
-- [Karpathy の投稿 (2026-02-04)](https://x.com/karpathy/status/2019137879310836075)
-- [Simon Willison: Not all AI-assisted programming is vibe coding](https://simonwillison.net/2025/Mar/19/vibe-coding/)

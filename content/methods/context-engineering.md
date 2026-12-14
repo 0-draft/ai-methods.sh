@@ -154,7 +154,7 @@ tryIt:
     - Read the generated CLAUDE.md and cut everything except build and test commands and repository-specific conventions (aim for under 200 lines)
     - Move detailed conventions into path-scoped rules or separate files that are read only when needed
     - Compare the same task with and without the instruction file
-repos: [humanlayer/12-factor-agents]
+repos: []
 events:
   - date: 2025-06-19
     label: Tobi Lütke prefers the term context engineering over prompt engineering
@@ -222,12 +222,3 @@ AGENTS.md moved under the Agentic AI Foundation, part of the Linux Foundation, i
 ## Try it
 
 In Claude Code, `/init` produces a first draft of CLAUDE.md. If you share it with agents that read AGENTS.md (Codex, Cursor, Copilot coding agent and others), one setup keeps AGENTS.md as the source of truth and imports it from CLAUDE.md with `@AGENTS.md`.
-
-## Primary sources
-
-- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
-- [LangChain: Context Engineering for Agents](https://www.langchain.com/blog/context-engineering-for-agents)
-- [Tobi Lütke's post](https://x.com/tobi/status/1935533422589399127)
-- [Karpathy's post](https://x.com/karpathy/status/1937902205765607626)
-- [Claude Code docs: memory](https://code.claude.com/docs/en/memory)
-- [AGENTS.md](https://agents.md/)

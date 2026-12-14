@@ -254,11 +254,3 @@ Note that the 2025 paper, blog posts and v0.1 line (3 phases, `aidlc-docs/`) are
 4. Answer the questions and approve each stage
 
 The old v0.1.5 rules file version can be tried by copying `core-workflow.md` as `CLAUDE.md`. The steps are in the v0.1.5 README.
-
-## Primary sources
-
-- [AI-DLC Method Definition (PDF)](https://prod.d13rzhkk8cj2z0.amplifyapp.com/aidlc.pdf)
-- [AWS DevOps Blog: AI-Driven Development Life Cycle](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/)
-- [AWS DevOps Blog: Open-Sourcing Adaptive Workflows for AI-DLC](https://aws.amazon.com/blogs/devops/open-sourcing-adaptive-workflows-for-ai-driven-development-life-cycle-ai-dlc/)
-- [awslabs/aidlc-workflows](https://github.com/awslabs/aidlc-workflows)
-- [Glossary (v2)](https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/glossary.md)

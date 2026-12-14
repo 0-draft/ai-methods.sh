@@ -204,10 +204,3 @@ The author writes that he used principles of persuasion to get the agent to comp
 ## Try it
 
 In Claude Code, install it with `/plugin install superpowers@claude-plugins-official`. Commands for other runtimes such as Codex, Cursor, Gemini CLI and Copilot CLI are in the README. After installing, ask for a small feature and go once through the design and plan approvals to get a feel for the flow.
-
-## Primary sources
-
-- [obra/superpowers](https://github.com/obra/superpowers)
-- [skills/](https://github.com/obra/superpowers/tree/main/skills)
-- [Jesse Vincent: Superpowers (2025-10-09)](https://blog.fsck.com/2025/10/09/superpowers/)
-- [v7.1.0 release](https://github.com/obra/superpowers/releases/tag/v7.1.0)

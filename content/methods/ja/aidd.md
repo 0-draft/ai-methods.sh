@@ -73,10 +73,3 @@ aidd.io には仕様が載っておらず、別の研修サイトへリダイレ
 ## 試し方
 
 決まった導入手順はない。AIDD を名乗るフレームワークのうち、paralleldrive/aidd は `npx aidd` で試せる。中身は TDD の skill と、/discover・/task・/execute・/review の各コマンドである。
-
-## 一次情報
-
-- [AutoDev: Automated AI-Driven Development (arXiv)](https://arxiv.org/abs/2403.08299)
-- [The Manifesto for AI-Driven Development](https://www.ai-driven-development.org/)
-- [Basalo: AIDD Manifesto (2024-12 時点のアーカイブ)](http://web.archive.org/web/20241224102049/https://aiddbot.com/aidd-manifesto)
-- [paralleldrive/aidd](https://github.com/paralleldrive/aidd)
