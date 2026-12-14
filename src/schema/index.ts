@@ -1,0 +1,210 @@
+// Single source of truth for every frontmatter shape.
+// Imported by src/content.config.ts (Astro) and scripts/* (CI / tooling).
+import { z } from 'astro/zod';
+
+/* ---------- enums ---------- */
+
+export const KINDS = ['concept', 'methodology', 'practice', 'toolkit'] as const;
+export const DRIVERS = ['human', 'mixed', 'ai'] as const;
+export const ARTIFACTS = [
+  'requirements',
+  'spec',
+  'design',
+  'plan',
+  'tasks',
+  'code',
+  'tests',
+  'context',
+  'decision-log',
+] as const;
+export const PHASES = [
+  'requirements',
+  'design',
+  'implementation',
+  'testing',
+  'review',
+  'deploy',
+  'operations',
+] as const;
+export const SCALES = ['solo', 'team', 'enterprise'] as const;
+export const VERIFICATION = [
+  'human-review',
+  'tests',
+  'ai-review',
+  'ci',
+  'phase-gates',
+] as const;
+export const MATURITY = ['emerging', 'growing', 'established', 'declining'] as const;
+export const NOVELTY = ['new', 'mixed', 'rebundle'] as const;
+export const RINGS = ['adopt', 'trial', 'assess', 'hold'] as const;
+export const MOVEMENTS = ['new', 'in', 'out', 'unchanged'] as const;
+export const RELATIONS = [
+  'includes',
+  'derives-from',
+  'implements',
+  'competes',
+  'complements',
+] as const;
+export const LOG_CHANGES = ['new', 'update', 'release', 'deprecation', 'analysis'] as const;
+
+export const UNKNOWN = 'unknown' as const;
+
+/* ---------- primitives ---------- */
+
+/** YYYY, YYYY-MM or YYYY-MM-DD. Precision is kept, never invented. */
+export const fuzzyDate = z
+  .string()
+  .regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, 'date must be YYYY, YYYY-MM or YYYY-MM-DD');
+export const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD');
+
+/** ids of entries in this file's `sources` list */
+const srcIds = z.array(z.string()).default([]);
+
+export const source = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  url: z.url(),
+  title: z.string().min(1),
+  /** primary = the proposer / vendor / repo itself; secondary = reporting or analysis */
+  kind: z.enum(['primary', 'secondary']),
+  checked: isoDate,
+});
+
+/** A claim: a value plus the sources that support it. `unknown` renders as 「未確認」. */
+const claim = <T extends z.ZodTypeAny>(value: T) =>
+  z.object({
+    value: z.union([value, z.literal(UNKNOWN)]),
+    src: srcIds,
+    note: z.string().optional(),
+  });
+
+/* ---------- methods ---------- */
+
+export const methodSchema = z.object({
+  name: z.string(),
+  aka: z.array(z.string()).default([]),
+  kind: z.enum(KINDS),
+  /** one sentence, plain, no marketing */
+  summary: z.string().min(10).max(160),
+  sources: z.array(source).min(1),
+
+  driving: z.object({
+    initiation: claim(z.enum(DRIVERS)),
+    decision: claim(z.enum(DRIVERS)),
+    gates: z
+      .array(
+        z.object({
+          phase: z.enum(PHASES),
+          approver: z.enum(DRIVERS),
+          what: z.string(),
+          src: srcIds,
+        }),
+      )
+      .default([]),
+    gatesNote: z.string().optional(),
+  }),
+  artifacts: claim(z.array(z.enum(ARTIFACTS)).min(1)),
+  lifecycle: claim(z.array(z.enum(PHASES)).min(1)),
+  teamScale: claim(z.array(z.enum(SCALES)).min(1)),
+  /** 1 = completion, 2 = chat/pair, 3 = task agent under review, 4 = multi-step agent with gates, 5 = unattended */
+  autonomy: claim(z.number().int().min(1).max(5)),
+  verification: claim(z.array(z.enum(VERIFICATION)).min(1)),
+  origin: z.object({
+    proposers: z.array(z.string()).default([]),
+    org: z.string().optional(),
+    firstSeen: claim(fuzzyDate),
+  }),
+  maturity: claim(z.enum(MATURITY)),
+  novelty: z.object({
+    verdict: z.enum(NOVELTY),
+    newElements: z.array(z.string()).default([]),
+    rebundledFrom: z.array(z.string()).default([]),
+    src: srcIds,
+  }),
+
+  /** Editorial judgement. `null` for umbrella concepts, which are not rated. */
+  radar: z
+    .object({
+      ring: z.enum(RINGS),
+      rationale: z.string().min(10),
+      history: z
+        .array(
+          z.object({
+            date: isoDate,
+            ring: z.enum(RINGS),
+            movement: z.enum(MOVEMENTS),
+            note: z.string(),
+          }),
+        )
+        .min(1),
+    })
+    .nullable(),
+
+  relations: z
+    .array(
+      z.object({
+        type: z.enum(RELATIONS),
+        target: z.string(),
+        note: z.string().optional(),
+        src: srcIds,
+      }),
+    )
+    .default([]),
+
+  tryIt: z.object({
+    install: z
+      .array(z.object({ label: z.string(), cmd: z.string(), src: srcIds }))
+      .default([]),
+    minimal: z.array(z.string()).min(1).max(5),
+  }),
+
+  repos: z.array(z.string().regex(/^[\w.-]+\/[\w.-]+$/)).default([]),
+
+  events: z
+    .array(z.object({ date: fuzzyDate, label: z.string(), src: srcIds }))
+    .default([]),
+
+  updated: isoDate,
+});
+
+export type Method = z.infer<typeof methodSchema>;
+
+/* ---------- glossary ---------- */
+
+export const glossarySchema = z.object({
+  term: z.string(),
+  full: z.string().optional(),
+  aliases: z.array(z.string()).default([]),
+  summary: z.string().min(10).max(200),
+  confusedWith: z
+    .array(z.object({ term: z.string(), difference: z.string() }))
+    .default([]),
+  methods: z.array(z.string()).default([]),
+  sources: z.array(source).min(1),
+  updated: isoDate,
+});
+
+export type GlossaryEntry = z.infer<typeof glossarySchema>;
+
+/* ---------- log ---------- */
+
+export const logSchema = z.object({
+  date: isoDate,
+  title: z.string(),
+  change: z.enum(LOG_CHANGES),
+  methods: z.array(z.string()).default([]),
+  sources: z.array(source).min(1),
+});
+
+export type LogEntry = z.infer<typeof logSchema>;
+
+/* ---------- body structure ---------- */
+
+export const METHOD_SECTIONS = [
+  '一言でいうと',
+  '何が新しいのか／何が束ね直しか',
+  '向いている場面・向いていない場面',
+  '試し方',
+  '一次情報',
+] as const;
+
+export const LOG_SECTIONS = ['何が変わったか', 'なぜ大事か', '既存の何と重なるか'] as const;
