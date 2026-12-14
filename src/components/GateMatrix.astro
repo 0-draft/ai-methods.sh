@@ -1,0 +1,103 @@
+---
+// Method × lifecycle phase. Each cell says whether the method covers the phase
+// and who signs off there: a cobalt dot is a human gate, a magenta dot an AI gate.
+// A covered phase with no dot runs without a sign-off.
+import type { Method } from '../schema';
+import { PHASES } from '../schema';
+import type { Lang } from '../schema/i18n';
+import { L } from '../lib/labels';
+import { href } from '../lib/paths';
+
+interface Row {
+  id: string;
+  data: Method;
+}
+interface Props {
+  lang: Lang;
+  rows: Row[];
+  /** single-method strip for the detail page: no name column, no links */
+  strip?: boolean;
+  caption?: string;
+}
+const { lang, rows, strip = false, caption } = Astro.props;
+const t = L(lang);
+const ja = lang === 'ja';
+const W = {
+  human: ja ? '人間が承認' : 'Human signs off',
+  ai: ja ? 'AI が承認' : 'AI signs off',
+  mixed: ja ? '人間と AI' : 'Human and AI',
+  open: ja ? '扱うが承認なし' : 'Covered, no sign-off',
+  none: ja ? '扱わない' : 'Not covered',
+  unknown: ja ? '未確認' : 'Unverified',
+};
+
+function cell(m: Method, p: (typeof PHASES)[number]) {
+  const lc = m.lifecycle.value;
+  const covered = Array.isArray(lc) ? lc.includes(p) : null;
+  const gates = m.driving.gates.filter((g) => g.phase === p);
+  return { covered, gates };
+}
+---
+
+<div class={strip ? 'gm gm-strip' : 'gm'}>
+  <table class="gm-table">
+    {caption && <caption class="sr-only">{caption}</caption>}
+    <colgroup>
+      {!strip && <col class="gm-c-name" />}
+      {PHASES.map(() => <col />)}
+      {!strip && <col class="gm-c-ring" />}
+    </colgroup>
+    <thead>
+      <tr>
+        {!strip && <th scope="col" class="gm-name"><span class="sr-only">{ja ? '手法' : 'Method'}</span></th>}
+        {PHASES.map((p) => <th scope="col" class="gm-phase">{t.phase[p]}</th>)}
+        {!strip && <th scope="col" class="gm-ring">{t.axes.radar[0]}</th>}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr class={r.data.radar ? '' : 'gm-concept'}>
+            {!strip && (
+              <th scope="row" class="gm-name">
+                <a href={href(lang, `methods/${r.id}/`)}>{r.data.name}</a>
+              </th>
+            )}
+            {PHASES.map((p) => {
+              const c = cell(r.data, p);
+              const label = [
+                t.phase[p],
+                c.covered === null ? W.unknown : c.covered ? (c.gates.length ? '' : W.open) : c.gates.length ? '' : W.none,
+                ...c.gates.map((g) => `${W[g.approver]}: ${g.what}`),
+              ]
+                .filter(Boolean)
+                .join(' / ');
+              return (
+                <td class:list={['gm-cell', c.covered === true && 'is-covered', c.covered === null && 'is-unknown']} title={label}>
+                  <span class="sr-only">{label}</span>
+                  <span class="gm-dots" aria-hidden="true">
+                    {c.gates.map((g) => (
+                      <span class={`gm-dot gm-${g.approver}`} />
+                    ))}
+                  </span>
+                </td>
+              );
+            })}
+            {!strip && (
+              <td class="gm-ring">
+                {r.data.radar ? <span class={`ring-tag ring-${r.data.radar.ring}`}>{t.ring[r.data.radar.ring]}</span> : <span class="muted small">{t.ui.notRated}</span>}
+              </td>
+            )}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <ul class="gm-legend small muted" aria-hidden="true">
+    <li><span class="gm-dot gm-human"></span>{W.human}</li>
+    <li><span class="gm-dot gm-ai"></span>{W.ai}</li>
+    <li><span class="gm-dot gm-mixed"></span>{W.mixed}</li>
+    <li><span class="gm-swatch is-covered"></span>{W.open}</li>
+    <li><span class="gm-swatch"></span>{W.none}</li>
+  </ul>
+</div>

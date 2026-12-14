@@ -15,6 +15,19 @@ export interface Localized<T> {
   render: () => ReturnType<typeof render>;
   /** path of the file that holds this language's prose (for "edit on GitHub") */
   file: string;
+  /** the body rendered to HTML, for views that place sections separately */
+  html: string;
+}
+
+/** split rendered body HTML at each h2: [{ title, html }] with the heading removed */
+export function bodySections(html: string) {
+  return html
+    .split(/(?=<h2[\s>])/)
+    .filter((part) => part.startsWith('<h2'))
+    .map((part) => {
+      const m = part.match(/^<h2[^>]*>([\s\S]*?)<\/h2>/)!;
+      return { title: m[1].replace(/<[^>]+>/g, ''), html: part.slice(m[0].length) };
+    });
 }
 
 async function localized<C extends Base>(col: C, lang: Lang): Promise<Localized<DataOf[C]>[]> {
@@ -28,6 +41,7 @@ async function localized<C extends Base>(col: C, lang: Lang): Promise<Localized<
       data,
       render: () => render((o ?? e) as CollectionEntry<C>),
       file: o ? `content/${col}/ja/${e.id}.md` : `content/${col}/${e.id}.md`,
+      html: ((o ?? e) as { rendered?: { html: string } }).rendered?.html ?? '',
     };
   });
 }

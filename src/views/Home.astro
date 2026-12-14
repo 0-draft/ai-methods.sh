@@ -6,6 +6,9 @@ import { getEras, getLog, getMethods, getRoots } from '../lib/content';
 import { renderMap } from '../lib/map';
 import { driverScore } from '../lib/driver';
 import { href, fmtDate } from '../lib/paths';
+import GateMatrix from '../components/GateMatrix.astro';
+import { RING_ORDER } from '../lib/labels';
+import type { Method } from '../schema';
 
 interface Props {
   lang: Lang;
@@ -17,6 +20,47 @@ const methods = await getMethods(lang);
 const roots = await getRoots(lang);
 const eras = await getEras(lang);
 const log = (await getLog(lang)).slice(0, 3);
+const rank = (d: Method) => (d.radar ? RING_ORDER[d.radar.ring] : 9);
+const ordered = [...methods].sort((a, b) => rank(a.data) - rank(b.data) || a.data.name.localeCompare(b.data.name));
+const rated = methods.filter((m) => m.data.radar);
+const arr = (v: unknown): string[] => (Array.isArray(v) ? v : []);
+const names = (xs: typeof methods) => xs.map((m) => m.data.name).join(ja ? '、' : ', ');
+
+// observations computed from the data, so they stay true as entries change
+const reachDeploy = rated.filter((m) => arr(m.data.lifecycle.value).some((p) => p === 'deploy' || p === 'operations'));
+const aiGates = rated.filter((m) => m.data.driving.gates.some((g) => g.approver !== 'human'));
+const noGates = rated.filter((m) => m.data.driving.gates.length === 0);
+const facts = [
+  ja
+    ? `推奨度の付いた ${rated.length} 件のうち、デプロイか運用まで扱うのは ${reachDeploy.length} 件 (${names(reachDeploy) || 'なし'})。ほかは実装とレビューで終わる。`
+    : `Of the ${rated.length} rated methods, ${reachDeploy.length === 1 ? 'only 1 covers' : `${reachDeploy.length} cover`} deploy or operations (${names(reachDeploy) || 'none'}). The rest stop at implementation and review.`,
+  ja
+    ? `AI が承認する地点を持つのは ${aiGates.length} 件 (${names(aiGates) || 'なし'})。それ以外では、承認するのは常に人間。`
+    : `${aiGates.length === 1 ? 'Only 1 lets' : `${aiGates.length} let`} the AI sign off anywhere (${names(aiGates) || 'none'}). Everywhere else a human approves.`,
+  ja
+    ? `承認の地点を 1 つも定めていないのは ${noGates.length} 件 (${names(noGates) || 'なし'})。`
+    : `${noGates.length === 1 ? '1 defines' : `${noGates.length} define`} no sign-off at all (${names(noGates) || 'none'}).`,
+];
+
+// presets for the methods list; same rule as its filters (any within a group, all across groups)
+type Q = Record<string, string[]>;
+const value = (m: Method, g: string): string[] =>
+  g === 'scale' ? arr(m.teamScale.value) : g === 'phase' ? arr(m.lifecycle.value) : g === 'verify' ? arr(m.verification.value) : g === 'ring' ? [m.radar?.ring ?? 'none'] : g === 'kind' ? [m.kind] : [];
+const match = (m: Method, q: Q) => Object.entries(q).every(([g, vs]) => value(m, g).some((v) => vs.includes(v)));
+const situations = (
+  [
+    [ja ? '1 人で、エージェントに規律を持たせたい' : 'Working alone and want the agent kept in line', { scale: ['solo'], verify: ['tests'] }],
+    [ja ? 'チームで、承認の記録を残したい' : 'A team that needs sign-offs on record', { scale: ['team', 'enterprise'], verify: ['phase-gates'] }],
+    [ja ? 'デプロイと運用まで扱いたい' : 'Need deploy and operations covered', { phase: ['deploy', 'operations'] }],
+    [ja ? '実案件で試せる段階のものだけ' : 'Only what is ready for a real project', { ring: ['adopt', 'trial'] }],
+    [ja ? 'AI のレビューを手順に組み込みたい' : 'Want AI review built into the procedure', { verify: ['ai-review'] }],
+    [ja ? '大きな組織に持ち込みたい' : 'Bringing it into a large organization', { scale: ['enterprise'] }],
+  ] as [string, Q][]
+).map(([label, q]) => ({
+  label,
+  q: new URLSearchParams(Object.entries(q).map(([g, v]) => [g, v.join(',')])).toString(),
+  hits: ordered.filter((m) => match(m.data, q)).map((m) => m.data.name),
+}));
 const svg = renderMap(methods, roots, { base: href(lang), lang });
 const panel = Object.fromEntries(
   methods.map((m) => [
@@ -39,23 +83,49 @@ const panel = Object.fromEntries(
   <p class="measure mt-4 text-[1.1rem]">
     {
       ja
-        ? 'AI 駆動開発を名乗る手法は、作業を始めるのが誰か、承認するのが誰か、何を残すかで大きく違う。このマップは、その違いを横軸に取って並べたもの。左に行くほど人間が、右に行くほど AI が運転している。'
-        : 'Methods that call themselves AI-driven differ most in who starts the work, who approves it, and what gets kept. This map puts that difference on the horizontal axis: further left, the human is driving; further right, the AI is.'
+        ? 'AI 駆動開発を名乗る手法の違いは、どのフェーズを扱い、そこで誰が承認するかに出る。青い点は人間が承認する地点、赤紫の点は AI が承認する地点。色の付いた枠に点がなければ、そのフェーズは承認なしで進む。'
+        : 'Methods that call themselves AI-driven differ in which phases they cover and who signs off in each. A blue dot is a point where a human approves; a magenta dot is one where the AI approves. A shaded cell with no dot is a phase the method covers without any sign-off.'
     }
   </p>
 
-  <section class="mt-8" aria-label={t.ui.nav.map}>
-    <div class="-mx-5 overflow-x-auto px-5">
+  <section class="mt-8" aria-label={ja ? 'フェーズごとの承認' : 'Sign-offs by phase'}>
+    <GateMatrix lang={lang} rows={ordered} caption={ja ? '手法ごと・フェーズごとの承認者' : 'Who signs off, by method and phase'} />
+    <ul class="mt-6 grid gap-x-10 gap-y-3 md:grid-cols-3">
+      {facts.map((f) => <li class="measure">{f}</li>)}
+    </ul>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="mt-0!">{ja ? '状況から探す' : 'Start from your situation'}</h2>
+    <ul class="mt-4 grid gap-x-10 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        situations.map((s) => (
+          <li>
+            <a href={href(lang, `methods/?${s.q}`)} class="font-medium">{s.label}</a>
+            <p class="small muted mt-1">{s.hits.length ? s.hits.join(ja ? '、' : ', ') : ja ? '該当なし' : 'None listed yet'}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mt-14" aria-label={t.ui.nav.map}>
+    <h2 class="mt-0!">{ja ? '手法どうしの関係' : 'How they relate'}</h2>
+    <p class="measure mt-2">
+      {
+        ja
+          ? '横位置は「誰が始めるか」「誰が決めるか」と自律性の平均。手法を選ぶと、関係する手法と下敷きにしている考え方がつながる。もう一度押すと詳細へ移る。'
+          : 'Horizontal position is the mean of who starts the work, who decides, and autonomy. Select a method to light up its relations and the older ideas it builds on; select it again to open it.'
+      }
+    </p>
+    <div class="-mx-5 mt-4 overflow-x-auto px-5">
       <div id="map" class="min-w-[880px]" set:html={svg} />
     </div>
-    <aside id="panel" class="mt-4 min-h-[9rem] border-t border-[var(--line)] pt-4" aria-live="polite">
-      <p class="muted small" id="panel-empty">
-        {ja ? '手法を選ぶと、ここに要約と関係が出る。' : 'Select a method to see its summary and relations here.'}
-      </p>
-      <div id="panel-body" class="grid gap-x-10 gap-y-2 md:grid-cols-[minmax(0,1fr)_260px]" hidden>
+    <aside id="panel" class="mt-4 border-t border-[var(--line)] pt-4" aria-live="polite" hidden>
+      <div id="panel-body" class="grid gap-x-10 gap-y-2 md:grid-cols-[minmax(0,1fr)_260px]">
         <div>
           <p class="small muted" data-f="kind"></p>
-          <h2 class="mt-0! text-[1.4rem]!" data-f="name"></h2>
+          <h3 class="mt-0! text-[1.4rem]!" data-f="name"></h3>
           <p class="mt-2 measure" data-f="summary"></p>
         </div>
         <div class="md:pt-6">
@@ -68,14 +138,7 @@ const panel = Object.fromEntries(
   </section>
   <script is:inline type="application/json" id="panel-data" set:html={JSON.stringify(panel)} />
 
-  <section class="mt-16 grid gap-10 md:grid-cols-3">
-    <div>
-      <h2 class="mt-0! text-[1.15rem]!">{ja ? '手法を探す' : 'Find a method'}</h2>
-      <p class="mt-2">
-        {ja ? '軸ごとに絞り込める一覧と、2〜3 個を並べる比較表がある。' : 'Filter the list by any axis, or line two or three methods up side by side.'}
-      </p>
-      <p class="mt-2 flex gap-4"><a href={href(lang, 'methods/')}>{t.ui.nav.methods}</a><a href={href(lang, 'compare/')}>{t.ui.nav.compare}</a></p>
-    </div>
+  <section class="mt-16 grid gap-10 md:grid-cols-2">
     <div>
       <h2 class="mt-0! text-[1.15rem]!">{ja ? 'どこから来たか' : 'Where this came from'}</h2>
       <ol class="mt-2 space-y-1">
@@ -115,15 +178,14 @@ const panel = Object.fromEntries(
   >;
   const svg = document.querySelector<SVGSVGElement>('#map svg')!;
   const body = document.getElementById('panel-body')!;
-  const empty = document.getElementById('panel-empty')!;
+  const panel = document.getElementById('panel')!;
   const f = (k: string) => body.querySelector<HTMLElement>(`[data-f="${k}"]`)!;
 
   function select(id: string | null) {
     svg.classList.toggle('has-focus', !!id);
     svg.querySelectorAll('.is-lit, .is-active').forEach((el) => el.classList.remove('is-lit', 'is-active'));
     if (!id) {
-      body.hidden = true;
-      empty.hidden = false;
+      panel.hidden = true;
       return;
     }
     const node = svg.querySelector(`[data-node="${id}"]:not([data-root])`);
@@ -148,8 +210,7 @@ const panel = Object.fromEntries(
     mark.hidden = d.score === null;
     if (d.score !== null) mark.style.left = `${Math.round(d.score * 100)}%`;
     (f('href') as HTMLAnchorElement).href = d.href;
-    body.hidden = false;
-    empty.hidden = true;
+    panel.hidden = false;
   }
 
   let current: string | null = null;

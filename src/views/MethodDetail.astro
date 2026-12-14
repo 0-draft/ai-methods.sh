@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import DriverBar from '../components/DriverBar.astro';
 import type { Lang } from '../schema/i18n';
 import { L } from '../lib/labels';
-import { getMethods, getRoots, repoSummary, daysSince } from '../lib/content';
+import { getMethods, getRoots, repoSummary, daysSince, bodySections } from '../lib/content';
+import GateMatrix from '../components/GateMatrix.astro';
 import { claimText } from '../lib/claims';
 import { href, fmtDate, fmtNum } from '../lib/paths';
 
@@ -18,7 +19,10 @@ const all = await getMethods(lang);
 const roots = await getRoots(lang);
 const m = all.find((x) => x.id === id)!;
 const d = m.data;
-const { Content } = await m.render();
+// body sections in schema order: one line, new vs rebundled, fit, try it
+const [oneLine, novelty, fit, tryBody] = bodySections(m.html);
+// the numbered steps in the body repeat tryIt.minimal; keep only the extra notes
+const tryNotes = tryBody && tryBody.html.replace(/<ol>[\s\S]*?<\/ol>/g, '').trim() ? { html: tryBody.html.replace(/<ol>[\s\S]*?<\/ol>/g, '') } : undefined;
 const repo = repoSummary(d.repos);
 const srcIndex = new Map(d.sources.map((s, i) => [s.id, i + 1]));
 const cite = (ids: string[]) => ids.map((s) => srcIndex.get(s)).filter(Boolean) as number[];
@@ -43,8 +47,22 @@ const axisRows: { key: string; value: string; note?: string; src: number[] }[] =
 ];
 const byId = new Map(all.map((x) => [x.id, x]));
 const rootById = new Map(roots.map((x) => [x.id, x]));
-// relations declared elsewhere that point here
-const inbound = all.flatMap((o) => o.data.relations.filter((r) => r.target === id).map((r) => ({ from: o, r })));
+// relations in both directions, each pair once (competes / complements are symmetric)
+const EVIDENCE_LABEL = ja
+  ? { self: '本人', vendor: '提供元', independent: '第三者' }
+  : { self: 'Own report', vendor: 'Vendor', independent: 'Independent' };
+const SYMMETRIC = new Set(['competes', 'complements']);
+const seen = new Set<string>();
+const relations = [
+  ...d.relations.map((r) => ({ from: id, to: r.target, type: r.type, note: r.note })),
+  ...all.flatMap((o) => o.data.relations.filter((r) => r.target === id).map((r) => ({ from: o.id, to: id, type: r.type, note: r.note }))),
+].filter((r) => {
+  const key = SYMMETRIC.has(r.type) ? `${r.type}:${[r.from, r.to].sort().join('|')}` : `${r.type}:${r.from}>${r.to}`;
+  if (seen.has(key)) return false;
+  seen.add(key);
+  return true;
+});
+const nameOf = (x: string) => byId.get(x)?.data.name ?? x;
 ---
 
 <Base lang={lang} title={d.name} description={d.summary} file={lang === 'ja' ? `content/methods/ja/${id}.md` : `content/methods/${id}.md`}>
@@ -87,10 +105,93 @@ const inbound = all.flatMap((o) => o.data.relations.filter((r) => r.target === i
     </div>
   </div>
 
+  <section>
+    <h2>{ja ? '誰がどこで承認するか' : 'Who signs off where'}</h2>
+    <GateMatrix lang={lang} rows={[{ id, data: d }]} strip caption={t.axes.gates[0]} />
+    {d.driving.gatesNote && <p class="small muted mt-2 measure">{d.driving.gatesNote}</p>}
+  </section>
+
+  {oneLine && (
+    <section>
+      <h2>{oneLine.title}</h2>
+      <div class="prose" set:html={oneLine.html} />
+    </section>
+  )}
+
+  <section>
+    <h2>{ja ? '採用事例' : 'Who reports using it'}</h2>
+    {
+      d.adoption.length ? (
+        <table class="data">
+          <tbody>
+            {[...d.adoption]
+              .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+              .map((a) => (
+                <tr>
+                  <td class="whitespace-nowrap small muted w-[7.5rem]">{fmtDate(String(a.date), lang)}</td>
+                  <th scope="row" class="w-[11rem]">
+                    {a.org}
+                    {a.stance === 'restricted' && <div class="small" style="color:var(--compete)">{ja ? '制限・禁止' : 'Restricted'}</div>}
+                  </th>
+                  <td>
+                    {a.what}
+                    {cite(a.src).map((n) => (
+                      <sup>
+                        <a href={`#src-${n}`} class="no-underline muted ml-0.5">
+                          [{n}]
+                        </a>
+                      </sup>
+                    ))}
+                    {a.outcome && <div class="small mt-1">{a.outcome}</div>}
+                  </td>
+                  <td class="small muted whitespace-nowrap">{EVIDENCE_LABEL[a.evidence]}</td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      ) : (
+        <p class="muted measure">{ja ? '名前の出ている組織による採用の報告は、まだ確認できていない。' : 'No report from a named organization has been found yet.'}</p>
+      )
+    }
+    <p class="small muted mt-2 measure">
+      {ja
+        ? '「本人」は組織自身の発信、「提供元」は手法の提供元による紹介、「第三者」は報道などの外部の記事。'
+        : '"Own report" is the organization\'s own post or talk, "Vendor" is a write-up by the method\'s owner, "Independent" is third-party reporting.'}
+    </p>
+  </section>
+
+  <section>
+    <h2>{t.ui.tryIt}</h2>
+    {
+      d.tryIt.install.map((i) => (
+        <div class="mt-3">
+          <div class="small muted">{i.label}</div>
+          <div class="mt-1 flex items-stretch gap-2">
+            <pre class="flex-1 overflow-x-auto rounded bg-[var(--paper-2)] px-3 py-2 text-[0.88rem]"><code>{i.cmd}</code></pre>
+            <button type="button" class="chip copy" data-cmd={i.cmd} data-done={t.ui.copied}>
+              {t.ui.copy}
+            </button>
+          </div>
+        </div>
+      ))
+    }
+    <ol class="mt-4 list-decimal space-y-1 pl-6 measure">
+      {d.tryIt.minimal.map((s) => <li set:html={s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code class="font-mono text-[0.9em]">$1</code>')} />)}
+    </ol>
+    {tryNotes && <div class="prose mt-4" set:html={tryNotes.html} />}
+  </section>
+
+  {[novelty, fit].filter(Boolean).map((sec) => (
+    <section>
+      <h2>{sec!.title}</h2>
+      <div class="prose" set:html={sec!.html} />
+    </section>
+  ))}
+
   {
     d.radar && (
-      <section class="mt-10">
-        <h2 class="mt-0!">{t.axes.radar[0]}</h2>
+      <section>
+        <h2>{t.axes.radar[0]}</h2>
         <p class="measure">{d.radar.rationale}</p>
         <table class="data mt-3 max-w-[640px]">
           <caption class="sr-only">{t.ui.history}</caption>
@@ -200,40 +301,15 @@ const inbound = all.flatMap((o) => o.data.relations.filter((r) => r.target === i
     </table>
   </section>
 
-  <section>
-    <h2>{t.ui.tryIt}</h2>
-    {
-      d.tryIt.install.map((i) => (
-        <div class="mt-3">
-          <div class="small muted">{i.label}</div>
-          <div class="mt-1 flex items-stretch gap-2">
-            <pre class="flex-1 overflow-x-auto rounded bg-[var(--paper-2)] px-3 py-2 text-[0.88rem]"><code>{i.cmd}</code></pre>
-            <button type="button" class="chip copy" data-cmd={i.cmd} data-done={t.ui.copied}>
-              {t.ui.copy}
-            </button>
-          </div>
-        </div>
-      ))
-    }
-    <ol class="mt-4 list-decimal space-y-1 pl-6 measure">
-      {d.tryIt.minimal.map((s) => <li set:html={s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code class="font-mono text-[0.9em]">$1</code>')} />)}
-    </ol>
-  </section>
-
   {
-    (d.relations.length > 0 || inbound.length > 0 || d.roots.length > 0) && (
+    (relations.length > 0 || d.roots.length > 0) && (
       <section>
         <h2>{t.ui.relations}</h2>
         <ul class="space-y-2">
-          {d.relations.map((r) => (
+          {relations.map((r) => (
             <li>
-              {d.name} <span class="muted">{t.relation[r.type]}</span> <a href={href(lang, `methods/${r.target}/`)}>{byId.get(r.target)?.data.name}</a>
-              {r.note && <div class="small muted">{r.note}</div>}
-            </li>
-          ))}
-          {inbound.map(({ from, r }) => (
-            <li>
-              <a href={href(lang, `methods/${from.id}/`)}>{from.data.name}</a> <span class="muted">{t.relation[r.type]}</span> {d.name}
+              {r.from === id ? d.name : <a href={href(lang, `methods/${r.from}/`)}>{nameOf(r.from)}</a>} <span class="muted">{t.relation[r.type]}</span>{' '}
+              {r.to === id ? d.name : <a href={href(lang, `methods/${r.to}/`)}>{nameOf(r.to)}</a>}
               {r.note && <div class="small muted">{r.note}</div>}
             </li>
           ))}
@@ -255,11 +331,6 @@ const inbound = all.flatMap((o) => o.data.relations.filter((r) => r.target === i
       </section>
     )
   }
-
-  <article class="prose mt-4">
-    <Content />
-  </article>
-
   {
     d.events.length > 0 && (
       <section>

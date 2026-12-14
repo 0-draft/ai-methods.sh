@@ -16,6 +16,9 @@ radar:
   rationale: なぜこの推奨度か
   history:
     - note: 初回掲載
+adoption:
+  - what: 何に使ったか
+    outcome: 出典が書いている結果
 tryIt:
   minimal:
     - 手順を 1 行に 1 つ
@@ -36,7 +39,3 @@ tryIt:
 ## 試し方
 
 最小の試し方と、終わったあとに見るべきもの。
-
-## 一次情報
-
-提唱者自身のページとリポジトリ。

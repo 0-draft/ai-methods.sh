@@ -17,6 +17,7 @@ export const TRANSLATABLE = new Set([
   'summary',
   'note',
   'what',
+  'outcome',
   'gatesNote',
   'newElements',
   'rebundledFrom',

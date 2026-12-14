@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import type { Lang } from '../schema/i18n';
+import { PHASES } from '../schema';
 import { L } from '../lib/labels';
 import { getMethods, repoSummary } from '../lib/content';
 import { claimText } from '../lib/claims';
@@ -16,6 +17,18 @@ const ja = lang === 'ja';
 const methods = await getMethods(lang);
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const sep = ja ? '、' : ', ';
+
+// one-line version of the gate matrix: a cell per phase, a dot per sign-off
+const strip = (d: (typeof methods)[number]['data']) => {
+  const lc = Array.isArray(d.lifecycle.value) ? (d.lifecycle.value as string[]) : null;
+  const cells = PHASES.map((p) => {
+    const gates = d.driving.gates.filter((g) => g.phase === p);
+    const cls = lc === null ? 'is-unknown' : lc.includes(p) ? 'is-covered' : '';
+    const title = esc([t.phase[p], ...gates.map((g) => `${t.driver[g.approver]}: ${g.what}`)].join(' / '));
+    return `<span class="gm-cell gm-mini ${cls}" title="${title}"><span class="gm-dots">${gates.map((g) => `<span class="gm-dot gm-${g.approver}"></span>`).join('')}</span></span>`;
+  }).join('');
+  return `<div class="gm-mini-row" aria-hidden="true">${cells}</div><div class="gm-mini-labels small muted" aria-hidden="true">${PHASES.map((p) => `<span>${esc(t.phase[p].slice(0, ja ? 2 : 3))}</span>`).join('')}</div>`;
+};
 
 // Each row: [key, label, plain value used for the diff, html]
 const data = methods.map((m) => {
@@ -40,9 +53,10 @@ const data = methods.map((m) => {
       'gates',
       t.axes.gates[0],
       d.driving.gates.map((g) => `${g.phase}:${g.approver}`).join(','),
-      d.driving.gates.length
-        ? `<ul class="space-y-1">${d.driving.gates.map((g) => `<li><span class="muted">${t.phase[g.phase]}</span> ${t.driver[g.approver]}: ${esc(g.what)}</li>`).join('')}</ul>`
-        : `<span class="muted">${ja ? 'なし' : 'None'}</span>`,
+      strip(d) +
+      (d.driving.gates.length
+        ? `<ul class="space-y-1 small mt-3">${d.driving.gates.map((g) => `<li><span class="muted">${t.phase[g.phase]}</span> ${t.driver[g.approver]}: ${esc(g.what)}</li>`).join('')}</ul>`
+        : `<div class="muted small mt-3">${ja ? '承認の地点なし' : 'No sign-off defined'}</div>`),
     ],
     ['autonomy', t.axes.autonomy[0], String(d.autonomy.value), esc(d.autonomy.value === 'unknown' ? t.ui.unknown : `${d.autonomy.value} / 5`)],
     ...(['artifacts', 'lifecycle', 'teamScale', 'verification', 'maturity'] as const).map(
@@ -57,7 +71,15 @@ const data = methods.map((m) => {
         `<div class="small muted">${d.origin.firstSeen.value === 'unknown' ? t.ui.unknown : fmtDate(String(d.origin.firstSeen.value), lang)}</div>`,
     ],
     ['stars', t.ui.stars, String(repo?.stars ?? ''), repo ? `${fmtNum(repo.stars, lang)} <span class="muted small">${esc(repo.repo)}</span>` : '<span class="muted">-</span>'],
-    ['try', t.ui.tryIt, '', d.tryIt.install[0] ? `<code class="font-mono text-[0.85em] break-all">${esc(d.tryIt.install[0].cmd)}</code>` : ''],
+    [
+      'adoption',
+      ja ? '採用事例' : 'Named adopters',
+      String(d.adoption.length),
+      d.adoption.length
+        ? `${d.adoption.length}<div class="small muted">${esc(d.adoption.map((a) => a.org).join(sep))}</div>`
+        : `<span class="muted">${ja ? 'まだ確認できていない' : 'None found yet'}</span>`,
+    ],
+    ['try', t.ui.tryIt, d.tryIt.install[0]?.cmd ?? '', d.tryIt.install[0] ? `<code class="font-mono text-[0.85em] break-all">${esc(d.tryIt.install[0].cmd)}</code>` : ''],
   ];
   return { id: m.id, name: d.name, href: href(lang, `methods/${m.id}/`), rows };
 });
@@ -87,10 +109,15 @@ const data = methods.map((m) => {
 
 <style is:global>
   #cmp tr.differs th {
-    color: var(--ink);
+    box-shadow: inset 3px 0 0 var(--human);
+    padding-left: 0.75rem;
   }
-  #cmp tr.differs td {
-    background: color-mix(in oklab, var(--human) 7%, transparent);
+  #cmp tr.same th,
+  #cmp tr.same td {
+    color: var(--muted);
+  }
+  #cmp tr.same td * {
+    opacity: 0.7;
   }
   #cmp th[scope='row'] {
     width: 11rem;
@@ -125,7 +152,8 @@ const data = methods.map((m) => {
       .map((_, i) => {
         const vals = ms.map((m) => m.rows[i]);
         const differs = ms.length > 1 && new Set(vals.map((v) => v[2])).size > 1 && vals[0][2] !== '';
-        return `<tr class="${diff.checked && differs ? 'differs' : ''}"><th scope="row">${vals[0][1]}</th>${vals.map((v) => `<td>${v[3]}</td>`).join('')}</tr>`;
+        const same = ms.length > 1 && vals[0][2] !== '' && !differs;
+        return `<tr class="${diff.checked ? (differs ? 'differs' : same ? 'same' : '') : ''}"><th scope="row">${vals[0][1]}</th>${vals.map((v) => `<td>${v[3]}</td>`).join('')}</tr>`;
       })
       .join('');
     table.innerHTML = head + `<tbody>${body}</tbody>`;

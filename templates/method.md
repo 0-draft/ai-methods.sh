@@ -87,6 +87,15 @@ tryIt:
       src: [repo]
   minimal:
     - The smallest run that shows how the method works, one step per line
+# Named organizations only. evidence: self (their own post or talk) | vendor (the method's owner) | independent
+adoption:
+  - org: Organization name
+    date: 2026-06
+    stance: adopted # adopted | restricted
+    what: What they used it for, with the scope the source gives
+    outcome: The result as the source states it, numbers quoted. Leave out if none.
+    evidence: self
+    src: [repo]
 repos: [owner/repo] # GitHub repos whose stars and pushes are tracked
 events:
   - date: 2026-01
@@ -110,7 +119,3 @@ Concrete situations, team sizes and project types. Include where it is the wrong
 ## Try it
 
 The minimal run in prose, with what to look at afterwards.
-
-## Primary sources
-
-List the proposer's own pages and repositories.

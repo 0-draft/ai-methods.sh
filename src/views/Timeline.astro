@@ -35,7 +35,9 @@ const evs: Ev[] = [
 ];
 const key = (d: string) => (d + '-99-99').slice(0, 10);
 evs.sort((a, b) => key(a.date).localeCompare(key(b.date)));
-const years = [...new Set(evs.map((e) => e.date.slice(0, 4)))];
+// older events live on the history page; this page is the AI-methods era
+const recent = evs.filter((e) => Number(e.date.slice(0, 4)) >= 2024);
+const years = [...new Set(recent.map((e) => e.date.slice(0, 4)))];
 
 // swimlane chart for the AI era: one lane per method
 const Y0 = 2024;
@@ -48,7 +50,7 @@ const x = (d: string) => {
   return LX + ((t0 - Y0) / (Y1 - Y0)) * (W - LX - 20);
 };
 const lanes = methods.filter((m) => m.data.events.some((e) => Number(e.date.slice(0, 4)) >= Y0));
-const LH = 34;
+const LH = 46;
 const H = 40 + lanes.length * LH;
 ---
 
@@ -57,13 +59,13 @@ const H = 40 + lanes.length * LH;
   <p class="measure mt-3">
     {
       ja
-        ? '各手法の初出と主な出来事、歴史ページの出来事、キャッチアップログを 1 本の時系列にまとめた。上の図は 2024 年以降を手法ごとの段に分けたもの。'
-        : 'First appearances and major events for each method, the events from the history page, and catch-up log entries, on one timeline. The chart shows 2024 onwards with one lane per method.'
+        ? '2024 年以降の、各手法の初出と主な出来事、キャッチアップログを 1 本の時系列にまとめた。点の色は推奨度。それより前は歴史のページにある。'
+        : 'First appearances and major events for each method since 2024, with catch-up log entries, on one timeline. Dot colour is the ring. Earlier events are on the history page.'
     }
   </p>
 
   <div class="mt-8 overflow-x-auto">
-    <svg viewBox={`0 0 ${W} ${H}`} class="min-w-[820px]" role="img" aria-label={t.ui.nav.timeline} font-size="12">
+    <svg viewBox={`0 0 ${W} ${H}`} class="min-w-[820px]" role="img" aria-label={t.ui.nav.timeline} font-size="14">
       {
         Array.from({ length: Y1 - Y0 + 1 }, (_, i) => Y0 + i).map((y) => (
           <g>
@@ -79,7 +81,7 @@ const H = 40 + lanes.length * LH;
           const y = 40 + i * LH;
           const pts = m.data.events.filter((e) => Number(e.date.slice(0, 4)) >= Y0);
           return (
-            <g>
+            <g class={m.data.radar ? `ring-${m.data.radar.ring}` : ''}>
               <a href={href(lang, `methods/${m.id}/`)}>
                 <text x="0" y={y + 4} fill="var(--ink)" font-weight="700">
                   {m.data.name}
@@ -87,7 +89,7 @@ const H = 40 + lanes.length * LH;
               </a>
               <line x1={x(pts[0].date)} x2={x(pts[pts.length - 1].date)} y1={y} y2={y} stroke="var(--line)" stroke-width="2" />
               {pts.map((e) => (
-                <circle cx={x(e.date)} cy={y} r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2">
+                <circle cx={x(e.date)} cy={y} r="7" fill="var(--paper)" stroke="var(--ring, var(--ink))" stroke-width="2.5">
                   <title>
                     {fmtDate(e.date, lang)}: {e.label}
                   </title>
@@ -105,7 +107,7 @@ const H = 40 + lanes.length * LH;
       <section>
         <h2 class="text-[1.3rem]!">{y}</h2>
         <ol class="border-l border-[var(--line)] pl-5">
-          {evs
+          {recent
             .filter((e) => e.date.startsWith(y))
             .reverse()
             .map((e) => (

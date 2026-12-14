@@ -38,6 +38,8 @@ export const MATURITY = ['emerging', 'growing', 'established', 'declining'] as c
 export const NOVELTY = ['new', 'mixed', 'rebundle'] as const;
 export const RINGS = ['adopt', 'trial', 'assess', 'hold'] as const;
 export const MOVEMENTS = ['new', 'in', 'out', 'unchanged'] as const;
+export const STANCES = ['adopted', 'restricted'] as const;
+export const EVIDENCE = ['self', 'vendor', 'independent'] as const;
 export const RELATIONS = [
   'includes',
   'derives-from',
@@ -178,6 +180,25 @@ export const methodSchema = z.object({
     )
     .default([]),
 
+  /**
+   * Named organizations that reported using (or restricting) the method.
+   * evidence: self = the organization's own publication or talk;
+   * vendor = the method's owner wrote it up; independent = third-party reporting.
+   */
+  adoption: z
+    .array(
+      z.object({
+        org: z.string(),
+        date: fuzzyDate,
+        stance: z.enum(STANCES).default('adopted'),
+        what: z.string(),
+        outcome: z.string().optional(),
+        evidence: z.enum(EVIDENCE),
+        src: z.array(z.string()).min(1),
+      }),
+    )
+    .default([]),
+
   repos: z.array(z.string().regex(/^[\w.-]+\/[\w.-]+$/)).default([]),
 
   events: z
@@ -266,8 +287,8 @@ export type LogEntry = z.infer<typeof logSchema>;
 
 export const SECTIONS = {
   methods: {
-    en: ['In one line', "What's new and what's rebundled", "Where it fits and where it doesn't", 'Try it', 'Primary sources'],
-    ja: ['一言でいうと', '何が新しいのか／何が束ね直しか', '向いている場面・向いていない場面', '試し方', '一次情報'],
+    en: ['In one line', "What's new and what's rebundled", "Where it fits and where it doesn't", 'Try it'],
+    ja: ['一言でいうと', '何が新しいのか／何が束ね直しか', '向いている場面・向いていない場面', '試し方'],
   },
   roots: {
     en: ['The idea', 'How it carried into the AI era'],
