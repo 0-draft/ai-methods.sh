@@ -1,13 +1,13 @@
 ---
 name: Human-in-the-loop
-aka: [HITL, 承認ゲート, human-on-the-loop]
+aka: [HITL, Approval gate, human-on-the-loop]
 kind: principle
-summary: 自動化された処理の要所に人間の判断や承認を挟み、最終的な責任を人間に残すという原則。
+summary: The principle of placing human judgment or approval at key points in an automated process, so that final responsibility stays with a person.
 proposers: []
 firstSeen:
   value: unknown
   src: []
-  note: 単一の提唱者や初出は特定できなかった
+  note: No single proposer or first appearance could be identified
 sources:
   - id: aidlc
     url: https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/
@@ -22,10 +22,10 @@ sources:
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-機械に任せる部分と人間が決める部分を分け、後者を工程の中に明示的に置く。人間が毎回承認する in-the-loop と、監視して必要なときだけ介入する on-the-loop は区別されることがある。
+Separate what the machine handles from what a human decides, and place the human decisions explicitly in the process. A distinction is sometimes drawn between in-the-loop, where a human approves every time, and on-the-loop, where a human monitors and steps in only when needed.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-このサイトの中心の問い「誰が運転しているか」は、要するにこのループがどこにあるかの問い。AI-DLC は全ステージの終わりに、Superpowers は設計・計画・マージに人間を置く。Thoughtworks は、予測しやすい領域では on-the-loop へ移ると論じている。
+This site's central question, who is driving, comes down to where this loop sits. AI-DLC puts a human at the end of every stage. Superpowers puts one at design, planning and merge. Thoughtworks argues that work moves to on-the-loop in areas that are easy to predict.

@@ -1,8 +1,8 @@
 ---
 name: AIDD
-aka: [AI-Driven Development, AI 駆動開発]
+aka: [AI-Driven Development, AI-Driven Software Engineering]
 kind: concept
-summary: AI を開発の主要な担い手にするという意味の総称。提唱者も標準の定義もなく、使う人によって「人間が責任を持つ」から「完全自動」まで意味が割れている。
+summary: An umbrella term for making AI the main producer in development. There is no proposer and no standard definition, and its meaning ranges from "humans stay accountable" to "fully automated" depending on who uses it.
 sources:
   - id: autodev
     url: https://arxiv.org/abs/2403.08299
@@ -43,17 +43,17 @@ driving:
   initiation:
     value: unknown
     src: []
-    note: 出典によって割れる。マニフェスト 2 つは人間、AutoDev と paralleldrive は AI に主な責任を置く
+    note: Sources disagree. The two manifestos put the main responsibility on humans, AutoDev and paralleldrive put it on the AI.
   decision:
     value: unknown
     src: []
-    note: Basalo は "The final decision always rests with you"、AutoDev は完全自動を掲げる
+    note: Basalo says "The final decision always rests with you", while AutoDev aims for full automation.
   gates: []
-  gatesNote: 一般概念なので、承認ゲートの定義はない
+  gatesNote: A general concept, so no approval gates are defined.
 artifacts:
   value: unknown
   src: []
-  note: 一般には定義がない。paralleldrive/aidd は vision.md・AGENTS.md・ai/ を持つ
+  note: Not defined in general. paralleldrive/aidd has vision.md, AGENTS.md and ai/.
 lifecycle:
   value: unknown
   src: []
@@ -63,114 +63,114 @@ teamScale:
 autonomy:
   value: unknown
   src: []
-  note: 出典によって 2〜3 (マニフェスト) から 5 (AutoDev) まで幅がある
+  note: Ranges from 2 to 3 (the manifestos) up to 5 (AutoDev), depending on the source.
 verification:
   value: unknown
   src: []
-  note: マニフェストは "Trust but Verify" のような原則として述べるだけ
+  note: The manifestos only state it as a principle, such as "Trust but Verify".
 origin:
   proposers: []
   firstSeen:
     value: 2024-03
     src: [autodev]
-    note: 確認できた範囲で最も早い代表的な用例。それより前の使用例がある可能性は高い
+    note: The earliest representative use found. Earlier uses very likely exist.
 maturity:
   value: emerging
   src: [manifesto, paralleldrive]
-  note: 互いに無関係な小さな取り組みが同じ名前を使っている (スター数は数十〜数百、マニフェストの署名は約 136)。標準化団体はない
+  note: Small, unrelated efforts use the same name (tens to hundreds of stars, about 136 signatures on the manifesto). There is no standards body.
 novelty:
   verdict: rebundle
   newElements: []
   rebundledFrom:
-    - アジャイルマニフェストの形式 (価値と原則)
-    - 人間の説明責任、レビュー、TDD、仕様先行
+    - The Agile Manifesto format (values and principles)
+    - Human accountability, review, TDD, spec first
   src: [manifesto, basalo]
 radar: null
 relations:
   - type: includes
     target: ai-dlc
-    note: AI-DLC は AI-driven を名乗る具体的な手法の 1 つ。Mandl らは段階的な見方の例として AI-DLC を引いている
+    note: AI-DLC is one concrete method that calls itself AI-driven. Mandl et al. cite AI-DLC as an example of the staged view.
     src: [mandl]
   - type: includes
     target: spec-driven-development
-    note: ai-driven-development.org の原則に "Start from a clear spec" がある
+    note: The principles at ai-driven-development.org include "Start from a clear spec".
     src: [manifesto]
   - type: competes
     target: vibe-coding
-    note: ai-driven-development.org のマニフェストは AIDD を vibe coding の対極として定義している
+    note: The ai-driven-development.org manifesto defines AIDD as the opposite of vibe coding.
     src: [manifesto]
 roots:
   - target: human-in-the-loop
-    how: Basalo のマニフェストは 2 原則の 1 つ目に Human-In-The-Loop を置く
+    how: Basalo's manifesto puts Human-In-The-Loop first of its two principles.
     named: true
     src: [basalo]
   - target: agile-manifesto
-    how: 価値の比較 ("X over Y") と原則のリストという形式をそのまま借りている
+    how: It borrows the format directly, value comparisons ("X over Y") followed by a list of principles.
     named: false
     src: [manifesto]
 tryIt:
   install:
-    - label: paralleldrive/aidd の CLI (AIDD を名乗るフレームワークの 1 つ)
+    - label: The paralleldrive/aidd CLI (one of the frameworks that use the AIDD name)
       cmd: npx aidd
       src: [paralleldrive]
   minimal:
-    - ai-driven-development.org の 4 つの価値と 12 の原則を読み、自分のチームの今のやり方と照らし合わせる
-    - 特に "Do not delegate what you cannot evaluate" (評価できないものは任せない) を基準に、今エージェントに任せている作業を見直す
+    - Read the 4 values and 12 principles at ai-driven-development.org and compare them with how your team works now
+    - Using "Do not delegate what you cannot evaluate" as the test, review the work you currently hand to agents
 repos: [paralleldrive/aidd]
 events:
   - date: 2024-03-13
-    label: Microsoft の研究者らが AutoDev (Automated AI-Driven Development) を発表
+    label: Microsoft researchers publish AutoDev (Automated AI-Driven Development)
     src: [autodev]
   - date: 2024-06-11
-    label: Terragni らが The Future of AI-Driven Software Engineering を発表
+    label: Terragni et al. publish The Future of AI-Driven Software Engineering
     src: [terragni]
   - date: 2024-12-24
-    label: Basalo の AIDD Manifesto (Wayback Machine で確認できる最古の版)
+    label: Basalo's AIDD Manifesto (oldest version on the Wayback Machine)
     src: [basalo]
   - date: 2025-07-31
-    label: AWS が AI-DLC を発表。AI-assisted と AI-autonomous の中間に位置づける
+    label: AWS announces AI-DLC and places it between AI-assisted and AI-autonomous
     src: [aws-blog]
   - date: 2026-05-08
-    label: The Manifesto for AI-Driven Development 公開
+    label: The Manifesto for AI-Driven Development published
     src: [manifesto]
 updated: 2026-12-14
 ---
 
-## 一言でいうと
+## In one line
 
-「AI 駆動開発」という総称。決まった手順はなく、誰が言うかで意味が変わる。この知識ベースでは**傘概念**として扱い、推奨度は付けない。
+An umbrella term for "AI-driven development". It has no fixed procedure and its meaning changes with the speaker. This knowledge base treats it as an **umbrella concept** and gives it no rating.
 
-## 何が新しいのか／何が束ね直しか
+## What's new and what's rebundled
 
-「AI-driven」が何を指すかは出典によって正反対になる。
+What "AI-driven" means flips depending on the source.
 
-| 出典 | 「AI-driven」の意味 |
+| Source | Meaning of "AI-driven" |
 | --- | --- |
-| AutoDev (Microsoft, 2024) | 完全自動の開発フレームワーク |
-| AWS (AI-DLC) | AI が主導し、人間が各段階で承認する |
-| Basalo / ai-driven-development.org のマニフェスト | 人間が責任ある設計者であり続ける |
+| AutoDev (Microsoft, 2024) | A fully automated development framework |
+| AWS (AI-DLC) | The AI leads and a human approves at each stage |
+| Basalo / ai-driven-development.org manifestos | The human remains the accountable designer |
 
-マニフェスト側の中身は、アジャイルマニフェストの形式に人間の説明責任・レビュー・TDD・仕様先行を載せたものなので、**束ね直し**と言ってよい。新しい手法というより、AI を使うときの心構えを宣言したもの。
+The manifestos put human accountability, review, TDD and spec first into the format of the Agile Manifesto, so they are fairly called a **rebundle**. They declare an attitude for working with AI more than they define a new method.
 
-aidd.io は仕様ではなく、別の研修サイトへのリダイレクトになっている (2026-12 時点)。
+aidd.io is not a specification. It redirects to an unrelated training site (as of 2026-12).
 
-## 向いている場面・向いていない場面
+## Where it fits and where it doesn't
 
-総称なので、場面を選ぶ対象ではない。誰かが「AIDD をやろう」と言ったら、次の 3 つを確かめるとよい。
+It is an umbrella term, so there is no situation to pick it for. When someone says "let's do AIDD", ask three things.
 
-- 誰が決めるのか
-- 何を残すのか
-- どこで検証するのか
+- Who decides
+- What gets kept
+- Where it gets verified
 
-具体的な形が欲しいなら、AI-DLC、Spec-Driven Development、Superpowers などの個別の手法を見る。
+For a concrete shape, look at specific methods such as AI-DLC, Spec-Driven Development or Superpowers.
 
-## 試し方
+## Try it
 
-決まった導入手順はない。AIDD を名乗るフレームワークのうち、paralleldrive/aidd は `npx aidd` で試せる。中身は TDD の skill と /discover・/task・/execute・/review のコマンド。
+There is no standard way to adopt it. Of the frameworks using the AIDD name, paralleldrive/aidd can be tried with `npx aidd`. It contains a TDD skill and the /discover, /task, /execute and /review commands.
 
-## 一次情報
+## Primary sources
 
 - [AutoDev: Automated AI-Driven Development (arXiv)](https://arxiv.org/abs/2403.08299)
 - [The Manifesto for AI-Driven Development](https://www.ai-driven-development.org/)
-- [Basalo: AIDD Manifesto (2024-12 時点のアーカイブ)](http://web.archive.org/web/20241224102049/https://aiddbot.com/aidd-manifesto)
+- [Basalo: AIDD Manifesto (archived 2024-12)](http://web.archive.org/web/20241224102049/https://aiddbot.com/aidd-manifesto)
 - [paralleldrive/aidd](https://github.com/paralleldrive/aidd)

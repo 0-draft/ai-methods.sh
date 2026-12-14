@@ -1,0 +1,78 @@
+// Astro-side data access: English entries merged with their Japanese overlays.
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import type { Era, GlossaryEntry, LogEntry, Method, Root } from '../schema';
+import { applyOverlay, type Lang } from '../schema/i18n';
+import stats from '../../content/data/repo-stats.json';
+import type { RepoStats } from '../schema/stats';
+
+type Base = 'methods' | 'roots' | 'history' | 'glossary' | 'log';
+type DataOf = { methods: Method; roots: Root; history: Era; glossary: GlossaryEntry; log: LogEntry };
+
+export interface Localized<T> {
+  id: string;
+  data: T;
+  /** render the body in the requested language */
+  render: () => ReturnType<typeof render>;
+  /** path of the file that holds this language's prose (for "edit on GitHub") */
+  file: string;
+}
+
+async function localized<C extends Base>(col: C, lang: Lang): Promise<Localized<DataOf[C]>[]> {
+  const base = (await getCollection(col)) as CollectionEntry<C>[];
+  const ja = lang === 'ja' ? await getCollection(`${col}Ja` as `${C}Ja`) : [];
+  return base.map((e) => {
+    const o = ja.find((x) => x.id === e.id);
+    const data = o ? applyOverlay(e.data as DataOf[C], o.data) : (e.data as DataOf[C]);
+    return {
+      id: e.id,
+      data,
+      render: () => render((o ?? e) as CollectionEntry<C>),
+      file: o ? `content/${col}/ja/${e.id}.md` : `content/${col}/${e.id}.md`,
+    };
+  });
+}
+
+export const getMethods = (lang: Lang) =>
+  localized('methods', lang).then((xs) => xs.sort((a, b) => a.data.name.localeCompare(b.data.name)));
+export const getRoots = (lang: Lang) =>
+  localized('roots', lang).then((xs) =>
+    xs.sort((a, b) => String(a.data.firstSeen.value).localeCompare(String(b.data.firstSeen.value))),
+  );
+export const getEras = (lang: Lang) => localized('history', lang).then((xs) => xs.sort((a, b) => a.data.order - b.data.order));
+export const getGlossary = (lang: Lang) =>
+  localized('glossary', lang).then((xs) => xs.sort((a, b) => a.data.term.localeCompare(b.data.term)));
+export const getLog = (lang: Lang) => localized('log', lang).then((xs) => xs.sort((a, b) => b.data.date.localeCompare(a.data.date)));
+
+/* ---------- repo stats ---------- */
+
+export const repoStats = stats as RepoStats;
+
+export function repoSummary(repos: string[]) {
+  const rows = repos.map((r) => ({ repo: r, s: repoStats.repos[r] })).filter((x) => x.s);
+  if (!rows.length) return null;
+  const main = rows[0];
+  return {
+    repo: main.repo,
+    stars: main.s.stars,
+    pushedAt: main.s.pushedAt,
+    release: main.s.latestRelease,
+    archived: main.s.archived,
+    delta30: starDelta(main.s.snapshots, 30),
+  };
+}
+
+/** stars gained over roughly `days` days, from the stored weekly snapshots; null if no history yet */
+export function starDelta(snaps: { date: string; stars: number }[], days: number): number | null {
+  if (snaps.length < 2) return null;
+  const last = snaps[snaps.length - 1];
+  const cutoff = new Date(new Date(last.date).getTime() - days * 864e5).toISOString().slice(0, 10);
+  const ref = [...snaps].reverse().find((s) => s.date <= cutoff) ?? snaps[0];
+  if (ref === last) return null;
+  return last.stars - ref.stars;
+}
+
+/** days since an ISO timestamp, relative to the last sync (keeps builds reproducible) */
+export function daysSince(iso: string) {
+  const now = new Date(repoStats.generatedAt).getTime();
+  return Math.max(0, Math.round((now - new Date(iso).getTime()) / 864e5));
+}

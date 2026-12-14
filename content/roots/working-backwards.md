@@ -2,25 +2,25 @@
 name: Working Backwards (PR/FAQ)
 aka: [PRFAQ, Working Backwards]
 kind: practice
-summary: 作る前に、完成時のプレスリリースと想定問答 (PR/FAQ) を書いて、顧客にとっての価値から逆算するという Amazon の企画プロセス。
+summary: Amazon's planning process in which the team writes the press release and FAQ (PR/FAQ) for the finished product before building it, and works backwards from the value to the customer.
 proposers: [Amazon]
 firstSeen:
   value: 2004
   src: [amazon]
-  note: Amazon の主要な製品は 2004 年以降このプロセスで作られた、と元社員の著書の抜粋が書いている
+  note: An excerpt from a book by former employees says Amazon's major products have been built with this process since 2004
 sources:
   - id: amazon
     url: https://www.aboutamazon.com/news/workplace/an-insider-look-at-amazons-culture-and-processes
-    title: "About Amazon: An insider look at Amazon's culture and processes (2021-02-09, \"Working Backwards\" の抜粋)"
+    title: "About Amazon: An insider look at Amazon's culture and processes (2021-02-09, excerpt from \"Working Backwards\")"
     kind: primary
     checked: 2026-12-14
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-社内の視点ではなく顧客の視点から企画を始めるため、最初にプレスリリースと FAQ を文章で書き、それを叩いて良い案だけを残す。
+To start planning from the customer's point of view rather than the company's, the team first writes a press release and an FAQ as prose, picks them apart, and keeps only the good ideas.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-AI-DLC の Inception と BMAD の企画段階は、成果物に PRFAQ を含む。AI に要件を起こさせる前に、人間が「誰のための何か」を文章で固める道具として使われている。
+AI-DLC's Inception and BMAD's planning phase include a PRFAQ among their artifacts. It serves as a way for people to settle in writing who the product is for and what it is, before the AI drafts the requirements.

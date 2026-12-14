@@ -1,13 +1,13 @@
 ---
-name: モデル駆動開発
+name: Model-driven development
 aka: [MDD, MDA, Model Driven Architecture]
 kind: practice
-summary: プラットフォームに依存しないモデルを一次成果物にし、そこからコードを導出しようとする開発のやり方。
+summary: An approach that makes a platform-independent model the primary artifact and tries to derive the code from it.
 proposers: [OMG (Richard Soley)]
 firstSeen:
   value: 2000-11
   src: [mda]
-  note: OMG の MDA 白書 Draft 3.2 (2000-11-27)
+  note: OMG MDA white paper, Draft 3.2 (2000-11-27)
 sources:
   - id: mda
     url: http://jeffsutherland.com/papers/OMG/MDA/00-11-05.pdf
@@ -22,10 +22,10 @@ sources:
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-プラットフォームに依存しないモデル (PIM) を正本とし、プラットフォーム固有のモデルとコードはそこから導出する。モデルが変わればコードを作り直す。
+The platform-independent model (PIM) is the source of truth, and the platform-specific models and the code are derived from it. When the model changes, the code is regenerated.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-spec-kit の「仕様を正本とし、コードを生成物とする」という発想はこれに近い。Böckeler は SDD の最も近い先行例として MDD を挙げ、MDD の柔軟性のなさに LLM の非決定性が加わる危険を指摘している。spec-kit 自身は MDA を名指ししていない。
+spec-kit's idea of treating the spec as the source of truth and the code as a generated output is close to this. Böckeler names MDD as the closest precursor of SDD and warns that LLM non-determinism could be added on top of MDD's inflexibility. spec-kit itself does not name MDA.

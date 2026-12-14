@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../schema/i18n';
+import { L } from '../lib/labels';
+import { getEras, getLog, getMethods, getRoots } from '../lib/content';
+import { renderMap } from '../lib/map';
+import { driverScore } from '../lib/driver';
+import { href, fmtDate } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = L(lang);
+const ja = lang === 'ja';
+const methods = await getMethods(lang);
+const roots = await getRoots(lang);
+const eras = await getEras(lang);
+const log = (await getLog(lang)).slice(0, 3);
+const svg = renderMap(methods, roots, { base: href(lang), lang });
+const panel = Object.fromEntries(
+  methods.map((m) => [
+    m.id,
+    {
+      name: m.data.name,
+      summary: m.data.summary,
+      kind: t.kind[m.data.kind],
+      ring: m.data.radar ? t.ring[m.data.radar.ring] : t.ui.notRated,
+      ringClass: m.data.radar ? `ring-${m.data.radar.ring}` : '',
+      score: driverScore(m.data),
+      href: href(lang, `methods/${m.id}/`),
+    },
+  ]),
+);
+---
+
+<Base lang={lang} wide>
+  <h1 class="max-w-[22ch]">{ja ? '誰が運転しているのか' : "Who's driving?"}</h1>
+  <p class="measure mt-4 text-[1.1rem]">
+    {
+      ja
+        ? 'AI 駆動開発を名乗る手法は、作業を始めるのが誰か、承認するのが誰か、何を残すかで大きく違う。このマップは、その違いを横軸に取って並べたもの。左に行くほど人間が、右に行くほど AI が運転している。'
+        : 'Methods that call themselves AI-driven differ most in who starts the work, who approves it, and what gets kept. This map puts that difference on the horizontal axis: further left, the human is driving; further right, the AI is.'
+    }
+  </p>
+
+  <section class="mt-8 grid gap-6 lg:grid-cols-[1fr_300px]" aria-label={t.ui.nav.map}>
+    <div class="overflow-x-auto">
+      <div id="map" class="min-w-[760px]" set:html={svg} />
+    </div>
+    <aside id="panel" class="lg:sticky lg:top-6 lg:self-start" aria-live="polite">
+      <p class="muted small" id="panel-empty">
+        {ja ? '手法を選ぶと、ここに要約と関係が出る。' : 'Select a method to see its summary and relations here.'}
+      </p>
+      <div id="panel-body" hidden>
+        <p class="small muted" data-f="kind"></p>
+        <h2 class="mt-1! text-[1.4rem]!" data-f="name"></h2>
+        <div class="driver mt-3" data-f="bar"><span class="driver-mark"></span></div>
+        <p class="mt-3" data-f="summary"></p>
+        <p class="mt-3 small"><span class="muted">{t.ui.ring}: </span><span class="ring-tag" data-f="ring"></span></p>
+        <p class="mt-4"><a data-f="href">{t.ui.openDetail}</a></p>
+      </div>
+    </aside>
+  </section>
+  <script is:inline type="application/json" id="panel-data" set:html={JSON.stringify(panel)} />
+
+  <section class="mt-16 grid gap-10 md:grid-cols-3">
+    <div>
+      <h2 class="mt-0! text-[1.15rem]!">{ja ? '手法を探す' : 'Find a method'}</h2>
+      <p class="mt-2">
+        {ja ? '軸ごとに絞り込める一覧と、2〜3 個を並べる比較表がある。' : 'Filter the list by any axis, or line two or three methods up side by side.'}
+      </p>
+      <p class="mt-2 flex gap-4"><a href={href(lang, 'methods/')}>{t.ui.nav.methods}</a><a href={href(lang, 'compare/')}>{t.ui.nav.compare}</a></p>
+    </div>
+    <div>
+      <h2 class="mt-0! text-[1.15rem]!">{ja ? 'どこから来たか' : 'Where this came from'}</h2>
+      <ol class="mt-2 space-y-1">
+        {
+          eras.map((e) => (
+            <li>
+              <a href={href(lang, `history/#${e.id}`)}>{e.data.title}</a>
+              <span class="muted small"> {fmtDate(e.data.from, lang).replace(/\D*$/, '')}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <div>
+      <h2 class="mt-0! text-[1.15rem]!">{t.ui.nav.log}</h2>
+      {
+        log.length ? (
+          <ul class="mt-2 space-y-2">
+            {log.map((l) => (
+              <li>
+                <a href={href(lang, `log/${l.id}/`)}>{l.data.title}</a>
+                <div class="muted small">{fmtDate(l.data.date, lang)}</div>
+              </li>
+            ))}
+          </ul>
+        ) : null
+      }
+      <p class="mt-2"><a href={href(lang, 'log/rss.xml')}>{t.ui.rss}</a></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const data = JSON.parse(document.getElementById('panel-data')!.textContent!) as Record<
+    string,
+    { name: string; summary: string; kind: string; ring: string; ringClass: string; score: number | null; href: string }
+  >;
+  const svg = document.querySelector<SVGSVGElement>('#map svg')!;
+  const body = document.getElementById('panel-body')!;
+  const empty = document.getElementById('panel-empty')!;
+  const f = (k: string) => body.querySelector<HTMLElement>(`[data-f="${k}"]`)!;
+
+  function select(id: string | null) {
+    svg.classList.toggle('has-focus', !!id);
+    svg.querySelectorAll('.is-lit, .is-active').forEach((el) => el.classList.remove('is-lit', 'is-active'));
+    if (!id) {
+      body.hidden = true;
+      empty.hidden = false;
+      return;
+    }
+    const node = svg.querySelector(`[data-node="${id}"]:not([data-root])`);
+    node?.classList.add('is-active', 'is-lit');
+    svg.querySelectorAll<SVGPathElement>('.aim-edge').forEach((e) => {
+      if (e.dataset.from === id || e.dataset.to === id) {
+        e.classList.add('is-lit');
+        const other = e.dataset.from === id ? e.dataset.to : e.dataset.from;
+        svg.querySelectorAll(`[data-node="${other}"]`).forEach((n) => n.classList.add('is-lit'));
+      }
+    });
+    const d = data[id];
+    f('kind').textContent = d.kind;
+    f('name').textContent = d.name;
+    f('summary').textContent = d.summary;
+    const ring = f('ring');
+    ring.textContent = d.ring;
+    ring.className = `ring-tag ${d.ringClass}`;
+    const bar = f('bar');
+    bar.toggleAttribute('data-unknown', d.score === null);
+    const mark = bar.querySelector<HTMLElement>('.driver-mark')!;
+    mark.hidden = d.score === null;
+    if (d.score !== null) mark.style.left = `${Math.round(d.score * 100)}%`;
+    (f('href') as HTMLAnchorElement).href = d.href;
+    body.hidden = false;
+    empty.hidden = true;
+  }
+
+  let current: string | null = null;
+  svg.querySelectorAll<SVGAElement>('.aim-node:not([data-root])').forEach((a) => {
+    a.addEventListener('click', (ev) => {
+      const id = a.dataset.node!;
+      // first click selects; a second click on the same node follows the link
+      if (current !== id) {
+        ev.preventDefault();
+        current = id;
+        select(id);
+      }
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      current = null;
+      select(null);
+    }
+  });
+</script>

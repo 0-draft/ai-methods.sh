@@ -1,15 +1,26 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 import { eraSchema, glossarySchema, logSchema, methodSchema, rootSchema } from './schema';
 
 // Content lives at the repo root (content/), not under src/:
 // the Markdown is the product, the site only renders it.
-const md = (dir: string) => glob({ pattern: '*.md', base: `./content/${dir}` });
+//   content/<col>/<id>.md     English, canonical (all structured data)
+//   content/<col>/ja/<id>.md  Japanese overlay (translated strings + body)
+// The overlay shape is checked by scripts/validate.ts; here it is loaded as-is.
+const en = (dir: string) => glob({ pattern: '*.md', base: `./content/${dir}` });
+const ja = (dir: string) => glob({ pattern: '*.md', base: `./content/${dir}/ja` });
+const overlay = z.record(z.string(), z.unknown()).nullable().default({});
 
 export const collections = {
-  methods: defineCollection({ loader: md('methods'), schema: methodSchema }),
-  roots: defineCollection({ loader: md('roots'), schema: rootSchema }),
-  history: defineCollection({ loader: md('history'), schema: eraSchema }),
-  glossary: defineCollection({ loader: md('glossary'), schema: glossarySchema }),
-  log: defineCollection({ loader: md('log'), schema: logSchema }),
+  methods: defineCollection({ loader: en('methods'), schema: methodSchema }),
+  roots: defineCollection({ loader: en('roots'), schema: rootSchema }),
+  history: defineCollection({ loader: en('history'), schema: eraSchema }),
+  glossary: defineCollection({ loader: en('glossary'), schema: glossarySchema }),
+  log: defineCollection({ loader: en('log'), schema: logSchema }),
+  methodsJa: defineCollection({ loader: ja('methods'), schema: overlay }),
+  rootsJa: defineCollection({ loader: ja('roots'), schema: overlay }),
+  historyJa: defineCollection({ loader: ja('history'), schema: overlay }),
+  glossaryJa: defineCollection({ loader: ja('glossary'), schema: overlay }),
+  logJa: defineCollection({ loader: ja('log'), schema: overlay }),
 };

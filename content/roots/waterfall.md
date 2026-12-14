@@ -1,13 +1,13 @@
 ---
-name: ウォーターフォール
-aka: [Waterfall, 段階的開発]
+name: Waterfall
+aka: [Waterfall model, Phased development]
 kind: process
-summary: 要求・設計・実装・試験・運用を順に進め、段階ごとに文書で区切る開発の進め方。
+summary: A way of running development that goes through requirements, design, implementation, testing and operations in order, with documents marking the end of each stage.
 proposers: [Winston W. Royce]
 firstSeen:
   value: 1970-08
   src: [royce]
-  note: Royce 自身は直列モデルを危険だと書いており、「waterfall」という名前は後の論文が付けた
+  note: Royce himself wrote that the sequential model was risky. The name "waterfall" was given by later papers
 sources:
   - id: royce
     url: https://www.praxisframework.org/files/royce1970.pdf
@@ -17,10 +17,10 @@ sources:
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-Royce の 1970 年の論文は、要求から運用までを直列に並べた図を示したうえで、そのまま使うと "risky and invites failure" だと書いた。論文自体は、試作を挟み、顧客を関与させ、文書を残すことを勧めている。それでも「段階ごとに区切り、前の段階の承認を経て次へ進む」という形は、のちにウォーターフォールとして定着した。
+Royce's 1970 paper shows a diagram with the steps from requirements to operations in sequence, then says that implementing it as drawn "is risky and invites failure". The paper recommends adding a prototype, involving the customer and keeping documentation. Even so, the shape of splitting work into stages and moving on only after the previous stage is approved later became established as the waterfall.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-AI-DLC の Inception → Construction → Operations とステージごとの承認、spec-kit の要件 → 計画 → タスクという流れは、この形に近い。どちらもウォーターフォールとは名乗っていない。違うのは、1 つの段階が数週間ではなく数分〜数時間で回ること。
+AI-DLC's Inception → Construction → Operations with approval at each stage, and spec-kit's requirements → plan → tasks, are close to this shape. Neither calls itself waterfall. The difference is that one stage takes minutes to hours rather than weeks.

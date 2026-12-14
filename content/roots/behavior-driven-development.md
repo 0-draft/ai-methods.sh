@@ -1,8 +1,8 @@
 ---
-name: 振る舞い駆動開発
+name: Behavior-driven development
 aka: [BDD, Behavior-Driven Development, Gherkin]
 kind: practice
-summary: テストを「振る舞い」として Given / When / Then で書き、要求と受け入れ条件と自動テストを 1 つの記述にまとめるやり方。
+summary: A practice that writes tests as behavior in Given / When / Then form, so that requirements, acceptance criteria and automated tests become one description.
 proposers: [Dan North]
 firstSeen:
   value: 2006-03
@@ -15,16 +15,16 @@ sources:
     checked: 2026-12-14
   - id: cucumber
     url: https://github.com/cucumber/cucumber-ruby
-    title: "cucumber/cucumber-ruby (2008-04 作成)"
+    title: "cucumber/cucumber-ruby (created 2008-04)"
     kind: primary
     checked: 2026-12-14
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-TDD の「テスト」という言葉が誤解を生むとして、振る舞いの記述に言い換えた。Given / When / Then の書式は Cucumber の Gherkin で広まり、業務側と開発側が読める受け入れ条件になった。
+North argued that the word "test" in TDD caused misunderstanding and recast tests as descriptions of behavior. The Given / When / Then format spread through Cucumber's Gherkin and became acceptance criteria that both the business side and developers can read.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-SDD の仕様に書く受け入れシナリオや、Kiro の EARS 形式の受け入れ条件は、同じ問題 (自然言語の要求を検証可能にする) を解いている。どの手法も BDD を名指ししてはいない (編集部の推論)。
+The acceptance scenarios written into SDD specs and Kiro's acceptance criteria in EARS format address the same problem, making natural-language requirements verifiable (our inference). None of these methods names BDD.

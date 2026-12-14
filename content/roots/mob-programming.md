@@ -1,13 +1,13 @@
 ---
-name: モブプログラミング
+name: Mob programming
 aka: [Mob Programming, Ensemble Programming]
 kind: practice
-summary: チーム全員が同じものを、同じ時間に、同じ場所で、1 台のコンピュータで作るやり方。
+summary: The whole team works on the same thing, at the same time, in the same place, on one computer.
 proposers: [Woody Zuill]
 firstSeen:
   value: 2011
   src: [zuill]
-  note: Hunter Industries で 2011 年に始まり、2014 年の Agile2014 で報告された
+  note: Started at Hunter Industries in 2011 and reported at Agile2014 in 2014
 sources:
   - id: zuill
     url: https://www.agilealliance.org/wp-content/uploads/2015/12/ExperienceReport.2014.Zuill_.pdf
@@ -17,10 +17,10 @@ sources:
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-ペアプログラミングをチーム全員に広げたもの。キーボードを持つ人 (driver) が交代し、残りが考えて指示する。
+Pair programming extended to the whole team. The person at the keyboard (the driver) rotates, and the rest think and give directions.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-AI-DLC は Mob Elaboration / Mob Construction として、1 つの部屋と 1 つの画面でチームが AI の提案を詰める儀式を定義した。v2 では "mob" が複数エージェントの並列生成を指すように変わっている。
+AI-DLC defined Mob Elaboration and Mob Construction as rituals in which the team works through the AI's proposals in one room on one screen. In v2, "mob" changed to mean several agents generating in parallel.

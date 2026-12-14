@@ -1,13 +1,13 @@
 ---
 name: Design by Contract
-aka: [DbC, 契約による設計]
+aka: [DbC, Programming by contract]
 kind: principle
-summary: 事前条件・事後条件・不変条件を、呼び出す側と提供する側の契約としてコードに書き込む設計原則。
+summary: A design principle that writes preconditions, postconditions and invariants into the code as a contract between the caller and the provider.
 proposers: [Bertrand Meyer]
 firstSeen:
   value: 1992-10
   src: [meyer]
-  note: Eiffel 言語まわりの 1980 年代後半の文書が初出とされるが、その日付は未確認。ここでは IEEE Computer の論文を起点にした
+  note: Documents around the Eiffel language from the late 1980s are said to be the first appearance, but their dates are unconfirmed. This entry starts from the IEEE Computer paper
 sources:
   - id: meyer
     url: https://dl.acm.org/doi/10.1109/2.161279
@@ -22,10 +22,10 @@ sources:
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-モジュールが何を要求し、何を保証するかを契約として明示し、実行時に検査できる形でコードに埋め込む。仕様と実装が別々に書かれてずれていく問題に対する、1 つの答えだった。
+A module states as a contract what it requires and what it guarantees, and the contract is embedded in the code in a form that can be checked at run time. It was one answer to the problem of a specification and an implementation written separately and drifting apart.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-spec-kit は契約テストを実装前に必須とし、API の契約を成果物に含めている。Meyer の名前は出てこない。2004 年に TDD と DbC を組み合わせたものが Specification-Driven Development と呼ばれていた。
+spec-kit requires contract tests before implementation and includes API contracts among its artifacts. Meyer's name does not appear. In 2004, the combination of TDD and DbC was being called Specification-Driven Development.

@@ -1,8 +1,8 @@
 ---
-name: 文芸的プログラミング
+name: Literate programming
 aka: [Literate Programming]
 kind: practice
-summary: 人間が読む説明文を主にし、コードをその中に埋め込んで書くという考え方。
+summary: The idea of writing a program mainly as explanatory text for human readers, with the code embedded in it.
 proposers: [Donald E. Knuth]
 firstSeen:
   value: 1984
@@ -16,10 +16,10 @@ sources:
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-プログラムを、コンピュータへの指示ではなく人間に向けた説明として書く。説明の順序を主にし、コードはその中に配置される。
+A program is written as an explanation for people rather than as instructions to a computer. The order of the explanation comes first, and the code is placed inside it.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-仕様や計画の Markdown を一次成果物として残し、コードはそこから生まれるものとして扱う SDD の発想と構図が似ている。どの手法もこれを名指ししてはいない (編集部の推論)。
+The arrangement resembles SDD, which keeps Markdown specs and plans as primary artifacts and treats code as something produced from them (our inference). None of these methods names literate programming.

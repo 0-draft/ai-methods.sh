@@ -1,13 +1,13 @@
 ---
 name: Scrum
-aka: [スクラム]
+aka: [Scrum framework]
 kind: process
-summary: 1 か月以内の Sprint を単位に、計画・デイリー・レビュー・振り返りのイベントで回す反復型の枠組み。
+summary: An iterative framework run in Sprints of one month or less, with events for planning, a daily meeting, review and retrospective.
 proposers: [Ken Schwaber, Jeff Sutherland]
 firstSeen:
   value: 1995
   src: [scrumguide]
-  note: OOPSLA 1995 で共同発表 (Scrum Guide の記述)
+  note: Presented jointly at OOPSLA 1995 (according to the Scrum Guide)
 sources:
   - id: scrumguide
     url: https://scrumguides.org/scrum-guide.html
@@ -17,10 +17,10 @@ sources:
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-期間を区切った反復 (Sprint) と、決まった役割 (Product Owner、Scrum Master、開発者) とイベントで、不確実な開発を経験的に進める。
+Uncertain development proceeds empirically through time-boxed iterations (Sprints), fixed roles (Product Owner, Scrum Master, Developers) and events.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-AI-DLC は Sprint を Bolt、Epic を Unit of Work と言い換えたと自ら書いている。BMAD は PO・SM・ストーリー・振り返りを AI のペルソナと作業に割り当てた (v4)。役割とリズムの語彙がそのまま引き継がれている。
+AI-DLC says itself that it renamed the Sprint to Bolt and the Epic to Unit of Work. BMAD assigned the PO, the SM, stories and retrospectives to AI personas and tasks (v4). The vocabulary of roles and cadence carried over unchanged.

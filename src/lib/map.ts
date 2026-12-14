@@ -2,7 +2,8 @@
 // Used by the home page and by scripts/export-map.ts (README image), so it
 // must stay free of Astro imports.
 import type { Method, Root } from '../schema';
-import { KIND, RELATION } from './labels';
+import { L } from './labels';
+import type { Lang } from '../schema/i18n';
 import { driverScore } from './driver';
 
 export interface MapMethod {
@@ -17,6 +18,7 @@ export interface MapRoot {
 export interface MapOptions {
   /** href prefix, e.g. "/ai-methods.sh/" */
   base: string;
+  lang: Lang;
   /** standalone = self-contained colours for use as an <img> (README) */
   standalone?: boolean;
 }
@@ -145,20 +147,26 @@ function curve(a: Placed, b: Placed) {
 
 export function renderMap(methods: MapMethod[], roots: MapRoot[], opts: MapOptions): string {
   const { placed, height, rootY } = layoutMap(methods, roots);
+  const t = L(opts.lang);
+  const ja = opts.lang === 'ja';
   const byId = new Map(placed.filter((p) => !p.root).map((p) => [p.id, p]));
   const rootById = new Map(placed.filter((p) => p.root).map((p) => [p.id, p]));
   const out: string[] = [];
 
   out.push(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${height}" class="aim-map" role="img" aria-labelledby="aim-map-title aim-map-desc" font-family="ui-sans-serif, system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif">`,
-    `<title id="aim-map-title">Who's driving? — AI 駆動開発の手法マップ</title>`,
-    `<desc id="aim-map-desc">横軸は作業を誰が運転するか (左が人間、右が AI)。縦は抽象度。線は手法同士の関係、下段はもとになった考え方。</desc>`,
+    `<title id="aim-map-title">${ja ? '誰が運転しているか: AI 駆動開発の手法マップ' : "Who's driving: a map of AI-driven development methods"}</title>`,
+    `<desc id="aim-map-desc">${
+      ja
+        ? '横軸は作業を誰が運転するか (左が人間、右が AI)。縦は手法の種類。線は手法同士の関係、下段はもとになった考え方。'
+        : 'Horizontal: who drives the work, human on the left, AI on the right. Vertical: kind of method. Lines show relations between methods; the bottom row shows the older ideas they build on.'
+    }</desc>`,
   );
 
   if (opts.standalone) {
     out.push(`<style>
-      .aim-map{--ink:#1c1b19;--muted:#6b6760;--line:#d9d4ca;--paper:#faf8f3;--human:#1f6f8b;--ai:#d1491c;--compete:#b3261e}
-      @media (prefers-color-scheme: dark){.aim-map{--ink:#ece8df;--muted:#a19c92;--line:#3a3833;--paper:#16150f;--human:#5bb1cf;--ai:#f07a4b;--compete:#f2867d}}
+      .aim-map{--ink:#1b1f27;--muted:#5d6472;--line:#d3d8e0;--paper:#f5f7fa;--human:#2e4fd6;--ai:#b8236f;--compete:#a4361b}
+      @media (prefers-color-scheme: dark){.aim-map{--ink:#e6e9ef;--muted:#9aa3b2;--line:#353c48;--paper:#141820;--human:#7d97ff;--ai:#f06aae;--compete:#f08a6b}}
     </style>`);
     out.push(`<rect width="${W}" height="${height}" fill="var(--paper)"/>`);
   }
@@ -173,8 +181,8 @@ export function renderMap(methods: MapMethod[], roots: MapRoot[], opts: MapOptio
   out.push(
     `<g class="aim-axis">`,
     `<rect x="${X0 - 40}" y="${axisY - 3}" width="${X1 - X0 + 40}" height="6" rx="3" fill="url(#aim-axis)"/>`,
-    `<text x="${X0 - 40}" y="${axisY - 12}" font-size="13" fill="var(--human)" font-weight="600">← 人間が運転する</text>`,
-    `<text x="${X1}" y="${axisY - 12}" font-size="13" fill="var(--ai)" font-weight="600" text-anchor="end">AI が運転する →</text>`,
+    `<text x="${X0 - 40}" y="${axisY - 12}" font-size="13" fill="var(--human)" font-weight="600">${t.ui.humanDrives}</text>`,
+    `<text x="${X1}" y="${axisY - 12}" font-size="13" fill="var(--ai)" font-weight="600" text-anchor="end">${t.ui.aiDrives}</text>`,
     `</g>`,
   );
 
@@ -183,15 +191,15 @@ export function renderMap(methods: MapMethod[], roots: MapRoot[], opts: MapOptio
     const y = TOP + bi * BAND_H;
     out.push(
       `<line x1="20" x2="${W - 20}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`,
-      `<text x="24" y="${y + BAND_H / 2 + 5}" font-size="13" fill="var(--muted)" letter-spacing="0.06em">${KIND[kind]}</text>`,
+      `<text x="24" y="${y + BAND_H / 2 + 5}" font-size="13" fill="var(--muted)" >${t.kind[kind]}</text>`,
     );
   }
   if (placed.some((p) => p.root)) {
     const y = rootY - 40;
     out.push(
       `<line x1="20" x2="${W - 20}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/>`,
-      `<text x="24" y="${rootY + 22}" font-size="13" fill="var(--muted)">もとになった</text>`,
-      `<text x="24" y="${rootY + 40}" font-size="13" fill="var(--muted)">考え方</text>`,
+      `<text x="24" y="${rootY + 22}" font-size="13" fill="var(--muted)">${ja ? 'もとになった' : 'Built on'}</text>`,
+      `<text x="24" y="${rootY + 40}" font-size="13" fill="var(--muted)">${ja ? '考え方' : 'older ideas'}</text>`,
     );
   }
 
@@ -232,7 +240,7 @@ export function renderMap(methods: MapMethod[], roots: MapRoot[], opts: MapOptio
               ? `stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"`
               : `stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="7 4" marker-end="url(#aim-arrow)"`;
       out.push(
-        `<path d="${curve(a, b)}" ${style} data-from="${m.id}" data-to="${rel.target}" class="aim-edge"><title>${esc(a.label)} → ${RELATION[rel.type]} → ${esc(b.label)}</title></path>`,
+        `<path d="${curve(a, b)}" ${style} data-from="${m.id}" data-to="${rel.target}" class="aim-edge"><title>${esc(a.label)} ${t.relation[rel.type]} ${esc(b.label)}</title></path>`,
       );
     }
   }
@@ -260,15 +268,23 @@ export function renderMap(methods: MapMethod[], roots: MapRoot[], opts: MapOptio
 
   // legend
   const ly = height - 18;
-  if (!placed.some((p) => p.root)) out.push(`<g/>`);
+  const lg = ja
+    ? ['包含', '派生・実装', '競合', '補完', '受け継いだ考え方', '位置が未確認']
+    : ['includes', 'derives / implements', 'competes', 'complements', 'built on', 'position unverified'];
+  let lx = X0;
+  const item = (svg: string, label: string) => {
+    const g = `<g transform="translate(${lx},0)">${svg}<text x="42" y="${ly}">${label}</text></g>`;
+    lx += 50 + textWidth(label, 12) + 18;
+    return g;
+  };
   out.push(
     `<g font-size="12" fill="var(--muted)" class="aim-legend">`,
-    `<line x1="${X0}" x2="${X0 + 34}" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)"/><text x="${X0 + 42}" y="${ly}">包含</text>`,
-    `<line x1="${X0 + 90}" x2="${X0 + 124}" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="7 4" marker-end="url(#aim-arrow)"/><text x="${X0 + 132}" y="${ly}">派生・実装</text>`,
-    `<line x1="${X0 + 214}" x2="${X0 + 248}" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--compete)" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${X0 + 256}" y="${ly}">競合</text>`,
-    `<line x1="${X0 + 304}" x2="${X0 + 338}" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/><text x="${X0 + 346}" y="${ly}">補完</text>`,
-    `<line x1="${X0 + 394}" x2="${X0 + 428}" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--line)" stroke-width="1.2"/><text x="${X0 + 436}" y="${ly}">受け継いだ考え方</text>`,
-    `<rect x="${X0 + 560}" y="${ly - 12}" width="30" height="14" rx="7" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/><text x="${X0 + 598}" y="${ly}">位置が未確認</text>`,
+    item(`<line x1="0" x2="34" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)"/>`, lg[0]),
+    item(`<line x1="0" x2="34" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="7 4" marker-end="url(#aim-arrow)"/>`, lg[1]),
+    item(`<line x1="0" x2="34" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--compete)" stroke-width="1.6" stroke-dasharray="6 5"/>`, lg[2]),
+    item(`<line x1="0" x2="34" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/>`, lg[3]),
+    item(`<line x1="0" x2="34" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--line)" stroke-width="1.2"/>`, lg[4]),
+    item(`<rect x="2" y="${ly - 12}" width="30" height="14" rx="7" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/>`, lg[5]),
     `</g>`,
   );
 

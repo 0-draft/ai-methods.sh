@@ -1,13 +1,13 @@
 ---
-name: プロンプトエンジニアリング
+name: Prompt engineering
 aka: [Prompt Engineering, in-context learning]
 kind: technique
-summary: モデルの重みを変えず、入力文 (指示や例示) の書き方で LLM の振る舞いを引き出す技法。
+summary: Getting the behavior you want from an LLM by how the input (instructions and examples) is written, without changing the model's weights.
 proposers: []
 firstSeen:
   value: 2020-05-28
   src: [gpt3]
-  note: GPT-3 論文が、例を数個見せるだけでタスクを解かせる (few-shot) 能力を示した。用語の初出は未確認
+  note: The GPT-3 paper showed that a model can solve a task after seeing only a few examples (few-shot). The first use of the term is unconfirmed
 sources:
   - id: gpt3
     url: https://arxiv.org/abs/2005.14165
@@ -22,10 +22,10 @@ sources:
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-LLM はプロンプトの中の指示と例から、その場でタスクを学ぶ。だから入力の書き方 1 つで出力が大きく変わる。
+An LLM learns a task on the spot from the instructions and examples in the prompt, so a change in how the input is written can change the output a lot.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-2025 年に Lütke と Karpathy が、これに代わる言葉として context engineering を提案した。1 回の質問文の工夫から、エージェントが何十ターンも使う文脈全体の設計へと対象が広がった。
+In 2025, Lütke and Karpathy proposed context engineering as the term to use instead. The focus widened from wording a single question to designing the whole context an agent uses over dozens of turns.

@@ -1,29 +1,27 @@
-// CI gate: schema, cross references, sourcing rules, body structure, leftovers.
+// CI gate: schema, cross references, sourcing rules, body structure,
+// translation overlays, placeholder leftovers.
 // Run: npm run validate
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import {
-  ERA_SECTIONS,
-  eraSchema,
-  ROOT_SECTIONS,
-  rootSchema,
-  glossarySchema,
-  LOG_SECTIONS,
-  logSchema,
-  METHOD_SECTIONS,
-  methodSchema,
-  UNKNOWN,
-} from '../src/schema';
-import { CONTENT, readCollection } from './lib/load';
+import type { z } from 'astro/zod';
+import { eraSchema, glossarySchema, logSchema, methodSchema, rootSchema, SECTIONS, UNKNOWN } from '../src/schema';
+import { applyOverlay, checkOverlay } from '../src/schema/i18n';
+import { CONTENT, readCollection, type RawEntry } from './lib/load';
 
 const errors: string[] = [];
 const err = (file: string, msg: string) => errors.push(`${file}: ${msg}`);
 
-// Leftover markers that must never ship. Checked case-sensitively on word boundaries.
+// Leftover markers that must never ship.
 const FORBIDDEN = [/\bTODO\b/, /\bTBD\b/, /\bFIXME\b/, /lorem ipsum/i, /example\.(com|org)/, /\bXXX\b/];
+// Style rule (docs/style.md): no em dashes in English prose.
+const EM_DASH = /—/;
 
-function checkForbidden(file: string, text: string) {
-  for (const re of FORBIDDEN) if (re.test(text)) err(file, `contains placeholder marker ${re}`);
+function checkText(file: string, raw: string, lang: 'en' | 'ja') {
+  for (const re of FORBIDDEN) if (re.test(raw)) err(file, `contains placeholder marker ${re}`);
+  if (lang === 'en') {
+    const prose = raw.replace(/^\s*title: .*$/gm, ''); // source titles are quoted as published
+    if (EM_DASH.test(prose)) err(file, 'em dash in English prose (see docs/style.md)');
+  }
 }
 
 function checkSections(file: string, body: string, sections: readonly string[]) {
@@ -37,7 +35,7 @@ function checkSections(file: string, body: string, sections: readonly string[]) 
   }
 }
 
-/** Collect every `src: [...]` list anywhere in an object, with the claim's value when present. */
+/** Visit every `src: [...]` list anywhere in an object, with the claim's value when present. */
 function walkClaims(
   node: unknown,
   path: string,
@@ -51,13 +49,14 @@ function walkClaims(
   }
 }
 
-function checkSources(file: string, data: { sources: { id: string; url: string }[] }) {
+function checkSources(file: string, data: { sources: { id: string; url: string; kind: string }[] }, requireAllCited: boolean) {
   const ids = data.sources.map((s) => s.id);
   const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
   if (dup.length) err(file, `duplicate source ids: ${dup.join(', ')}`);
   const urls = data.sources.map((s) => s.url);
   const dupUrl = urls.filter((u, i) => urls.indexOf(u) !== i);
   if (dupUrl.length) err(file, `duplicate source urls: ${dupUrl.join(', ')}`);
+  if (!data.sources.some((s) => s.kind === 'primary')) err(file, 'needs at least one primary source');
   const used = new Set<string>();
   walkClaims(data, '', (path, src, value, hasValue) => {
     for (const s of src) {
@@ -67,121 +66,121 @@ function checkSources(file: string, data: { sources: { id: string; url: string }
     // A known value needs a source; `unknown` is the honest alternative.
     if (hasValue && value !== UNKNOWN && src.length === 0) err(file, `${path}: value without src (use "unknown" if unverified)`);
   });
-  return used;
+  if (requireAllCited) for (const s of data.sources) if (!used.has(s.id)) err(file, `source "${s.id}" is never cited`);
 }
+
+/** order key: a month-only or year-only date sorts at the end of its period */
+const dateKey = (d: string) => (d + '-99-99').slice(0, 10);
+
+type Col = keyof typeof SECTIONS | 'glossary';
+
+/** Parse the English base entries, then check and merge their ja overlays. */
+function load<S extends z.ZodTypeAny>(col: Col, schema: S) {
+  const dir = join(CONTENT, col);
+  if (!existsSync(dir)) return [];
+  const base = readCollection(col);
+  const ok: { id: string; file: string; data: z.infer<S>; body: string }[] = [];
+  for (const e of base) {
+    checkText(e.file, readFileSync(join(CONTENT, '..', e.file), 'utf8'), 'en');
+    if (!/^[a-z0-9-]+$/.test(e.id)) err(e.file, 'file name must be kebab-case');
+    const r = schema.safeParse(e.data);
+    if (!r.success) {
+      for (const i of r.error.issues) err(e.file, `${i.path.join('.')}: ${i.message}`);
+      continue;
+    }
+    if (col !== 'glossary') checkSections(e.file, e.body, SECTIONS[col].en);
+    ok.push({ ...e, data: r.data });
+  }
+
+  // ja overlays
+  const jaDir = join(dir, 'ja');
+  const ja: RawEntry[] = existsSync(jaDir) ? readCollection(`${col}/ja`) : [];
+  const baseIds = new Set(base.map((e) => e.id));
+  for (const o of ja) if (!baseIds.has(o.id)) err(o.file, `no English base content/${col}/${o.id}.md`);
+  for (const e of ok) {
+    const o = ja.find((x) => x.id === e.id);
+    if (!o) {
+      err(e.file, `missing Japanese overlay content/${col}/ja/${e.id}.md`);
+      continue;
+    }
+    checkText(o.file, readFileSync(join(CONTENT, '..', o.file), 'utf8'), 'ja');
+    for (const p of checkOverlay(e.data, o.data ?? {})) err(o.file, p);
+    const merged = schema.safeParse(applyOverlay(e.data, o.data ?? {}));
+    if (!merged.success) for (const i of merged.error.issues) err(o.file, `merged ${i.path.join('.')}: ${i.message}`);
+    if (col !== 'glossary') checkSections(o.file, o.body, SECTIONS[col].ja);
+  }
+  return ok;
+}
+
+/* ---------- load everything ---------- */
+
+const methods = load('methods', methodSchema);
+const roots = load('roots', rootSchema);
+const eras = load('history', eraSchema);
+const glossary = load('glossary', glossarySchema);
+const logs = load('log', logSchema);
+
+const methodIds = new Set(methods.map((m) => m.id));
+const rootIds = new Set(roots.map((r) => r.id));
 
 /* ---------- methods ---------- */
 
-const methodEntries = readCollection('methods');
-const methodIds = new Set(methodEntries.map((e) => e.id));
-const rootEntries = readCollection('roots');
-const rootIds = new Set(rootEntries.map((e) => e.id));
-const parsedMethods: { id: string; file: string; data: ReturnType<typeof methodSchema.parse> }[] = [];
-
-for (const e of methodEntries) {
-  const raw = readFileSync(join(CONTENT, '..', e.file), 'utf8');
-  checkForbidden(e.file, raw);
-  const r = methodSchema.safeParse(e.data);
-  if (!r.success) {
-    for (const i of r.error.issues) err(e.file, `${i.path.join('.')}: ${i.message}`);
-    continue;
-  }
-  const d = r.data;
-  parsedMethods.push({ id: e.id, file: e.file, data: d });
-  if (!/^[a-z0-9-]+$/.test(e.id)) err(e.file, 'file name must be kebab-case');
-  checkSections(e.file, e.body, METHOD_SECTIONS);
-
-  const used = checkSources(e.file, d);
-  for (const s of d.sources) if (!used.has(s.id)) err(e.file, `source "${s.id}" is never cited`);
-  if (!d.sources.some((s) => s.kind === 'primary')) err(e.file, 'needs at least one primary source');
-
+for (const { file, id, data: d } of methods) {
+  checkSources(file, d, true);
   for (const rel of d.relations) {
-    if (!methodIds.has(rel.target)) err(e.file, `relation target "${rel.target}" does not exist`);
-    if (rel.target === e.id) err(e.file, 'relation points to itself');
+    if (!methodIds.has(rel.target)) err(file, `relation target "${rel.target}" does not exist`);
+    if (rel.target === id) err(file, 'relation points to itself');
   }
+  for (const r of d.roots) if (!rootIds.has(r.target)) err(file, `root "${r.target}" does not exist in content/roots`);
 
-  for (const r of d.roots) if (!rootIds.has(r.target)) err(e.file, `root "${r.target}" does not exist in content/roots`);
-
-  if (d.kind === 'concept' && d.radar) err(e.file, 'umbrella concepts are not rated: set radar: null');
-  if (d.kind !== 'concept' && !d.radar) err(e.file, 'non-concept entries need a radar ring');
+  if (d.kind === 'concept' && d.radar) err(file, 'umbrella concepts are not rated: set radar: null');
+  if (d.kind !== 'concept' && !d.radar) err(file, 'non-concept entries need a radar ring');
   if (d.radar) {
     const h = d.radar.history;
-    for (let i = 1; i < h.length; i++) if (h[i].date < h[i - 1].date) err(e.file, 'radar.history must be in date order');
-    const lastRing = h[h.length - 1].ring;
-    if (lastRing !== d.radar.ring) err(e.file, `radar.ring (${d.radar.ring}) differs from last history ring (${lastRing})`);
-    if (h[0].movement !== 'new') err(e.file, 'first radar.history entry must be movement: new');
+    for (let i = 1; i < h.length; i++) if (h[i].date < h[i - 1].date) err(file, 'radar.history must be in date order');
+    if (h[h.length - 1].ring !== d.radar.ring) err(file, 'radar.ring differs from the last history ring');
+    if (h[0].movement !== 'new') err(file, 'first radar.history entry must be movement: new');
   }
-
   if (d.kind !== 'concept' && d.tryIt.install.length === 0)
-    err(e.file, 'methodologies, practices and toolkits need at least one install command');
+    err(file, 'methodologies, practices and toolkits need at least one install command');
+  for (let i = 1; i < d.events.length; i++)
+    if (dateKey(d.events[i].date) < dateKey(d.events[i - 1].date)) err(file, `events must be in date order ("${d.events[i].label}")`);
 }
 
 /* ---------- roots ---------- */
 
-for (const e of rootEntries) {
-  checkForbidden(e.file, readFileSync(join(CONTENT, '..', e.file), 'utf8'));
-  const r = rootSchema.safeParse(e.data);
-  if (!r.success) {
-    for (const i of r.error.issues) err(e.file, `${i.path.join('.')}: ${i.message}`);
-    continue;
-  }
-  checkSections(e.file, e.body, ROOT_SECTIONS);
-  // roots cite sources from the prose body, so only firstSeen is checked structurally
-  checkSources(e.file, r.data);
-  if (!r.data.sources.some((s) => s.kind === 'primary')) err(e.file, 'needs at least one primary source');
-}
+// roots cite their sources from the prose body, so unused ids are allowed
+for (const { file, data } of roots) checkSources(file, data, false);
 
 /* ---------- history ---------- */
 
 const orders = new Set<number>();
-for (const e of readCollection('history')) {
-  checkForbidden(e.file, readFileSync(join(CONTENT, '..', e.file), 'utf8'));
-  const r = eraSchema.safeParse(e.data);
-  if (!r.success) {
-    for (const i of r.error.issues) err(e.file, `${i.path.join('.')}: ${i.message}`);
-    continue;
-  }
-  const d = r.data;
-  if (orders.has(d.order)) err(e.file, `duplicate era order ${d.order}`);
+for (const { file, data: d } of eras) {
+  if (orders.has(d.order)) err(file, `duplicate era order ${d.order}`);
   orders.add(d.order);
-  checkSections(e.file, e.body, ERA_SECTIONS);
-  const used = checkSources(e.file, d);
-  for (const s of d.sources) if (!used.has(s.id)) err(e.file, `source "${s.id}" is never cited`);
+  checkSources(file, d, true);
   for (const ev of d.events) {
-    if (ev.src.length === 0) err(e.file, `event "${ev.label}" has no src`);
-    for (const m of ev.methods) if (!methodIds.has(m)) err(e.file, `event "${ev.label}": method "${m}" does not exist`);
-    for (const m of ev.roots) if (!rootIds.has(m)) err(e.file, `event "${ev.label}": root "${m}" does not exist`);
+    if (ev.src.length === 0) err(file, `event "${ev.label}" has no src`);
+    for (const m of ev.methods) if (!methodIds.has(m)) err(file, `event "${ev.label}": method "${m}" does not exist`);
+    for (const m of ev.roots) if (!rootIds.has(m)) err(file, `event "${ev.label}": root "${m}" does not exist`);
   }
   for (let i = 1; i < d.events.length; i++)
-    if (d.events[i].date < d.events[i - 1].date) err(e.file, `events must be in date order ("${d.events[i].label}")`);
+    if (dateKey(d.events[i].date) < dateKey(d.events[i - 1].date)) err(file, `events must be in date order ("${d.events[i].label}")`);
 }
 
 /* ---------- glossary ---------- */
 
-for (const e of readCollection('glossary')) {
-  checkForbidden(e.file, readFileSync(join(CONTENT, '..', e.file), 'utf8'));
-  const r = glossarySchema.safeParse(e.data);
-  if (!r.success) {
-    for (const i of r.error.issues) err(e.file, `${i.path.join('.')}: ${i.message}`);
-    continue;
-  }
-  for (const m of r.data.methods) if (!methodIds.has(m)) err(e.file, `method "${m}" does not exist`);
-  const ids = r.data.sources.map((s) => s.id);
-  if (new Set(ids).size !== ids.length) err(e.file, 'duplicate source ids');
+for (const { file, data } of glossary) {
+  for (const m of data.methods) if (!methodIds.has(m)) err(file, `method "${m}" does not exist`);
+  checkSources(file, data, false);
 }
 
 /* ---------- log ---------- */
 
-for (const e of readCollection('log')) {
-  checkForbidden(e.file, readFileSync(join(CONTENT, '..', e.file), 'utf8'));
-  const r = logSchema.safeParse(e.data);
-  if (!r.success) {
-    for (const i of r.error.issues) err(e.file, `${i.path.join('.')}: ${i.message}`);
-    continue;
-  }
-  if (!e.id.startsWith(r.data.date)) err(e.file, `file name must start with the entry date ${r.data.date}`);
-  for (const m of r.data.methods) if (!methodIds.has(m)) err(e.file, `method "${m}" does not exist`);
-  checkSections(e.file, e.body, LOG_SECTIONS);
+for (const { file, id, data } of logs) {
+  if (!id.startsWith(data.date)) err(file, `file name must start with the entry date ${data.date}`);
+  for (const m of data.methods) if (!methodIds.has(m)) err(file, `method "${m}" does not exist`);
+  checkSources(file, data, false);
 }
 
 /* ---------- repo stats coverage ---------- */
@@ -189,12 +188,22 @@ for (const e of readCollection('log')) {
 const statsFile = join(CONTENT, 'data', 'repo-stats.json');
 if (existsSync(statsFile)) {
   const stats = JSON.parse(readFileSync(statsFile, 'utf8')) as { repos: Record<string, unknown> };
-  for (const m of parsedMethods)
+  for (const m of methods)
     for (const r of m.data.repos) if (!stats.repos[r]) err(m.file, `repo "${r}" missing from repo-stats.json (run npm run sync:repos)`);
+}
+
+/* ---------- stray files ---------- */
+
+for (const col of ['methods', 'roots', 'history', 'glossary', 'log']) {
+  const dir = join(CONTENT, col);
+  if (!existsSync(dir)) continue;
+  for (const f of readdirSync(dir)) if (f !== 'ja' && !f.endsWith('.md')) err(`content/${col}/${f}`, 'unexpected file');
 }
 
 if (errors.length) {
   console.error(`✗ ${errors.length} problem(s):\n` + errors.map((e) => `  - ${e}`).join('\n'));
   process.exit(1);
 }
-console.log(`✓ content valid (${methodEntries.length} methods)`);
+console.log(
+  `✓ content valid: ${methods.length} methods, ${roots.length} roots, ${eras.length} eras, ${glossary.length} glossary, ${logs.length} log (en + ja)`,
+);

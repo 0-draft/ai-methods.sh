@@ -2,12 +2,12 @@
 name: DevOps
 aka: []
 kind: practice
-summary: 開発と運用が協力し、自動化と監視で頻繁なデプロイを安全に行う文化と実践。
+summary: A culture and set of practices in which development and operations work together and use automation and monitoring to deploy frequently and safely.
 proposers: [John Allspaw, Paul Hammond, Patrick Debois]
 firstSeen:
   value: 2009-06
   src: [flickr]
-  note: Velocity 2009 での講演 "10+ Deploys Per Day"。同年に最初の devopsdays (Ghent) が開かれた
+  note: Talk "10+ Deploys Per Day" at Velocity 2009. The first devopsdays (Ghent) was held the same year
 sources:
   - id: flickr
     url: https://code.flickr.net/2009/06/26/slides-from-velocity-2009/
@@ -22,10 +22,10 @@ sources:
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-開発と運用の壁をなくし、デプロイを小さく頻繁にする。そのための自動化 (CI/CD) と監視、それを支える文化をまとめて指す。
+Remove the wall between development and operations, and make deploys small and frequent. The term covers the automation (CI/CD) and monitoring needed for this, and the culture that supports them.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-Microsoft は Agentic DevOps を "the next evolution of DevOps" と呼んだ。Agentic SDLC の中身の大半は、DevOps・CI/CD・SRE の担い手をエージェントに置き換えたもの。AI-DLC v2 の Operations フェーズも同じ領域を扱う。
+Microsoft called Agentic DevOps "the next evolution of DevOps". Most of what Agentic SDLC contains is DevOps, CI/CD and SRE with agents taking over the work. The Operations phase of AI-DLC v2 covers the same ground.

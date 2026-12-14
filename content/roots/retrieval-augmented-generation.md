@@ -1,9 +1,9 @@
 ---
-name: RAG (検索拡張生成)
+name: Retrieval-augmented generation
 aka: [RAG, Retrieval-Augmented Generation]
 kind: technique
-summary: 生成の前に外部の文書を検索し、その結果をモデルの入力に足して回答させる技法。
-proposers: [Patrick Lewis ほか]
+summary: A technique that searches external documents before generation and adds the results to the model's input before it answers.
+proposers: [Patrick Lewis et al.]
 firstSeen:
   value: 2020-05-22
   src: [rag]
@@ -21,10 +21,10 @@ sources:
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-モデルの中に知識を全部持たせるのではなく、必要なときに外から取ってきて文脈に入れる。
+Instead of holding all knowledge inside the model, fetch it from outside when it is needed and put it into the context.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-Karpathy は context engineering の要素に RAG を挙げた。Anthropic は事前に全部入れるより、エージェントが必要なときに取りに行く (just-in-time retrieval) やり方を勧めている。コーディングエージェントがファイルを grep して読むのも同じ発想。
+Karpathy listed RAG as one of the parts of context engineering. Anthropic recommends having the agent fetch information when it needs it (just-in-time retrieval) over loading everything up front. A coding agent that greps and reads files works on the same idea.

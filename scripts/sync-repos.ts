@@ -4,25 +4,9 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { methodSchema } from '../src/schema';
+import type { RepoStats } from '../src/schema/stats';
 import { CONTENT, parseCollection } from './lib/load';
 
-export interface RepoStat {
-  stars: number;
-  forks: number;
-  openIssues: number;
-  pushedAt: string;
-  createdAt: string;
-  archived: boolean;
-  license: string | null;
-  latestRelease: { tag: string; publishedAt: string } | null;
-  /** one snapshot per sync day, oldest first, capped */
-  snapshots: { date: string; stars: number }[];
-}
-
-export interface RepoStats {
-  generatedAt: string;
-  repos: Record<string, RepoStat>;
-}
 
 const FILE = join(CONTENT, 'data', 'repo-stats.json');
 const MAX_SNAPSHOTS = 104; // two years of weekly runs

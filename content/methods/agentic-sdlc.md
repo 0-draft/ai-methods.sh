@@ -2,7 +2,7 @@
 name: Agentic SDLC
 aka: [Agentic DevOps, A-SDLC, agentic software development life cycle]
 kind: concept
-summary: 計画・実装・テスト・レビュー・リリース・運用の各段階をエージェントが担い、人間は意図を示して結果を監督する、という開発ライフサイクルの総称。
+summary: An umbrella term for a development lifecycle in which agents handle planning, implementation, testing, review, release and operations, while humans state the intent and oversee the results.
 sources:
   - id: azure
     url: https://azure.microsoft.com/en-us/blog/agentic-devops-evolving-software-development-with-github-copilot-and-microsoft-azure/
@@ -36,143 +36,143 @@ sources:
     checked: 2026-12-14
   - id: claude-actions
     url: https://code.claude.com/docs/en/github-actions
-    title: Claude Code docs — GitHub Actions
+    title: "Claude Code docs: GitHub Actions"
     kind: primary
     checked: 2026-12-14
 driving:
   initiation:
     value: mixed
     src: [copilot-agent, claude-actions]
-    note: 人間が issue を作ってアサインする場合と、スケジュールやイベントでエージェントが起動する場合がある
+    note: Either a human writes an issue and assigns it, or an agent is started by a schedule or an event.
   decision:
     value: human
     src: [azure, copilot-agent]
-    note: PR のレビューとマージ、ブランチ保護で人間が決める。Thoughtworks は、予測しやすい領域では in-the-loop から on-the-loop への移行を論じている
+    note: Humans decide through PR review, merging and branch protection. Thoughtworks discusses moving from in-the-loop to on-the-loop in areas that are easy to predict.
   gates:
     - phase: review
       approver: human
-      what: エージェントが作った PR のレビューとマージ
+      what: Review and merge of PRs created by agents
       src: [copilot-agent]
     - phase: operations
       approver: human
-      what: SRE エージェントの是正操作を GitHub の issue として記録し、確認する
+      what: Remediation actions by the SRE agent are recorded as GitHub issues and checked
       src: [azure]
 artifacts:
   value: [code, tests, context]
   src: [copilot-agent, claude-actions]
-  note: issue、PR、セッションログと監査ログ、指示ファイル。この概念に固有の成果物はない
+  note: Issues, PRs, session and audit logs, instruction files. The concept has no artifacts of its own.
 lifecycle:
   value: [requirements, design, implementation, testing, review, deploy, operations]
   src: [thoughtworks, azure]
-  note: 定義上は全段階を扱う。ただし実際のツールで示されているのは実装・テスト・レビュー・運用が中心で、要件と設計は薄い
+  note: By definition it covers every stage. The actual tools mostly show implementation, testing, review and operations, with little on requirements and design.
 teamScale:
   value: [team, enterprise]
   src: [thoughtworks]
-  note: 組織の運営モデルとして語られることが多い。ツール自体は 1 人でも使える
+  note: Usually discussed as an operating model for an organization. The tools themselves work for one person too.
 autonomy:
   value: 3
   src: [copilot-agent]
-  note: 非同期で PR を丸ごと作らせ、マージで人間が判断する。3〜4 の幅
+  note: The agent writes a whole PR asynchronously and a human decides at merge. Somewhere between 3 and 4.
 verification:
   value: [ci, tests, human-review]
   src: [copilot-agent, azure]
-  note: エージェント自身が CI・テスト・linter を回し、人間が PR をレビューする。ブランチ保護と監査ログ
+  note: The agent runs CI, tests and linters itself, and a human reviews the PR. Branch protection and audit logs.
 origin:
   proposers: []
-  org: 特定の提唱元なし (Microsoft / GitHub の Agentic DevOps が最も早い一次情報の 1 つ)
+  org: No single originator (Microsoft / GitHub's Agentic DevOps is one of the earliest primary sources)
   firstSeen:
     value: unknown
     src: []
-    note: 「agentic SDLC」という言葉の初出は確認できていない。近い一次情報としては 2025-05-19 の Agentic DevOps がある
+    note: The first use of the term "agentic SDLC" has not been found. The closest primary source is Agentic DevOps on 2025-05-19.
 maturity:
   value: emerging
   src: [thoughtworks, infracost]
-  note: ツール (Copilot coding agent、Claude Code の GitHub Actions など) は GA 済み。概念は標準化されておらず、ベンダーごとに指す範囲が違う
+  note: The tools (Copilot coding agent, Claude Code GitHub Actions and others) are GA. The concept is not standardized and each vendor means a different scope.
 novelty:
   verdict: mixed
   newElements:
-    - CI のサンドボックスで動くエージェントに、タスクを丸ごと非同期で委任する
-    - 人間の主な仕事が、コードを書くことから意図の記述とレビューに移る
+    - Delegating a whole task asynchronously to an agent running in a CI sandbox
+    - The main human job moves from writing code to describing intent and reviewing
   rebundledFrom:
-    - DevOps と CI/CD
-    - PR を軸にしたレビューの流れ
+    - DevOps and CI/CD
+    - PR-centered review flow
     - SRE
   src: [azure, thoughtworks]
 radar: null
 relations:
   - type: includes
     target: ai-dlc
-    note: Infracost の用語集は AWS AI-DLC を agentic SDLC を回す名前の付いたやり方の 1 つとしている
+    note: The Infracost glossary lists AWS AI-DLC as one named way of running an agentic SDLC.
     src: [infracost]
   - type: includes
     target: superpowers
-    note: 実装からブランチの仕上げまでをエージェントに進めさせる、具体的な道具立ての 1 つ
+    note: One concrete toolset that has an agent carry the work from implementation to finishing the branch.
 roots:
   - target: devops
-    how: Microsoft は Agentic DevOps を "the next evolution of DevOps" と呼んでいる
+    how: Microsoft calls Agentic DevOps "the next evolution of DevOps".
     named: true
     src: [azure]
   - target: human-in-the-loop
-    how: Thoughtworks は human-in-the-loop から human-on-the-loop への移行を論じている
+    how: Thoughtworks discusses moving from human-in-the-loop to human-on-the-loop.
     named: true
     src: [thoughtworks]
 tryIt:
   install:
-    - label: Claude Code を GitHub Actions に組み込む (Claude Code の中で実行)
+    - label: Add Claude Code to GitHub Actions (run inside Claude Code)
       cmd: /install-github-app
       src: [claude-actions]
   minimal:
-    - 練習用のリポジトリで issue を 1 つ書く (受け入れ条件を具体的に)
-    - Copilot をアサインするか、Claude の GitHub App を入れて issue に @claude とコメントする
-    - エージェントが作った PR を、人間が書いた PR と同じ基準でレビューする
-    - どこで人間の判断が必要だったかを書き出す
+    - Write one issue in a practice repository, with concrete acceptance criteria
+    - Assign Copilot, or install the Claude GitHub App and comment @claude on the issue
+    - Review the agent's PR to the same standard as a PR written by a person
+    - Write down where a human decision was needed
 repos: []
 events:
   - date: 2025-05-19
-    label: Microsoft / GitHub が Agentic DevOps を発表。Copilot coding agent をパブリックプレビューで公開
+    label: Microsoft / GitHub announce Agentic DevOps and release Copilot coding agent in public preview
     src: [azure]
   - date: 2025-09-25
-    label: Copilot coding agent が GA
+    label: Copilot coding agent GA
     src: [copilot-ga]
   - date: 2026-03-02
-    label: Thoughtworks が agentic SDLC への備えについて記事を公開
+    label: Thoughtworks publishes an article on preparing for the agentic SDLC
     src: [thoughtworks]
   - date: 2026-04-29
-    label: arXiv に traditional SDLC と Agentic SDLC を比較する論文
+    label: Paper on arXiv comparing traditional SDLC and Agentic SDLC
     src: [arxiv]
 updated: 2026-12-14
 ---
 
-## 一言でいうと
+## In one line
 
-開発ライフサイクルの各段階をエージェントが担い、人間は意図を書いて結果を監督する側に回る、という**姿の総称**。決まった手順・役割・成果物を持つ手法ではない。
+An **umbrella term** for a lifecycle where agents handle each stage of development and humans write the intent and oversee the results. It is not a method with fixed steps, roles or artifacts.
 
-## 何が新しいのか／何が束ね直しか
+## What's new and what's rebundled
 
-中身の大半は、DevOps、CI/CD、PR レビュー、SRE の担い手を「エージェント」に置き換えたもの。Microsoft 自身が "the next evolution of DevOps" と呼んでいる。
+Most of it is DevOps, CI/CD, PR review and SRE with "agents" doing the work. Microsoft itself calls it "the next evolution of DevOps".
 
-**新しい**のは次の 2 点。
+Two things are **new**.
 
-- CI のサンドボックスで動くエージェントに issue を丸ごと任せ、PR が返ってくるという非同期の委任
-- それに伴って、人間の仕事の中心がレビューと意図の記述に移ること
+- Asynchronous delegation: a whole issue goes to an agent running in a CI sandbox, and a PR comes back
+- As a result, the center of human work moves to review and describing intent
 
-AI-DLC との違い: AI-DLC はフェーズ・儀式・リポジトリを持つ**具体的な手順**。Agentic SDLC はライフサイクルの**形**を指す言葉で、手順は持たない。
+Difference from AI-DLC: AI-DLC is a **concrete procedure** with phases, rituals and a repository. Agentic SDLC names the **shape** of a lifecycle and has no procedure.
 
-## 向いている場面・向いていない場面
+## Where it fits and where it doesn't
 
-総称なので、場面を選ぶ対象ではない。実際に取り入れるときの論点は次の 3 つ。
+It is an umbrella term, so there is no situation to pick it for. When adopting it in practice, three questions come up.
 
-- どの段階をエージェントに任せるか
-- マージ権限とブランチ保護をどう設計するか
-- 監査ログをどう残すか
+- Which stages to hand to agents
+- How to set up merge permissions and branch protection
+- How to keep audit logs
 
-ベンダーの記事は生産性の数字を掲げることが多いが、独立した検証は少ない。
+Vendor articles often cite productivity numbers, but independent verification is scarce.
 
-## 試し方
+## Try it
 
-GitHub なら、issue に Copilot をアサインすると PR が返ってくる (cloud agent の有効化が必要)。Claude Code なら `/install-github-app` で GitHub App とワークフローを入れ、issue や PR に `@claude` とコメントする。
+On GitHub, assign Copilot to an issue and a PR comes back (cloud agent must be enabled). With Claude Code, run `/install-github-app` to install the GitHub App and workflow, then comment `@claude` on an issue or PR.
 
-## 一次情報
+## Primary sources
 
 - [Microsoft Azure Blog: Agentic DevOps](https://azure.microsoft.com/en-us/blog/agentic-devops-evolving-software-development-with-github-copilot-and-microsoft-azure/)
 - [GitHub Docs: Copilot cloud agent](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github)

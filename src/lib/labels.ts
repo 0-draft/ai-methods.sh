@@ -1,130 +1,293 @@
-// Display labels and axis definitions. Shared by pages, client scripts and the map exporter.
-import type {
-  ARTIFACTS,
-  DRIVERS,
-  KINDS,
-  MATURITY,
-  MOVEMENTS,
-  NOVELTY,
-  PHASES,
-  RELATIONS,
-  RINGS,
-  SCALES,
-  VERIFICATION,
-  LOG_CHANGES,
-} from '../schema';
+// Display labels for enum values and UI strings, per language.
+// Shared by pages, client scripts and the map exporter (no Astro imports).
+import type { Lang } from '../schema/i18n';
 
-type L<T extends readonly string[]> = Record<T[number], string>;
-
-export const KIND: L<typeof KINDS> = {
-  concept: '傘概念',
-  methodology: '方法論',
-  practice: '実践',
-  toolkit: 'ツールキット',
+const en = {
+  kind: { concept: 'Umbrella term', methodology: 'Methodology', practice: 'Practice', toolkit: 'Toolkit' },
+  kindDesc: {
+    concept: 'A label with no procedure of its own. Not rated.',
+    methodology: 'Defines phases, roles and artifacts.',
+    practice: 'A named way of working with loose steps.',
+    toolkit: 'Something you install and run.',
+  },
+  driver: { human: 'Human', mixed: 'Mixed', ai: 'AI' },
+  artifact: {
+    requirements: 'Requirements',
+    spec: 'Spec',
+    design: 'Design',
+    plan: 'Plan',
+    tasks: 'Tasks',
+    code: 'Code',
+    tests: 'Tests',
+    context: 'Context files',
+    'decision-log': 'Decision log',
+  },
+  phase: {
+    requirements: 'Requirements',
+    design: 'Design',
+    implementation: 'Implementation',
+    testing: 'Testing',
+    review: 'Review',
+    deploy: 'Deploy',
+    operations: 'Operations',
+  },
+  scale: { solo: 'Solo', team: 'Team', enterprise: 'Organization' },
+  verify: {
+    'human-review': 'Human review',
+    tests: 'Tests',
+    'ai-review': 'AI review',
+    ci: 'CI',
+    'phase-gates': 'Phase gates',
+  },
+  maturity: { emerging: 'Emerging', growing: 'Growing', established: 'Established', declining: 'Declining' },
+  novelty: { new: 'Mostly new', mixed: 'Old and new mixed', rebundle: 'Rebundled practice' },
+  ring: { adopt: 'Adopt', trial: 'Trial', assess: 'Assess', hold: 'Hold' },
+  ringDesc: {
+    adopt: 'Use it when the conditions fit.',
+    trial: 'Worth a real project, with the risks understood.',
+    assess: 'Understand it. Too early for production use.',
+    hold: 'Do not start new work with it.',
+  },
+  move: { new: 'New', in: 'Moved in', out: 'Moved out', unchanged: 'No change' },
+  relation: {
+    includes: 'includes',
+    'derives-from': 'derives from',
+    implements: 'implements',
+    competes: 'competes with',
+    complements: 'complements',
+  },
+  change: { new: 'New', update: 'Update', release: 'Release', deprecation: 'Deprecation', analysis: 'Analysis' },
+  rootKind: { process: 'Process', practice: 'Practice', principle: 'Principle', technique: 'Technique' },
+  autonomy: {
+    1: 'Completion. The human writes; the AI suggests.',
+    2: 'Chat. The human directs each step and reads every result.',
+    3: 'Delegated task. The AI does a chunk of work; a human reviews each result.',
+    4: 'Gated autonomy. The AI runs several steps between human approval gates.',
+    5: 'Unattended. Runs to completion with no human gate.',
+  } as Record<number, string>,
+  axes: {
+    initiation: ['Who starts the work', 'Whether the human or the AI proposes and starts work.'],
+    decision: ['Who decides', 'Who has the authority to settle direction and accept output.'],
+    gates: ['Approval gates', 'Which phase, who approves, and what is approved.'],
+    artifacts: ['Artifacts kept', 'What stays in the repo and keeps being updated, as opposed to throwaway output.'],
+    lifecycle: ['Lifecycle', 'Phases from requirements to operations that the method explicitly covers.'],
+    teamScale: ['Team size', 'Who the primary sources say it is for.'],
+    autonomy: ['Autonomy', '1 to 5: how far the AI goes without a human check.'],
+    verification: ['Verification', 'Quality mechanisms the method defines.'],
+    origin: ['Origin', 'Who proposed it, where, and when it first appeared.'],
+    maturity: ['Maturity', 'Adoption and how stable the definition is.'],
+    radar: ['Ring', 'Adopt / Trial / Assess / Hold: our call, with reasons and history.'],
+    novelty: ['Novelty', 'Genuinely new, or existing practice under a new name.'],
+  } as Record<string, [string, string]>,
+  ui: {
+    siteName: 'AI Methods',
+    tagline: "Who's driving? A field guide to AI-driven development methods.",
+    nav: {
+      map: 'Map',
+      methods: 'Methods',
+      compare: 'Compare',
+      radar: 'Radar',
+      history: 'History',
+      roots: 'Roots',
+      timeline: 'Timeline',
+      log: 'Log',
+      glossary: 'Glossary',
+      about: 'About',
+    },
+    langSwitch: '日本語',
+    theme: 'Theme',
+    unknown: 'Unverified',
+    humanDrives: 'Human drives',
+    aiDrives: 'AI drives',
+    positionUnknown: 'Position unverified',
+    notRated: 'Not rated (umbrella term)',
+    stars: 'Stars',
+    lastPush: 'Last push',
+    trend30: '30-day change',
+    latestRelease: 'Latest release',
+    sources: 'Sources',
+    checked: 'checked',
+    primary: 'primary',
+    secondary: 'secondary',
+    relations: 'Related methods',
+    roots: 'Built on',
+    rootsNamed: 'named by the method',
+    rootsInferred: 'our inference',
+    tryIt: 'Try it',
+    install: 'Install',
+    copy: 'Copy',
+    copied: 'Copied',
+    events: 'Events',
+    history: 'Ring history',
+    updated: 'Updated',
+    filter: 'Filter',
+    sort: 'Sort',
+    clear: 'Clear filters',
+    showing: (n: number, total: number) => `${n} of ${total} methods`,
+    compareHint: 'Pick two or three methods to line them up axis by axis.',
+    compareAdd: 'Add a method',
+    compareDiff: 'Highlight differences',
+    openDetail: 'Read the full entry',
+    rss: 'RSS feed',
+    newEntries: 'New',
+    inheritedBy: 'Inherited by',
+    era: 'Era',
+    whoDrove: 'Who was driving',
+    editOnGitHub: 'Edit this page on GitHub',
+    noJs: 'This view needs JavaScript. The full data is on each method page.',
+    kind: 'Kind',
+    ring: 'Ring',
+    driver: 'Driver',
+    firstSeen: 'First seen',
+    name: 'Name',
+  },
 };
-export const KIND_DESC: L<typeof KINDS> = {
-  concept: '特定の手順を持たない総称。推奨度は付けない',
-  methodology: 'フェーズ・役割・成果物を定義したプロセス',
-  practice: '手順は緩いが、名前の付いたやり方',
-  toolkit: 'インストールして使う具体的な道具立て',
+
+type Dict = typeof en;
+
+const ja: Dict = {
+  kind: { concept: '傘概念', methodology: '方法論', practice: '実践', toolkit: 'ツールキット' },
+  kindDesc: {
+    concept: '固有の手順を持たない総称。推奨度は付けない',
+    methodology: 'フェーズ・役割・成果物を定義したプロセス',
+    practice: '手順は緩いが、名前の付いたやり方',
+    toolkit: 'インストールして使う道具立て',
+  },
+  driver: { human: '人間', mixed: '混在', ai: 'AI' },
+  artifact: {
+    requirements: '要件',
+    spec: '仕様',
+    design: '設計',
+    plan: '計画',
+    tasks: 'タスク',
+    code: 'コード',
+    tests: 'テスト',
+    context: 'コンテキストファイル',
+    'decision-log': '判断記録',
+  },
+  phase: {
+    requirements: '要件',
+    design: '設計',
+    implementation: '実装',
+    testing: 'テスト',
+    review: 'レビュー',
+    deploy: 'デプロイ',
+    operations: '運用',
+  },
+  scale: { solo: '個人', team: 'チーム', enterprise: '組織' },
+  verify: {
+    'human-review': '人間のレビュー',
+    tests: 'テスト',
+    'ai-review': 'AI レビュー',
+    ci: 'CI',
+    'phase-gates': 'フェーズゲート',
+  },
+  maturity: { emerging: '萌芽', growing: '成長中', established: '定着', declining: '衰退' },
+  novelty: { new: '新しい要素が中心', mixed: '新旧の混合', rebundle: '既存実践の束ね直し' },
+  ring: { adopt: 'Adopt', trial: 'Trial', assess: 'Assess', hold: 'Hold' },
+  ringDesc: {
+    adopt: '条件が合えば使ってよい',
+    trial: 'リスクを理解したうえで実プロジェクトで試す価値がある',
+    assess: '理解しておく段階。本番投入はまだ早い',
+    hold: '新しく採用するのは勧めない',
+  },
+  move: { new: '新規', in: '内側へ', out: '外側へ', unchanged: '変更なし' },
+  relation: {
+    includes: 'を包含する',
+    'derives-from': 'から派生',
+    implements: 'を実装する',
+    competes: 'と競合する',
+    complements: 'を補完する',
+  },
+  change: { new: '新規', update: '更新', release: 'リリース', deprecation: '非推奨', analysis: '分析' },
+  rootKind: { process: 'プロセス', practice: '実践', principle: '原則', technique: '技法' },
+  autonomy: {
+    1: '補完。人間が書き、AI は候補を出す',
+    2: '対話。人間が一手ずつ指示し、毎回結果を見る',
+    3: 'タスク委任。まとまった作業を任せ、結果を毎回レビューする',
+    4: 'ゲート付き自律。承認ゲートの間は AI が複数ステップを進める',
+    5: '無人。人間のゲートなしで完了まで進む',
+  },
+  axes: {
+    initiation: ['誰が開始するか', '作業の起点を人間が作るか、AI が提案して着手するか'],
+    decision: ['誰が決めるか', '方針と成果物を確定させる権限がどちらにあるか'],
+    gates: ['承認ゲート', 'どのフェーズで、誰が、何を承認するか'],
+    artifacts: ['維持される成果物', '使い捨てでなく、リポジトリに残して更新し続けるもの'],
+    lifecycle: ['ライフサイクル', '要件から運用まで、手法が明示的に扱うフェーズ'],
+    teamScale: ['想定チーム規模', '一次情報が想定している利用者の単位'],
+    autonomy: ['自律性', '1〜5。AI が人間の確認なしに進める幅'],
+    verification: ['検証の仕組み', '品質を担保する仕組みとして手法が定義しているもの'],
+    origin: ['出自', '提唱者・組織・初出時期'],
+    maturity: ['成熟度', '採用の広がりと定義の安定度'],
+    radar: ['推奨度', 'Adopt / Trial / Assess / Hold。判断の理由と履歴つき'],
+    novelty: ['新規性', '本当に新しいのか、既存の実践に新しい名前を付けたものか'],
+  },
+  ui: {
+    siteName: 'AI Methods',
+    tagline: '誰が運転しているのか。AI 駆動開発の手法を比べるための地図。',
+    nav: {
+      map: 'マップ',
+      methods: '手法一覧',
+      compare: '比較',
+      radar: 'レーダー',
+      history: '歴史',
+      roots: 'もとになった考え方',
+      timeline: 'タイムライン',
+      log: 'ログ',
+      glossary: '用語集',
+      about: 'このサイトについて',
+    },
+    langSwitch: 'English',
+    theme: 'テーマ',
+    unknown: '未確認',
+    humanDrives: '人間が運転する',
+    aiDrives: 'AI が運転する',
+    positionUnknown: '位置は未確認',
+    notRated: '推奨度なし (傘概念)',
+    stars: 'スター',
+    lastPush: '最終 push',
+    trend30: '30 日の増減',
+    latestRelease: '最新リリース',
+    sources: '出典',
+    checked: '確認日',
+    primary: '一次',
+    secondary: '二次',
+    relations: '関係する手法',
+    roots: 'もとになった考え方',
+    rootsNamed: '手法自身が名指し',
+    rootsInferred: '編集部の推論',
+    tryIt: '試し方',
+    install: '導入',
+    copy: 'コピー',
+    copied: 'コピーした',
+    events: '出来事',
+    history: '推奨度の履歴',
+    updated: '更新',
+    filter: '絞り込み',
+    sort: '並べ替え',
+    clear: '絞り込みを解除',
+    showing: (n: number, total: number) => `${total} 件中 ${n} 件`,
+    compareHint: '2〜3 個の手法を選ぶと、軸ごとに並べて比べられる。',
+    compareAdd: '手法を追加',
+    compareDiff: '違いを強調',
+    openDetail: '詳しく読む',
+    rss: 'RSS フィード',
+    newEntries: '新着',
+    inheritedBy: '受け継いだ手法',
+    era: '時代',
+    whoDrove: '誰が運転していたか',
+    editOnGitHub: 'GitHub でこのページを編集',
+    noJs: 'この画面は JavaScript が必要。全データは各手法のページにある。',
+    kind: '種別',
+    ring: '推奨度',
+    driver: '運転者',
+    firstSeen: '初出',
+    name: '名前',
+  },
 };
 
-export const DRIVER: L<typeof DRIVERS> = { human: '人間', mixed: '混在', ai: 'AI' };
+export const LABELS: Record<Lang, Dict> = { en, ja };
+export const L = (lang: Lang) => LABELS[lang];
+export type Labels = Dict;
 
-export const ARTIFACT: L<typeof ARTIFACTS> = {
-  requirements: '要件',
-  spec: '仕様',
-  design: '設計',
-  plan: '計画',
-  tasks: 'タスク',
-  code: 'コード',
-  tests: 'テスト',
-  context: 'コンテキストファイル',
-  'decision-log': '判断記録',
-};
-
-export const PHASE: L<typeof PHASES> = {
-  requirements: '要件',
-  design: '設計',
-  implementation: '実装',
-  testing: 'テスト',
-  review: 'レビュー',
-  deploy: 'デプロイ',
-  operations: '運用',
-};
-
-export const SCALE: L<typeof SCALES> = { solo: '個人', team: 'チーム', enterprise: '大規模組織' };
-
-export const VERIFY: L<typeof VERIFICATION> = {
-  'human-review': '人間のレビュー',
-  tests: 'テスト',
-  'ai-review': 'AI レビュー',
-  ci: 'CI',
-  'phase-gates': 'フェーズゲート',
-};
-
-export const MATURE: L<typeof MATURITY> = {
-  emerging: '萌芽',
-  growing: '成長中',
-  established: '定着',
-  declining: '衰退',
-};
-
-export const NOVEL: L<typeof NOVELTY> = {
-  new: '新しい要素が中心',
-  mixed: '新旧の混合',
-  rebundle: '既存実践の束ね直し',
-};
-
-export const RING: L<typeof RINGS> = { adopt: 'Adopt', trial: 'Trial', assess: 'Assess', hold: 'Hold' };
-export const RING_DESC: L<typeof RINGS> = {
-  adopt: '条件が合えば迷わず使ってよい',
-  trial: '実プロジェクトで試す価値がある。リスクは理解した上で',
-  assess: '調べて理解しておく。本番投入はまだ早い',
-  hold: '新規採用は勧めない',
-};
-export const RING_ORDER: Record<(typeof RINGS)[number], number> = { adopt: 0, trial: 1, assess: 2, hold: 3 };
-
-export const MOVE: L<typeof MOVEMENTS> = { new: '新規', in: '内側へ移動', out: '外側へ移動', unchanged: '変更なし' };
-
-export const RELATION: L<typeof RELATIONS> = {
-  includes: '包含する',
-  'derives-from': '派生元',
-  implements: '実装する',
-  competes: '競合する',
-  complements: '補完する',
-};
-
-export const CHANGE: L<typeof LOG_CHANGES> = {
-  new: '新規',
-  update: '更新',
-  release: 'リリース',
-  deprecation: '非推奨',
-  analysis: '分析',
-};
-
-export const AUTONOMY: Record<number, string> = {
-  1: '補完 — 人間が書き、AI は候補を出す',
-  2: '対話 — 人間が一手ずつ指示し、結果を見て次を決める',
-  3: 'タスク委任 — まとまった作業を任せ、毎回結果をレビューする',
-  4: 'ゲート付き自律 — 承認ゲートの間は AI が複数ステップを進める',
-  5: '無人 — 人間のゲートなしで完了まで進む',
-};
-
-/** Axis definitions, shown on /about/ and as tooltips. Mirrors docs/axes.md. */
-export const AXES = [
-  ['initiation', '誰が開始するか', '作業の起点を人間が作るか、AI が提案・着手するか'],
-  ['decision', '誰が決めるか', '方針・成果物を確定させる権限がどちらにあるか'],
-  ['gates', '承認ゲート', 'どのフェーズで、誰が、何を承認するか'],
-  ['artifacts', '維持される成果物', '使い捨てでなく、リポジトリに残して更新し続けるもの'],
-  ['lifecycle', 'ライフサイクル', '要件から運用まで、手法が明示的に扱うフェーズ'],
-  ['teamScale', '想定チーム規模', '一次情報が想定している利用者の単位'],
-  ['autonomy', '自律性', '1〜5。AI が人間の確認なしに進める幅'],
-  ['verification', '検証の仕組み', '品質を担保する仕組みとして手法が定義しているもの'],
-  ['origin', '出自', '提唱者・組織・初出時期'],
-  ['maturity', '成熟度', '採用の広がりと定義の安定度'],
-  ['radar', '推奨度', 'Adopt / Trial / Assess / Hold。編集判断と理由・履歴'],
-  ['novelty', '新規性', '本当に新しい要素か、既存実践の看板の付け替えか'],
-] as const;
-
-export const UNKNOWN_LABEL = '未確認';
+export const RING_ORDER = { adopt: 0, trial: 1, assess: 2, hold: 3 } as const;

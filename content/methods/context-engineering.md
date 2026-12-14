@@ -1,17 +1,17 @@
 ---
 name: Context Engineering
-aka: [コンテキストエンジニアリング]
+aka: [context engineering for AI agents]
 kind: practice
-summary: LLM に渡すもの全体 (指示ファイル、取得する情報、ツール、履歴の圧縮) を、毎回の推論に必要な最小限になるよう設計すること。
+summary: Designing everything passed to the LLM (instruction files, retrieved information, tools, compressed history) so that each inference gets the minimum it needs.
 sources:
   - id: tobi
     url: https://x.com/tobi/status/1935533422589399127
-    title: Tobi Lütke の X 投稿 (2025-06-19)
+    title: Tobi Lütke's post on X (2025-06-19)
     kind: primary
     checked: 2026-12-14
   - id: karpathy
     url: https://x.com/karpathy/status/1937902205765607626
-    title: Andrej Karpathy の X 投稿 (2025-06-25)
+    title: Andrej Karpathy's post on X (2025-06-25)
     kind: primary
     checked: 2026-12-14
   - id: willison
@@ -36,7 +36,7 @@ sources:
     checked: 2026-12-14
   - id: cc-memory
     url: https://code.claude.com/docs/en/memory
-    title: Claude Code docs — memory (CLAUDE.md, /init)
+    title: "Claude Code docs: memory (CLAUDE.md, /init)"
     kind: primary
     checked: 2026-12-14
   - id: agentsmd
@@ -73,63 +73,63 @@ driving:
   initiation:
     value: human
     src: [cc-memory]
-    note: 作業を起こすものではなく、人間がエージェントへの入力を整える実践
+    note: It does not start work. It is a practice in which humans shape the input to the agent.
   decision:
     value: human
     src: [cc-memory, anthropic]
-    note: 指示ファイルは人間が書き、PR でレビューする。実行時に何を取りに行くかはエージェントが決める (just-in-time retrieval)
+    note: Humans write the instruction files and review them in PRs. At run time the agent decides what to fetch (just-in-time retrieval).
   gates: []
-  gatesNote: 独自の承認ゲートは持たない。指示ファイルの変更が通常のコードレビューを通るだけ
+  gatesNote: No approval gates of its own. Changes to instruction files go through normal code review.
 artifacts:
   value: [context]
   src: [cc-memory, agentsmd]
-  note: CLAUDE.md / AGENTS.md、パス単位のルール、skills、メモリノート、ツール定義、MCP の設定
+  note: CLAUDE.md / AGENTS.md, path-scoped rules, skills, memory notes, tool definitions, MCP configuration.
 lifecycle:
   value: [implementation, review]
   src: [anthropic]
-  note: どのフェーズにも横断的にかかる。固有のライフサイクルは持たない
+  note: Applies across every phase. It has no lifecycle of its own.
 teamScale:
   value: [solo, team, enterprise]
   src: [cc-memory]
-  note: Claude Code はプロジェクト・ユーザー・組織の 3 つのスコープでメモリを持てる
+  note: Claude Code keeps memory at three scopes, project, user and organization.
 autonomy:
   value: unknown
   src: []
-  note: 手法ではなく入力の設計なので、自律性の段階は当てはまらない。2〜4 の運用が安定するかどうかを左右する
+  note: It is input design, not a method, so autonomy levels do not apply. It decides whether running at levels 2 to 4 stays stable.
 verification:
   value: [human-review]
   src: [tw-vol35]
-  note: ほとんど非公式。Thoughtworks は、指示を決定的な hook やチェックに置き換えることと、新しいモデルが出るたびに再テストすることを勧めている
+  note: Mostly informal. Thoughtworks recommends replacing instructions with deterministic hooks or checks, and retesting whenever a new model ships.
 origin:
   proposers: [Tobi Lütke, Andrej Karpathy]
   firstSeen:
     value: 2025-06-19
     src: [tobi]
-    note: 用語が広まったのはこの投稿から。HumanLayer の 12-factor agents ("Own your context window") はそれ以前からあるが、この用語を使い始めた日付は未確認
+    note: The term spread from this post. HumanLayer's 12-factor agents ("Own your context window") is older, but the date it started using the term has not been confirmed.
 maturity:
   value: established
   src: [tw-vol34]
-  note: Thoughtworks は 2025-11 (Vol.33) に Assess、2026-04 (Vol.34) に Adopt とした
+  note: Thoughtworks put it in Assess in 2025-11 (Vol.33) and in Adopt in 2026-04 (Vol.34).
 novelty:
   verdict: mixed
   newElements:
-    - 複数ターンのエージェントループ全体のトークン予算を設計対象にする (圧縮、サブエージェントでの隔離、段階的な開示)
-    - リポジトリにコミットするエージェント向け指示ファイルを共通の約束事にする (AGENTS.md)
+    - Treating the token budget of a whole multi-turn agent loop as something to design (compaction, isolation in subagents, progressive disclosure)
+    - Making agent instruction files committed to the repository a shared convention (AGENTS.md)
   rebundledFrom:
-    - プロンプトエンジニアリング
+    - Prompt engineering
     - RAG
-    - few-shot
-    - 要約とメモリ
-    - HumanLayer の 12-factor agents ("Own your context window")
+    - Few-shot
+    - Summarization and memory
+    - HumanLayer's 12-factor agents ("Own your context window")
   src: [karpathy, anthropic, twelve-factor]
 radar:
   ring: adopt
-  rationale: エージェントを使うならどの手法でも避けて通れない土台。Thoughtworks も 2026-04 に Adopt とした。ただし指示ファイルは膨らみやすく、Vol.34・35 は agent instruction bloat に注意を促している。薄く保って、必要な分だけ段階的に渡すこと。
+  rationale: The foundation every method needs once agents are involved. Thoughtworks also moved it to Adopt in 2026-04. Instruction files tend to grow, though, and Vol.34 and 35 warn about agent instruction bloat. Keep them thin and hand over only what is needed, in stages.
   history:
     - date: 2026-12-14
       ring: adopt
       movement: new
-      note: 初回掲載
+      note: First listed
 relations:
   - type: complements
     target: spec-driven-development
@@ -137,97 +137,97 @@ relations:
     target: superpowers
 roots:
   - target: prompt-engineering
-    how: Lütke と Karpathy はどちらも prompt engineering に代わる言葉として提案した
+    how: Lütke and Karpathy both proposed it as a replacement term for prompt engineering.
     named: true
     src: [tobi, karpathy]
   - target: retrieval-augmented-generation
-    how: Karpathy は文脈に入れる要素として RAG を挙げている
+    how: Karpathy lists RAG among the things that go into the context.
     named: true
     src: [karpathy]
 tryIt:
   install:
-    - label: Claude Code で CLAUDE.md を生成
+    - label: Generate CLAUDE.md in Claude Code
       cmd: /init
       src: [cc-memory]
   minimal:
-    - リポジトリで Claude Code を起動して /init を実行する
-    - 生成された CLAUDE.md を読み、ビルド・テストのコマンドとリポジトリ固有の約束事以外を削る (200 行未満が目安)
-    - 細かい規約はパス単位のルールや別ファイルに分け、必要なときだけ読ませる
-    - 同じタスクを指示ファイルの有無で比べる
+    - Start Claude Code in a repository and run /init
+    - Read the generated CLAUDE.md and cut everything except build and test commands and repository-specific conventions (aim for under 200 lines)
+    - Move detailed conventions into path-scoped rules or separate files that are read only when needed
+    - Compare the same task with and without the instruction file
 repos: [humanlayer/12-factor-agents]
 events:
   - date: 2025-06-19
-    label: Tobi Lütke が prompt engineering より context engineering という言葉を推す
+    label: Tobi Lütke prefers the term context engineering over prompt engineering
     src: [tobi, willison]
   - date: 2025-06-23
     label: LangChain "The Rise of Context Engineering"
     src: [langchain-rise]
   - date: 2025-06-25
-    label: Karpathy が同意し、定義を補う
+    label: Karpathy agrees and adds to the definition
     src: [karpathy]
   - date: 2025-07-02
-    label: LangChain が Write / Select / Compress / Isolate の 4 つに整理
+    label: LangChain groups it into Write / Select / Compress / Isolate
     src: [langchain-agents]
   - date: 2025-08
-    label: AGENTS.md が公開される
+    label: AGENTS.md published
     src: [agentsmd]
   - date: 2025-09-29
     label: Anthropic "Effective context engineering for AI agents"
     src: [anthropic]
   - date: 2025-11
-    label: Thoughtworks Radar Vol.33 で Assess
+    label: Assess in Thoughtworks Radar Vol.33
     src: [tw-ce]
   - date: 2025-12-09
-    label: AGENTS.md が Linux Foundation の Agentic AI Foundation に移る
+    label: AGENTS.md moves to the Linux Foundation's Agentic AI Foundation
     src: [aaif]
   - date: 2026-04
-    label: Thoughtworks Radar Vol.34 で Adopt
+    label: Adopt in Thoughtworks Radar Vol.34
     src: [tw-vol34]
 updated: 2026-12-14
 ---
 
-## 一言でいうと
+## In one line
 
-エージェントに「何を、いつ、どれだけ見せるか」の設計。Karpathy の言葉では "the delicate art and science of filling the context window with just the right information for the next step"。具体的には次のものが含まれる。
+Designing what the agent sees, when, and how much. In Karpathy's words, "the delicate art and science of filling the context window with just the right information for the next step". Concretely it covers the following.
 
-- 指示ファイル (CLAUDE.md、AGENTS.md)
-- 必要なときだけ読み込むルールや skill
-- 実行時の検索
-- 長い履歴の圧縮
-- サブエージェントへの切り出し
+- Instruction files (CLAUDE.md, AGENTS.md)
+- Rules and skills loaded only when needed
+- Retrieval at run time
+- Compaction of long histories
+- Splitting work out to subagents
 
-## 何が新しいのか／何が束ね直しか
+## What's new and what's rebundled
 
-部品は既存のもの。プロンプトエンジニアリング、RAG、few-shot、要約、メモリがそれにあたり、Karpathy 自身がこれらを列挙している。
+The parts already existed: prompt engineering, RAG, few-shot, summarization and memory. Karpathy lists them himself.
 
-**新しい**のは次の 2 点。
+Two things are **new**.
 
-- 1 回のプロンプトではなく、何十ターンも続くエージェントのループ全体のトークン予算を設計対象にしたこと。Anthropic は圧縮、構造化ノート、サブエージェント、必要時の検索を挙げている
-- エージェント向けの指示ファイルを、リポジトリに置く共通の約束事にしたこと
+- The design target is the token budget of an agent loop that runs for dozens of turns, not a single prompt. Anthropic names compaction, structured notes, subagents and retrieval on demand
+- Agent instruction files became a shared convention kept in the repository
 
-AGENTS.md は 2025-12 に Linux Foundation 傘下の Agentic AI Foundation の管理に移った。
+AGENTS.md moved under the Agentic AI Foundation, part of the Linux Foundation, in 2025-12.
 
-## 向いている場面・向いていない場面
+## Where it fits and where it doesn't
 
-**向いている**
+**Fits**
 
-- エージェントを日常的に使うすべての場面
-- 同じリポジトリで複数人や複数のエージェントが作業するとき
+- Any situation where agents are used day to day
+- Several people or several agents working in the same repository
 
-**注意が要る**
+**Needs care**
 
-- 指示ファイルに何でも書き足していくと、かえって性能が落ちる。Thoughtworks は agent instruction bloat を Caution に置いている
-- 守らせたい規則は、文章で頼むより hook や CI のチェックで決定的に強制したほうが確実
+- Adding everything to the instruction file makes performance worse. Thoughtworks puts agent instruction bloat in Caution
+- Rules that must be followed are enforced more reliably by hooks or CI checks than by asking in prose
 
-## 試し方
+## Try it
 
-Claude Code なら `/init` で CLAUDE.md の叩き台ができる。AGENTS.md を使うエージェント (Codex、Cursor、Copilot coding agent など) と共用するなら、AGENTS.md を正本にして CLAUDE.md から `@AGENTS.md` で読み込む構成もある。
+In Claude Code, `/init` produces a first draft of CLAUDE.md. If you share it with agents that read AGENTS.md (Codex, Cursor, Copilot coding agent and others), one setup keeps AGENTS.md as the source of truth and imports it from CLAUDE.md with `@AGENTS.md`.
 
-## 一次情報
+## Primary sources
 
 - [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - [LangChain: Context Engineering for Agents](https://www.langchain.com/blog/context-engineering-for-agents)
-- [Tobi Lütke の投稿](https://x.com/tobi/status/1935533422589399127)
-- [Karpathy の投稿](https://x.com/karpathy/status/1937902205765607626)
+- [Tobi Lütke's post](https://x.com/tobi/status/1935533422589399127)
+- [Karpathy's post](https://x.com/karpathy/status/1937902205765607626)
 - [Claude Code docs: memory](https://code.claude.com/docs/en/memory)
 - [AGENTS.md](https://agents.md/)

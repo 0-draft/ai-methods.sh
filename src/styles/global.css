@@ -1,0 +1,281 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+@import '@fontsource/atkinson-hyperlegible-mono/400.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Palette: cool paper, ink, and the two ends of the driver axis.
+  Human = cobalt, AI = magenta. Anything "in between" is a mix of the two.
+*/
+:root {
+  --paper: #f5f7fa;
+  --paper-2: #e9edf3;
+  --ink: #1b1f27;
+  --muted: #5d6472;
+  --line: #d3d8e0;
+  --human: #2e4fd6;
+  --ai: #b8236f;
+  --compete: #a4361b;
+  --focus: #2e4fd6;
+  color-scheme: light;
+}
+.dark {
+  --paper: #141820;
+  --paper-2: #1d232e;
+  --ink: #e6e9ef;
+  --muted: #9aa3b2;
+  --line: #353c48;
+  --human: #7d97ff;
+  --ai: #f06aae;
+  --compete: #f08a6b;
+  --focus: #9db0ff;
+  color-scheme: dark;
+}
+
+@theme {
+  --font-sans: 'Atkinson Hyperlegible Next Variable', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', system-ui, sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+:lang(ja) {
+  line-height: 1.8;
+  font-feature-settings: 'palt' 0;
+}
+body {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in oklab, var(--ink) 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* type scale: 1.25 ratio from 17px */
+h1 {
+  font-size: 2.44rem;
+  line-height: 1.12;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+h2 {
+  font-size: 1.56rem;
+  line-height: 1.25;
+  font-weight: 700;
+  margin-top: 2.4em;
+  margin-bottom: 0.6em;
+}
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 700;
+  margin-top: 1.8em;
+  margin-bottom: 0.4em;
+}
+@media (max-width: 640px) {
+  h1 {
+    font-size: 1.95rem;
+  }
+}
+
+.measure {
+  max-width: 70ch;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 0.85rem;
+}
+
+/* ---------- prose rendered from Markdown ---------- */
+.prose > * + * {
+  margin-top: 1em;
+}
+.prose p,
+.prose li {
+  max-width: 70ch;
+}
+.prose ul {
+  list-style: disc;
+  padding-left: 1.3em;
+}
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+.prose li + li {
+  margin-top: 0.3em;
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--paper-2);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+.prose pre {
+  background: var(--paper-2);
+  padding: 0.9rem 1rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+.prose table,
+table.data {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+}
+.prose th,
+.prose td,
+table.data th,
+table.data td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.45rem 0.7rem 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.prose th,
+table.data th {
+  font-weight: 700;
+  color: var(--muted);
+}
+.prose blockquote {
+  border-left: 3px solid var(--line);
+  padding-left: 1rem;
+  color: var(--muted);
+}
+
+/* ---------- the driver bar: the one visual idea the whole site repeats ---------- */
+.driver {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--human), var(--ai));
+}
+.driver[data-unknown] {
+  background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 10px);
+}
+.driver-mark {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+}
+
+/* ---------- chips used as filters ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  color: inherit;
+}
+.chip[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.ring-adopt {
+  --ring: #1f7a4d;
+}
+.ring-trial {
+  --ring: #2e4fd6;
+}
+.ring-assess {
+  --ring: #8a6a00;
+}
+.ring-hold {
+  --ring: #a4361b;
+}
+.dark .ring-adopt {
+  --ring: #5fd39a;
+}
+.dark .ring-trial {
+  --ring: #9db0ff;
+}
+.dark .ring-assess {
+  --ring: #e0c050;
+}
+.dark .ring-hold {
+  --ring: #f08a6b;
+}
+.ring-tag {
+  font-weight: 700;
+  color: var(--ring);
+}
+
+/* ---------- map interaction ---------- */
+.aim-map .aim-node {
+  cursor: pointer;
+}
+.aim-map .aim-node rect {
+  transition: stroke-width 120ms;
+}
+.aim-map .aim-node:hover rect,
+.aim-map .aim-node:focus-visible rect,
+.aim-map .aim-node.is-active rect {
+  stroke-width: 3.5;
+}
+.aim-map.has-focus .aim-edge {
+  opacity: 0.12;
+}
+.aim-map.has-focus .aim-edge.is-lit {
+  opacity: 1;
+  stroke: var(--ink);
+}
+.aim-map.has-focus .aim-node:not(.is-lit) {
+  opacity: 0.35;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--paper);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}

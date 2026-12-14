@@ -1,13 +1,13 @@
 ---
-name: テスト駆動開発
+name: Test-driven development
 aka: [TDD, Test-Driven Development]
 kind: practice
-summary: 失敗するテストを先に書き、それを通す最小のコードを書き、リファクタリングする (red-green-refactor) を繰り返す開発のやり方。
+summary: A practice that repeats red-green-refactor, writing a failing test first, then the minimum code that passes it, then refactoring.
 proposers: [Kent Beck]
 firstSeen:
   value: 2002-11-08
   src: [beck]
-  note: 書籍としての体系化。実践自体は XP の一部としてそれ以前からある
+  note: Its codification in a book. The practice itself existed earlier as part of XP
 sources:
   - id: beck
     url: https://www.informit.com/store/test-driven-development-by-example-9780321146533
@@ -17,10 +17,10 @@ sources:
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-テストを先に書くことで、何を作るかを実行可能な形で先に決める。コードは常にテストに守られた状態で少しずつ育つ。
+Writing the test first fixes what to build, in executable form, before building it. The code grows in small steps and is always covered by tests.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-AI 時代に最もはっきり名指しで引き継がれた実践。Superpowers はテストより先に書かれたコードを削除させるほど厳格に強制する。spec-kit は constitution のテンプレートに Test-First を置く。エージェントの「できました」を検証する手段として、価値がむしろ上がった。
+Of all the older practices, this is the one carried into the AI era most clearly by name. Superpowers enforces it strictly enough to make the agent delete code written before its test. spec-kit puts Test-First in its constitution template. As a way to check an agent's claim that it is done, TDD has become more valuable, not less.

@@ -1,8 +1,8 @@
 ---
-name: ADR (アーキテクチャ決定記録)
+name: Architecture Decision Records
 aka: [ADR, Architecture Decision Records]
 kind: practice
-summary: 重要な設計判断を、背景・決定・結果を書いた短い文書としてリポジトリに残すやり方。
+summary: A practice of keeping each significant design decision in the repository as a short document that records the context, the decision and its consequences.
 proposers: [Michael Nygard]
 firstSeen:
   value: 2011-11-15
@@ -16,10 +16,10 @@ sources:
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-判断の理由は時間が経つと失われる。それを Title / Context / Decision / Status / Consequences の短い文書にして、コードと同じ場所に残す。
+The reasons behind a decision get lost over time. An ADR writes them down as a short document (Title / Context / Decision / Status / Consequences) and keeps it in the same place as the code.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-AI-DLC の Logical Design と BMAD のアーキテクチャ文書は ADR を名指しで含む。毎回エージェントに読ませる「決めたこと」の記録として、ADR は context engineering の素材にもなっている。
+AI-DLC's Logical Design and BMAD's architecture document both include ADRs by name. As a record of what was decided, read by the agent on every run, ADRs have also become material for context engineering.

@@ -92,7 +92,7 @@ export const methodSchema = z.object({
   aka: z.array(z.string()).default([]),
   kind: z.enum(KINDS),
   /** one sentence, plain, no marketing */
-  summary: z.string().min(10).max(160),
+  summary: z.string().min(10).max(240),
   sources: z.array(source).min(1),
 
   driving: z.object({
@@ -264,15 +264,21 @@ export type LogEntry = z.infer<typeof logSchema>;
 
 /* ---------- body structure ---------- */
 
-export const METHOD_SECTIONS = [
-  '一言でいうと',
-  '何が新しいのか／何が束ね直しか',
-  '向いている場面・向いていない場面',
-  '試し方',
-  '一次情報',
-] as const;
-
-export const ROOT_SECTIONS = ['考え方', 'AI 時代にどう引き継がれたか'] as const;
-export const ERA_SECTIONS = ['何が起きたか', '誰が運転していたか'] as const;
-
-export const LOG_SECTIONS = ['何が変わったか', 'なぜ大事か', '既存の何と重なるか'] as const;
+export const SECTIONS = {
+  methods: {
+    en: ['In one line', "What's new and what's rebundled", "Where it fits and where it doesn't", 'Try it', 'Primary sources'],
+    ja: ['一言でいうと', '何が新しいのか／何が束ね直しか', '向いている場面・向いていない場面', '試し方', '一次情報'],
+  },
+  roots: {
+    en: ['The idea', 'How it carried into the AI era'],
+    ja: ['考え方', 'AI 時代にどう引き継がれたか'],
+  },
+  history: {
+    en: ['What happened', 'Who was driving'],
+    ja: ['何が起きたか', '誰が運転していたか'],
+  },
+  log: {
+    en: ['What changed', 'Why it matters', 'What it overlaps with'],
+    ja: ['何が変わったか', 'なぜ大事か', '既存の何と重なるか'],
+  },
+} as const;

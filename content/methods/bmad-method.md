@@ -2,7 +2,7 @@
 name: BMAD Method
 aka: [BMad, Breakthrough Method for Agile AI-Driven Development]
 kind: methodology
-summary: アナリスト・PM・アーキテクト・開発者などの役割を AI のペルソナに割り当て、アジャイルのチームのように企画から実装までを進めるフレームワーク。
+summary: A framework that assigns roles such as analyst, PM, architect and developer to AI personas and runs the work from planning to implementation like an agile team.
 sources:
   - id: repo
     url: https://github.com/bmad-code-org/BMAD-METHOD
@@ -58,7 +58,7 @@ driving:
   initiation:
     value: mixed
     src: [how]
-    note: 人間が目的を出し、v7 では bmad エージェント (Chief of Staff) が次の一手を提案する
+    note: A human states the goal. In v7 the bmad agent (Chief of Staff) proposes the next step.
   decision:
     value: human
     src: [how]
@@ -66,196 +66,196 @@ driving:
   gates:
     - phase: requirements
       approver: human
-      what: PRD・エピックのストーリー分割の承認 (承認後にストーリーファイルが書かれる)
+      what: Approval of the PRD and the split of epics into stories (story files are written after approval)
       src: [how]
     - phase: design
       approver: human
-      what: v6 では実装着手前の readiness ゲート (PASS / CONCERNS / FAIL)
+      what: In v6, a readiness gate before implementation starts (PASS / CONCERNS / FAIL)
       src: [v6-map]
     - phase: implementation
       approver: human
-      what: ストーリーを done にするのは人間だけ
+      what: Only a human can mark a story done
       src: [how]
     - phase: review
       approver: human
-      what: 組織で使う場合の 5 つの正式なサインオフ
+      what: Five formal sign-offs when used in an organization
       src: [how]
 artifacts:
   value: [requirements, design, plan, tasks, code, tests, decision-log]
   src: [how, v4-guide]
-  note: v4 は docs/prd.md・docs/architecture.md をシャーディングして epics/・stories/ に分割していた。v7 は「チケットが仕様」で、_bmad-output/ に Program → Initiative → Epic → Story のツリーを持つ
+  note: v4 sharded docs/prd.md and docs/architecture.md into epics/ and stories/. In v7 "the ticket is the spec", with a Program → Initiative → Epic → Story tree under _bmad-output/.
 lifecycle:
   value: [requirements, design, implementation, testing, review]
   src: [how, v6-map]
-  note: 企画とビジネスケースから振り返りまでを扱う。デプロイは必要なストーリーの中で扱うだけで、運用のツールはない
+  note: Covers planning and the business case through retrospectives. Deployment is handled only inside stories that need it, and there is no tooling for operations.
 teamScale:
   value: [solo, team, enterprise]
   src: [repo, how]
-  note: README は "solo builders and real teams"。複数チームの Program 単位まで定義している
+  note: The README says "solo builders and real teams". It defines units up to a multi-team Program.
 autonomy:
   value: 3
   src: [how, repo]
-  note: 既定は 3。bmad-build-auto や BMad Loop (エピック単位の無人ビルド) を使うと 4 相当になるが、done にするのは人間
+  note: 3 by default. bmad-build-auto or BMad Loop (unattended builds per epic) make it roughly a 4, but a human still marks stories done.
 verification:
   value: [human-review, phase-gates, ai-review, tests]
   src: [how, v6-map]
-  note: コードレビューの skill、QA / TEA モジュールのゲート、複数ペルソナに議論させる party mode
+  note: A code review skill, gates in the QA / TEA modules, and party mode where several personas debate.
 origin:
   proposers: [Brian Madison]
   org: BMad Code, LLC
   firstSeen:
     value: 2025-04-13
     src: [first-commit]
-    note: 公開リポジトリの最初のコミット。V1〜V3 がそれより前にどこで公開されていたかは未確認
+    note: First commit of the public repository. Where V1 to V3 were published before that has not been confirmed.
 maturity:
   value: growing
   src: [releases, npm]
-  note: 約 14 か月で v6・v7 と 2 度作り直されている。README はアップグレード前に _bmad/ のバックアップを求めている
+  note: Rebuilt twice, as v6 and v7, in about 14 months. The README asks users to back up _bmad/ before upgrading.
 novelty:
   verdict: mixed
   newElements:
-    - LLM にアジャイルチームの役割を演じさせるペルソナ構成
-    - 前のフェーズの文脈をストーリーファイルに詰めて実装エージェントへ渡す (v4 の呼び名は Context-Engineered Development)
-    - 複数ペルソナを同時に議論させる party mode
+    - A persona setup where the LLM plays the roles of an agile team
+    - Packing the context from earlier phases into story files handed to the implementing agent (v4 called this Context-Engineered Development)
+    - Party mode, where several personas debate at once
   rebundledFrom:
-    - Scrum の役割とイベント (PO、SM、エピック、ストーリー、振り返り)
-    - Amazon の Working Backwards (PRFAQ)
-    - ADR
-    - リスクベーステスト、Definition of Done
+    - Scrum roles and events (PO, SM, epics, stories, retrospectives)
+    - Amazon's Working Backwards (PRFAQ)
+    - ADRs
+    - Risk-based testing and the Definition of Done
   src: [v4-readme, how, agents]
 radar:
   ring: assess
-  rationale: 企画からテストまでを最も広く覆う手法で、チームでの使い方まで定義している。一方で約 14 か月に 2 回の全面書き換えがあり、移行のコストが大きい。Thoughtworks も生成文書が増えすぎる例として挙げている。中身を理解して取り入れる部分を選ぶ段階。
+  rationale: It covers the widest span of any method here, from planning to testing, and defines how teams use it. On the other hand it was rewritten from scratch twice in about 14 months, and migration is costly. Thoughtworks also cites it as an example of generated documents piling up. Worth understanding and picking the parts to adopt.
   history:
     - date: 2026-12-14
       ring: assess
       movement: new
-      note: 初回掲載
+      note: First listed
 relations:
   - type: competes
     target: spec-driven-development
-    note: どちらも実装前に要件と設計の文書を作り、AI への入力にする
+    note: Both produce requirements and design documents before implementation and feed them to the AI.
     src: [tw-vol35]
   - type: competes
     target: ai-dlc
-    note: フェーズ・役割・承認を定義した重めのプロセスどうし
+    note: Both are fairly heavy processes that define phases, roles and approvals.
   - type: complements
     target: context-engineering
-    note: v4 は開発段階を "Context-Engineered Development" と呼んでいた
+    note: v4 called its development stage "Context-Engineered Development".
     src: [v4-readme]
 roots:
   - target: scrum
-    how: v4 は PO・Scrum Master・エピック・ストーリーを AI のペルソナと作業に割り当てた。v7 は SM を外したが、エピック・ストーリー・振り返りは残る
+    how: v4 mapped PO, Scrum Master, epics and stories to AI personas and tasks. v7 dropped the SM, but epics, stories and retrospectives remain.
     named: true
     src: [v4-guide, how]
   - target: agile-manifesto
-    how: 名前そのものが Agile AI-Driven Development
+    how: The name itself is Agile AI-Driven Development.
     named: true
     src: [repo]
   - target: working-backwards
-    how: 企画段階の成果物に PRFAQ がある
+    how: The planning stage outputs include a PRFAQ.
     named: true
     src: [how]
   - target: architecture-decision-records
-    how: v6 のアーキテクチャ文書は ADR を含む
+    how: The v6 architecture document includes ADRs.
     named: true
     src: [v6-map]
 tryIt:
   install:
-    - label: 対話式インストール (Node 22+、uv、Git が必要)
+    - label: Interactive install (needs Node 22+, uv and Git)
       cmd: npx bmad-method
       src: [repo]
-    - label: Claude Code 向けに非対話でインストール
+    - label: Non-interactive install for Claude Code
       cmd: npx bmad-method install -m method -t claude-code -y
       src: [repo]
   minimal:
-    - インストール後、エージェントに `bmad setup` を頼む
-    - "`bmad` エージェントに作りたいものを伝え、提案される次の一手 (Clarify → Plan → Build and verify) に沿って進める"
-    - 小さな変更では fast lane (bmad-build) を使い、重いフローとの差を体感する
-    - _bmad-output/ に残るチケットツリーとストーリーファイルを読む
+    - After installing, ask the agent to run `bmad setup`
+    - "Tell the `bmad` agent what you want to build and follow the next steps it proposes (Clarify → Plan → Build and verify)"
+    - Use the fast lane (bmad-build) for a small change to see how it differs from the heavy flow
+    - Read the ticket tree and story files left in _bmad-output/
 repos: [bmad-code-org/BMAD-METHOD]
 events:
   - date: 2025-04-13
-    label: BMAD-METHOD リポジトリの最初のコミット
+    label: First commit to the BMAD-METHOD repository
     src: [first-commit]
   - date: 2025-06-15
-    label: npm に bmad-method を初公開
+    label: bmad-method first published on npm
     src: [npm]
   - date: 2025-09-29
     label: 6.0.0-alpha.0
     src: [npm]
   - date: 2026-02-17
-    label: v6 初の安定版 6.0.1
+    label: 6.0.1, the first stable v6
     src: [npm]
   - date: 2026-11-29
-    label: v7.0.0 (Agent Skills ベースで作り直し)
+    label: v7.0.0 (rebuilt on Agent Skills)
     src: [releases]
   - date: 2026-11
-    label: Thoughtworks Radar Vol.35 が documentation sprawl の例に挙げる
+    label: Thoughtworks Radar Vol.35 cites it as an example of documentation sprawl
     src: [tw-vol35]
 updated: 2026-12-14
 ---
 
-## 一言でいうと
+## In one line
 
-Brian Madison が始めたフレームワーク。アジャイルチームの役割をそれぞれ AI のペルソナとして用意し、そのチームに企画から実装までを進めさせる。v7 の構成は次のとおり。
+A framework started by Brian Madison. Each role on an agile team is set up as an AI persona, and that team carries the work from planning to implementation. The v7 lineup is as follows.
 
-| 呼び名 | 役割 |
+| Name | Role |
 | --- | --- |
-| bmad | Chief of Staff (全体の取りまとめ) |
-| Mary | アナリスト |
+| bmad | Chief of Staff (coordinates the whole) |
+| Mary | Analyst |
 | John | PM |
 | Sofia | PO |
 | Sally | UX |
-| Winston | アーキテクト |
-| Amelia | 開発者 |
+| Winston | Architect |
+| Amelia | Developer |
 
-人間は各段階の成果物を承認する。ストーリーを done にできるのも人間だけ。
+A human approves the outputs of each stage. Only a human can mark a story done.
 
-## 何が新しいのか／何が束ね直しか
+## What's new and what's rebundled
 
-骨格は Scrum の役割とイベントで、成果物も既存のものと同じ。
+The skeleton is Scrum's roles and events, and the outputs are the familiar ones.
 
-- エピックとストーリー
-- PRD と PRFAQ
-- ADR を含むアーキテクチャ文書
-- 振り返り
+- Epics and stories
+- PRD and PRFAQ
+- Architecture documents including ADRs
+- Retrospectives
 
-**新しい**のは次の 2 点。
+Two things are **new**.
 
-- 役割ごとに LLM のペルソナを分け、PM と開発者のように別人格として振る舞わせる
-- 前の段階で決めたことをストーリーファイルに詰めて実装エージェントに渡し、文脈の受け渡しを設計する
+- Each role gets its own LLM persona, so the PM and the developer behave as separate characters
+- Decisions from earlier stages are packed into story files handed to the implementing agent, so the hand-off of context is designed
 
-版ごとの差が大きいので、どの版の説明かを必ず確認すること。
+Versions differ a lot, so always check which version a description refers to.
 
-- **v4**: 2 段構成。Web UI で計画を立て、IDE で開発する
-- **v6**: 4 フェーズ
-- **v7**: Clarify / Plan / Build and verify / Learn and adjust の 4 つの「活動」。順番に進むものではないと明記されている
+- **v4**: two parts. Plan in a web UI, develop in the IDE
+- **v6**: four phases
+- **v7**: four "activities", Clarify / Plan / Build and verify / Learn and adjust. The docs state they are not meant to run in sequence
 
-v7 では Scrum Master と QA がコアのペルソナから外れ、テストは任意の TEA モジュールに移った。
+In v7 the Scrum Master and QA were removed from the core personas, and testing moved to the optional TEA module.
 
-## 向いている場面・向いていない場面
+## Where it fits and where it doesn't
 
-**向いている**
+**Fits**
 
-- 企画段階 (調査、PRD、UX) から AI と一緒に詰めたい新規プロダクト
-- 役割分担の考え方をチームで共有したいとき
+- New products where you want to work through the planning stage (research, PRD, UX) with the AI
+- When a team wants a shared view of how roles are divided
 
-**向いていない**
+**Doesn't fit**
 
-- 既存の大きなコードベースへの小さな修正。v7 の fast lane はあるが、本来は重い
-- メジャーバージョンごとの作り直しに付き合えないチーム
-- 文書が増えすぎるのを嫌う場合
+- Small changes to a large existing codebase. v7 has a fast lane, but the method is heavy by design
+- Teams that cannot keep up with a rebuild at every major version
+- Teams that dislike documents piling up
 
-## 試し方
+## Try it
 
-1. `npx bmad-method` (対話式) か、`npx bmad-method install -m method -t claude-code -y` でインストールする
-2. エージェントに `bmad setup` を頼む
-3. `bmad` エージェントに作りたいものを伝える
+1. Install with `npx bmad-method` (interactive) or `npx bmad-method install -m method -t claude-code -y`
+2. Ask the agent to run `bmad setup`
+3. Tell the `bmad` agent what you want to build
 
-旧 v6 を使う場合は `npx bmad-method@6 install` を実行する。
+To use the old v6, run `npx bmad-method@6 install`.
 
-## 一次情報
+## Primary sources
 
 - [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)
 - [How BMad works (v7)](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/start/how-bmad-works.md)

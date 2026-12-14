@@ -1,17 +1,17 @@
 ---
 name: Vibe Coding
-aka: [バイブコーディング]
+aka: [vibecoding]
 kind: practice
-summary: 生成されたコードを読まずに全部受け入れ、動いているかどうかだけを見て AI と会話しながら作るやり方。Karpathy が 2025 年 2 月に名付けた。
+summary: Building by chatting with the AI, accepting all generated code without reading it, and checking only whether it seems to work. Named by Karpathy in February 2025.
 sources:
   - id: karpathy
     url: https://x.com/karpathy/status/1886192184808149383
-    title: Andrej Karpathy の X 投稿 (2025-02-02)
+    title: Andrej Karpathy's post on X (2025-02-02)
     kind: primary
     checked: 2026-12-14
   - id: karpathy-2026
     url: https://x.com/karpathy/status/2019137879310836075
-    title: Andrej Karpathy の X 投稿 (2026-02-04, agentic engineering)
+    title: Andrej Karpathy's post on X (2026-02-04, agentic engineering)
     kind: primary
     checked: 2026-12-14
   - id: willison
@@ -36,7 +36,7 @@ sources:
     checked: 2026-12-14
   - id: cc-setup
     url: https://code.claude.com/docs/en/setup
-    title: Claude Code docs — Set up Claude Code
+    title: "Claude Code docs: Set up Claude Code"
     kind: primary
     checked: 2026-12-14
   - id: aidd-manifesto
@@ -48,32 +48,32 @@ driving:
   initiation:
     value: human
     src: [karpathy]
-    note: 人間がやりたいことを口頭や文章で投げる
+    note: A human says or types what they want.
   decision:
     value: ai
     src: [karpathy, willison]
-    note: コードの採否は AI 任せ ("I 'Accept All' always, I don't read the diffs anymore")。人間が判断するのは動いて見えるかどうかだけ
+    note: Whether code is kept is left to the AI ("I 'Accept All' always, I don't read the diffs anymore"). The human only judges whether it appears to work.
   gates: []
-  gatesNote: 定義上、承認ゲートはない
+  gatesNote: By definition there are no approval gates.
 artifacts:
   value: [code]
   src: [karpathy]
-  note: 残るのは動いているコードとアプリだけ。仕様・計画・テストは求めない
+  note: Only the running code and app remain. No spec, plan or tests are expected.
 lifecycle:
   value: [implementation]
   src: [karpathy]
-  note: 動かして目で確かめる程度の非公式なテストはある
+  note: There is informal testing, in the sense of running it and looking.
 teamScale:
   value: [solo]
   src: [karpathy, willison]
 autonomy:
   value: 3
   src: [karpathy]
-  note: 一往復ごとに人間がいるが、出力のレビューはしない
+  note: A human is there for every round trip but does not review the output.
 verification:
   value: unknown
   src: []
-  note: 定義上、検証の仕組みを持たない ("I just see stuff, say stuff, run stuff")
+  note: By definition it has no verification ("I just see stuff, say stuff, run stuff").
 origin:
   proposers: [Andrej Karpathy]
   firstSeen:
@@ -82,98 +82,98 @@ origin:
 maturity:
   value: established
   src: [collins, wikipedia]
-  note: 用語としては定着し、Collins の 2025 年の Word of the Year になった。一方で意味は「AI を使った開発全般」へと広がって曖昧になっている
+  note: The term has stuck and became Collins' Word of the Year for 2025. Its meaning has also widened to "any development with AI" and become vague.
 novelty:
   verdict: new
   newElements:
-    - コードを読むことを明示的にやめ、実行時の挙動だけで LLM の出力を信じる態度
+    - Explicitly giving up on reading the code and trusting LLM output based only on runtime behavior
   rebundledFrom:
-    - エンドユーザープログラミング / ローコード
-    - XP の spike (使い捨ての試作)
-    - REPL での試行錯誤
+    - End-user programming / low-code
+    - XP spikes (throwaway prototypes)
+    - Trial and error in a REPL
   src: [karpathy, willison]
 radar:
   ring: hold
-  rationale: 本番に入るコードには勧めない。使い捨ての試作や学習には有効だが、それは推奨というより用途の限定。Karpathy 自身が 2026 年に、仕事ではより監督の効いた agentic engineering と呼ぶべきだと書いている。Thoughtworks も Vol.32 から一貫して本番コードでの使用に警告している。
+  rationale: Not recommended for code that goes to production. It works for throwaway prototypes and learning, but that limits its use more than it recommends it. Karpathy himself wrote in 2026 that for work it should be called agentic engineering, with more oversight. Thoughtworks has warned against it for production code consistently since Vol.32.
   history:
     - date: 2026-12-14
       ring: hold
       movement: new
-      note: 初回掲載
+      note: First listed
 relations:
   - type: competes
     target: aidd
-    note: ai-driven-development.org の AIDD マニフェストは、AIDD を vibe coding の対極に置いて定義している
+    note: The AIDD manifesto at ai-driven-development.org defines AIDD as the opposite of vibe coding.
     src: [aidd-manifesto]
   - type: competes
     target: spec-driven-development
-    note: 先に仕様を書いてレビューする SDD は、読まずに受け入れる vibe coding の反対側にある
+    note: SDD, which writes and reviews a spec first, sits on the opposite side from vibe coding, which accepts code unread.
 roots:
   - target: extreme-programming
-    how: XP の spike と同じく、捨てる前提の試作に向いている
+    how: Like an XP spike, it suits prototypes meant to be thrown away.
     named: false
     src: [willison]
 tryIt:
   install:
-    - label: Claude Code (エージェント型のエディタなら何でもよい。Karpathy は Cursor を使っていた)
+    - label: Claude Code (any agentic editor works. Karpathy was using Cursor)
       cmd: curl -fsSL https://claude.ai/install.sh | bash
       src: [cc-setup]
   minimal:
-    - 本番と無関係な空のディレクトリで、作りたい小さなアプリを日本語で頼む
-    - 差分は読まずに全部受け入れ、エラーはそのまま貼り付けて直させる
-    - 秘密情報を置かず、API の課金に上限を付けておく
-    - 最後にコードを読み、自分が説明できる部分がどれだけあるか確かめる
+    - In an empty directory unrelated to production, describe a small app you want in plain language
+    - Accept every diff without reading it, and paste errors back as they are to get them fixed
+    - Keep secrets out, and put a cap on API billing
+    - At the end, read the code and check how much of it you can explain
 repos: []
 events:
   - date: 2025-02-02
-    label: Karpathy が "vibe coding" と名付ける
+    label: Karpathy coins "vibe coding"
     src: [karpathy]
   - date: 2025-03-19
-    label: Willison が「AI 支援の開発がすべて vibe coding ではない」と区別を提唱
+    label: Willison argues that not all AI-assisted programming is vibe coding
     src: [willison]
   - date: 2025-04
-    label: Thoughtworks Radar Vol.32 が AI 生成コードへの油断を Hold に
+    label: Thoughtworks Radar Vol.32 puts complacency with AI-generated code in Hold
     src: [tw-vol32]
   - date: 2025-11-06
-    label: Collins の Word of the Year 2025 に選ばれる
+    label: Named Collins' Word of the Year 2025
     src: [collins]
   - date: 2026-02-04
-    label: Karpathy が仕事向けの呼び名として agentic engineering を提案
+    label: Karpathy proposes agentic engineering as the name for professional use
     src: [karpathy-2026]
 updated: 2026-12-14
 ---
 
-## 一言でいうと
+## In one line
 
-Karpathy の元の投稿の言葉では、"forget that the code even exists"。差分は読まずに "Accept All" し、エラーは何も言わずにそのまま貼り、動けばよしとする。本人は "throwaway weekend projects" 向けだと書いていた。
+In the words of Karpathy's original post, "forget that the code even exists". Click "Accept All" without reading diffs, paste errors back with no comment, and call it good if it runs. He wrote that it was for "throwaway weekend projects".
 
-## 何が新しいのか／何が束ね直しか
+## What's new and what's rebundled
 
-**新しい**のは態度の部分。それまでの AI 支援の開発は「人間がコードを読んで責任を持つ」ことが前提だったが、vibe coding はそれを捨てた。
+The **new** part is the attitude. AI-assisted development until then assumed a human reads the code and takes responsibility for it. Vibe coding dropped that.
 
-ただ、言葉が広まるにつれて意味が広がった。2025 年 3 月の時点で Willison は「AI を使った開発全般を vibe coding と呼ぶのは誤用だ」と指摘している。2026 年 2 月には Karpathy 自身が、監督を効かせた仕事向けのやり方を agentic engineering と呼び分けた。
+As the term spread, its meaning widened. In March 2025 Willison was already pointing out that calling all AI-assisted development vibe coding is a misuse. In February 2026 Karpathy himself gave the supervised, professional way of working a separate name, agentic engineering.
 
-この知識ベースでは**元の定義** (コードを読まない) で扱う。
+This knowledge base uses the **original definition** (not reading the code).
 
-## 向いている場面・向いていない場面
+## Where it fits and where it doesn't
 
-**向いている**
+**Fits**
 
-- 使い捨ての試作、デモ、学習
-- 非エンジニアが自分用の小さな道具を作るとき
+- Throwaway prototypes, demos and learning
+- Non-engineers building small tools for themselves
 
-**向いていない**
+**Doesn't fit**
 
-- 他人が使う、または本番に入るコード
-- 秘密情報や課金が絡む環境
-- セキュリティが関わるもの (公開アプリが個人情報を漏らした事例が報じられている)
+- Code that others use or that goes to production
+- Environments with secrets or billing involved
+- Anything security-sensitive (there are reported cases of public apps leaking personal data)
 
-## 試し方
+## Try it
 
-エージェント型のエディタなら何でもよい。Karpathy は Cursor の Composer に音声入力で話しかけていた。上の minimal の手順で 1 時間ほど作ってみて、最後にコードを読むと、何が起きていたかがよく分かる。
+Any agentic editor works. Karpathy was talking to Cursor's Composer by voice input. Build something for about an hour using the minimal steps above, then read the code at the end. You will see clearly what was going on.
 
-## 一次情報
+## Primary sources
 
-- [Karpathy の投稿 (2025-02-02)](https://x.com/karpathy/status/1886192184808149383)
-- [Karpathy の投稿 (2026-02-04)](https://x.com/karpathy/status/2019137879310836075)
+- [Karpathy's post (2025-02-02)](https://x.com/karpathy/status/1886192184808149383)
+- [Karpathy's post (2026-02-04)](https://x.com/karpathy/status/2019137879310836075)
 - [Simon Willison: Not all AI-assisted programming is vibe coding](https://simonwillison.net/2025/Mar/19/vibe-coding/)

@@ -1,8 +1,8 @@
 ---
-name: ドメイン駆動設計
+name: Domain-driven design
 aka: [DDD, Domain-Driven Design]
 kind: practice
-summary: 業務の領域 (ドメイン) のモデルと用語を設計の中心に置き、境界づけられたコンテキストや集約で複雑さを分割する設計手法。
+summary: A design approach that puts the model and vocabulary of the business domain at the center, and splits complexity with bounded contexts and aggregates.
 proposers: [Eric Evans]
 firstSeen:
   value: 2003-08-20
@@ -16,10 +16,10 @@ sources:
 updated: 2026-12-14
 ---
 
-## 考え方
+## The idea
 
-開発者と業務の専門家が共通の言葉 (ユビキタス言語) を使い、ドメインのモデルをコードに直接反映させる。大きな系は境界づけられたコンテキストに分け、エンティティや集約などの戦術パターンで組み立てる。
+Developers and domain experts use a shared vocabulary (the ubiquitous language), and the domain model is reflected directly in the code. A large system is split into bounded contexts and built from tactical patterns such as entities and aggregates.
 
-## AI 時代にどう引き継がれたか
+## How it carried into the AI era
 
-AI-DLC は Unit of Work を DDD のサブドメインになぞらえ、Construction の Domain Design で集約やエンティティを使う。AI に分解させる単位として、DDD の境界の考え方が使われている。
+AI-DLC likens its Unit of Work to a DDD subdomain and uses aggregates and entities in the Domain Design step of Construction. DDD's way of drawing boundaries is used to decide the units the AI breaks work into.

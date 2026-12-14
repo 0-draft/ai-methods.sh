@@ -1,8 +1,8 @@
 ---
 name: Spec-Driven Development
-aka: [SDD, spec-kit, 仕様駆動開発]
+aka: [SDD, spec-kit, Specification-Driven Development]
 kind: methodology
-summary: コードを書かせる前に仕様・計画・タスクを Markdown で書いてレビューし、それを AI への入力として残しておくやり方。代表的な実装は github/spec-kit。
+summary: Writing and reviewing the spec, plan and tasks in Markdown before the AI writes code, and keeping them as input for the AI. The best-known implementation is github/spec-kit.
 sources:
   - id: speckit
     url: https://github.com/github/spec-kit
@@ -68,7 +68,7 @@ driving:
   initiation:
     value: human
     src: [speckit, ghblog]
-    note: 人間が constitution と specify の入力を書き、技術スタックも人間が渡す。文書の起草は AI
+    note: A human writes the input for constitution and specify and also supplies the tech stack. The AI drafts the documents.
   decision:
     value: human
     src: [ghblog, agentic-sdd]
@@ -76,141 +76,141 @@ driving:
   gates:
     - phase: requirements
       approver: human
-      what: spec.md のレビュー (/speckit.clarify で曖昧な点を質問させるのは任意)
+      what: Review of spec.md (having the AI ask about unclear points with /speckit.clarify is optional)
       src: [agentic-sdd]
     - phase: design
       approver: human
-      what: plan.md と、constitution に照らした Phase -1 ゲート
+      what: plan.md and the Phase -1 gate checked against the constitution
       src: [spec-driven]
     - phase: implementation
       approver: human
-      what: checklist に未チェックの項目があると /speckit.implement が先に確認を求める。AI 自身がチェックを付けて承認することは禁じられている
+      what: If the checklist has unchecked items, /speckit.implement asks for confirmation first. The AI is forbidden from ticking items and approving them itself.
       src: [agentic-sdd]
     - phase: review
       approver: human
-      what: /speckit.converge が Converged と出した後の PR レビュー
+      what: PR review after /speckit.converge reports Converged
       src: [agentic-sdd]
-  gatesNote: フェーズ間の承認は慣習として求められているだけで、ツールが強制するのは checklist だけ
+  gatesNote: Approval between phases is only expected by convention. The checklist is the only thing the tool enforces.
 artifacts:
   value: [spec, plan, tasks, design, context]
   src: [spec-driven, agentic-sdd]
-  note: .specify/memory/constitution.md、specs/NNN-*/ 配下の spec.md・plan.md・research.md・data-model.md・contracts/・tasks.md・checklists/
+  note: .specify/memory/constitution.md, plus spec.md, plan.md, research.md, data-model.md, contracts/, tasks.md and checklists/ under specs/NNN-*/.
 lifecycle:
   value: [requirements, design, implementation, review]
   src: [agentic-sdd, spec-driven]
-  note: テストは constitution の Test-First と任意のテストタスクの形でしか出てこない。deploy と運用を扱うコマンドはない
+  note: Testing appears only as Test-First in the constitution and as optional test tasks. No command covers deploy or operations.
 teamScale:
   value: [solo, team]
   src: [spec-driven]
 autonomy:
   value: 3
   src: [speckit, agentic-sdd]
-  note: コマンドを 1 つずつ実行し、毎回結果を見てから次へ進む前提
+  note: Assumes you run one command at a time and read the result before moving on.
 verification:
   value: [human-review, phase-gates, ai-review]
   src: [agentic-sdd, spec-driven]
-  note: clarify / checklist / analyze / converge は、AI が自分の成果物と仕様の整合を確かめるための仕組み。仕様そのものを形式的に検証する手段はない
+  note: clarify / checklist / analyze / converge let the AI check its own outputs against the spec. There is no way to formally verify the spec itself.
 origin:
   proposers: [Den Delimarsky, John Lam]
   org: GitHub (spec-kit)
   firstSeen:
     value: 2004
     src: [ostroff]
-    note: 用語としては AI 以前、2004 年の Ostroff らの論文で確認できる (TDD と Design by Contract の組み合わせ)。AI 時代の用法は 2025 年の Kiro と spec-kit から
+    note: The term predates AI. It appears in a 2004 paper by Ostroff et al. (a combination of TDD and Design by Contract). The AI-era usage comes from Kiro and spec-kit in 2025.
 maturity:
   value: growing
   src: [releases, history, tw-sdd]
-  note: spec-kit は 2026-08 に 1.0、最新は v1.5.0。Thoughtworks は Vol.33 で Assess に置いた
+  note: spec-kit reached 1.0 in 2026-08, and the latest is v1.5.0. Thoughtworks put it in Assess in Vol.33.
 novelty:
   verdict: rebundle
   newElements:
-    - プロジェクトの原則 (constitution) を、毎回 AI に読ませる文脈と、計画の可否を判定するゲートの両方に使う
-    - 同じテンプレートを 40 前後のエージェントで共通に使える足場
+    - Project principles (the constitution) serve both as context the AI reads every time and as a gate that decides whether a plan is acceptable
+    - Scaffolding that lets the same templates be shared across about 40 agents
   rebundledFrom:
-    - PRD から設計、WBS へ分解していく流れ
-    - 受け入れ条件付きのユーザーストーリー
-    - Design by Contract / モデル駆動開発 (MDD)
+    - The flow from PRD to design to WBS
+    - User stories with acceptance criteria
+    - Design by Contract / model-driven development (MDD)
     - TDD
-    - 契約先行の API 設計
+    - Contract-first API design
   src: [spec-driven, boeckeler]
 radar:
   ring: trial
-  rationale: 何を作るかを先に文書で合意しておくと、エージェントの出力を判断する基準ができる。その効果ははっきりある。一方で、小さな変更にも同じ重さのワークフローがかかる点 (Böckeler)、レビューすべき Markdown が膨らむ点 (Thoughtworks Vol.35 "documentation sprawl") は実際の問題。機能単位でスコープを切れるなら試す価値がある。
+  rationale: Agreeing in writing on what to build gives you a standard for judging the agent's output, and that effect is clear. On the other hand, small changes carry the same heavy workflow (Böckeler), and the Markdown to review keeps growing (Thoughtworks Vol.35 "documentation sprawl"). Both are real problems. Worth trying if you can scope work per feature.
   history:
     - date: 2026-12-14
       ring: trial
       movement: new
-      note: 初回掲載
+      note: First listed
 relations:
   - type: competes
     target: bmad-method
-    note: Thoughtworks Vol.35 は spec-kit と BMAD を同じ「AI が生む文書の氾濫」の例として並べている
+    note: Thoughtworks Vol.35 lists spec-kit and BMAD side by side as examples of the same flood of AI-generated documents.
     src: [tw-vol35]
   - type: competes
     target: superpowers
-    note: Superpowers も実装前に設計文書と計画を書かせ、人間に承認させる
+    note: Superpowers also has the AI write a design document and plan before implementation, for a human to approve.
   - type: complements
     target: context-engineering
-    note: constitution と spec は、エージェントに渡すために繰り返し使うコンテキストそのもの
+    note: The constitution and spec are context that is reused again and again when handing work to the agent.
     src: [spec-driven]
 roots:
   - target: design-by-contract
-    how: 2004 年の Agile Specification-Driven Development は TDD と Design by Contract を組み合わせたもの
+    how: Agile Specification-Driven Development (2004) combined TDD and Design by Contract.
     named: false
     src: [ostroff]
   - target: model-driven-development
-    how: Böckeler は最も近い先行例として MDD を挙げ、柔軟性のなさと非決定性を両方抱える危険を指摘している
+    how: Böckeler names MDD as the closest predecessor and warns of the risk of getting both its inflexibility and non-determinism.
     named: false
     src: [boeckeler]
   - target: test-driven-development
-    how: constitution のテンプレートの条項に Test-First がある
+    how: The constitution template has a Test-First article.
     named: true
     src: [spec-driven]
   - target: behavior-driven-development
-    how: Kiro は要件を EARS 形式の受け入れ条件付きユーザーストーリーで書く
+    how: Kiro writes requirements as user stories with acceptance criteria in EARS format.
     named: false
     src: [kiro]
 tryIt:
   install:
-    - label: specify CLI をインストール (Python 3.11+ と uv が必要)
+    - label: Install the specify CLI (needs Python 3.11+ and uv)
       cmd: uv tool install specify-cli
       src: [speckit]
-    - label: プロジェクトを初期化
+    - label: Initialize a project
       cmd: specify init my-project --integration copilot
       src: [speckit]
   minimal:
-    - "`specify init` の --integration に普段使っているエージェント (claude, copilot など) を指定する"
-    - constitution → specify → plan → tasks → implement の順にコマンドを 1 つずつ実行し、毎回出力を読む
-    - "`specs/` に残った spec.md / plan.md / tasks.md を、普段のコードレビューと同じ目で読む"
-    - 同じ機能を仕様なしでエージェントに頼んだ場合と、手戻りの量を比べる
+    - "Pass the agent you normally use (claude, copilot and so on) to `specify init` with --integration"
+    - Run the commands one at a time in the order constitution → specify → plan → tasks → implement, and read the output each time
+    - "Read the spec.md / plan.md / tasks.md left in `specs/` the way you would read code in a normal review"
+    - Ask the agent for the same feature without a spec and compare how much rework each needs
 repos: [github/spec-kit]
 events:
   - date: 2004
-    label: Ostroff らが Agile Specification-Driven Development を発表 (XP 2004)
+    label: Ostroff et al. present Agile Specification-Driven Development (XP 2004)
     src: [ostroff]
   - date: 2025-07-14
-    label: Kiro が spec モード付きで公開 (要件 → 設計 → タスク)
+    label: Kiro released with a spec mode (requirements → design → tasks)
     src: [kiro]
   - date: 2025-08-22
     label: spec-kit v0.0.1
     src: [releases]
   - date: 2025-09-02
-    label: GitHub Blog が spec-kit を紹介
+    label: GitHub Blog introduces spec-kit
     src: [ghblog]
   - date: 2025-09
-    label: Tessl が spec-driven framework と Spec Registry を公開 (ベータ)
+    label: Tessl releases a spec-driven framework and the Spec Registry (beta)
     src: [tessl]
   - date: 2025-10-15
-    label: Böckeler が spec-first / spec-anchored / spec-as-source の 3 段階を整理
+    label: Böckeler lays out three levels, spec-first / spec-anchored / spec-as-source
     src: [boeckeler]
   - date: 2025-11
-    label: Thoughtworks Radar Vol.33 で Assess
+    label: Assess in Thoughtworks Radar Vol.33
     src: [tw-sdd]
   - date: 2026-08-21
     label: spec-kit 1.0.0
     src: [history]
   - date: 2026-11
-    label: Thoughtworks Radar Vol.35 が AI-driven documentation sprawl を Caution に
+    label: Thoughtworks Radar Vol.35 puts AI-driven documentation sprawl in Caution
     src: [tw-vol35]
   - date: 2026-12-09
     label: spec-kit v1.5.0
@@ -218,62 +218,62 @@ events:
 updated: 2026-12-14
 ---
 
-## 一言でいうと
+## In one line
 
-何を・なぜ作るかを仕様 (spec) として先に書き、計画とタスクに分解し、各段階で人間が読んでから AI に実装させる。spec-kit の標準の流れは次のとおり。
+Write what to build and why as a spec first, break it into a plan and tasks, and have a human read each stage before the AI implements it. The standard spec-kit flow is as follows.
 
 ```text
 constitution → specify → (clarify) → plan → (checklist) → tasks → (analyze) → implement → converge
 ```
 
-成果物はすべてリポジトリ内の Markdown として残る。
+Every output stays in the repository as Markdown.
 
-## 何が新しいのか／何が束ね直しか
+## What's new and what's rebundled
 
-ほぼ**束ね直し**。要件 → 設計 → タスク分解の流れは、ウォーターフォールの PRD・WBS や、アジャイルの受け入れ条件付きユーザーストーリーと同じ形をしている。用語そのものも AI 以前からあり、2004 年に Ostroff らが TDD と Design by Contract を組み合わせたものを Specification-Driven Development と呼んでいる。
+Mostly a **rebundle**. The requirements → design → task breakdown flow has the same shape as the waterfall PRD and WBS, or agile user stories with acceptance criteria. The term itself predates AI. In 2004 Ostroff et al. used Specification-Driven Development for a combination of TDD and Design by Contract.
 
-新しいのは次の 2 点。
+Two things are new.
 
-- 文書の読み手が人間だけでなく AI になったこと。constitution を毎回読ませる文脈として使い、計画がそれに沿っているかの判定基準にもする
-- 同じテンプレートを多数のエージェントで共通に使える形で配っていること
+- The documents are read by the AI as well as by humans. The constitution is context the AI reads every time, and also the standard for judging whether a plan follows it
+- The same templates are distributed in a form many agents can share
 
-Böckeler は SDD を 3 段階に分けている。
+Böckeler splits SDD into three levels.
 
-| 段階 | 意味 |
+| Level | Meaning |
 | --- | --- |
-| spec-first | 実装前に仕様を書く |
-| spec-anchored | 仕様を保守し続ける |
-| spec-as-source | 仕様が正本で、コードは生成物 |
+| spec-first | Write the spec before implementing |
+| spec-anchored | Keep maintaining the spec |
+| spec-as-source | The spec is the source of truth and code is generated from it |
 
-そのうえで、現状のツールは実質 spec-first だと評価している。spec-as-source に踏み込んでいるのは Tessl だけ。
+Her assessment is that current tools are in practice spec-first. Only Tessl goes as far as spec-as-source.
 
-## 向いている場面・向いていない場面
+## Where it fits and where it doesn't
 
-**向いている**
+**Fits**
 
-- 機能単位で要件をはっきりさせられる新規開発
-- 複数人やエージェント間で「何を作るか」を揃えたいとき
-- 仕様をレビューの単位にしたいチーム
+- New development where requirements can be made clear per feature
+- Aligning several people or agents on what to build
+- Teams that want the spec to be the unit of review
 
-**向いていない**
+**Doesn't fit**
 
-- 数行の修正や、問題の形がまだ見えない探索
-- 仕様の Markdown をレビューする時間がない状況。Böckeler は「これだけの Markdown を読むならコードを読みたい」と書いている
-- 仕様を書けばエージェントが従うと期待しすぎる場合 (指示が無視されることはある)
+- Fixes of a few lines, or exploration where the shape of the problem is not yet visible
+- Situations with no time to review the spec Markdown. Böckeler writes that if she has to read that much Markdown she would rather read the code
+- Expecting the agent to follow a spec just because it was written (instructions do get ignored)
 
-## 試し方
+## Try it
 
-1. `uv tool install specify-cli` を実行する
-2. `specify init <dir> --integration <agent>` で初期化する
-3. エージェント上で constitution から順にコマンドを実行する
+1. Run `uv tool install specify-cli`
+2. Initialize with `specify init <dir> --integration <agent>`
+3. In the agent, run the commands in order starting from constitution
 
-Copilot の skills モードではコマンドが `/speckit-*`、Codex では `$speckit-*` になる。2025 年の記事にある `/specify` や `uvx --from git+...` は古い書き方。
+In Copilot's skills mode the commands are `/speckit-*`, and in Codex they are `$speckit-*`. The `/specify` and `uvx --from git+...` forms in 2025 articles are outdated.
 
-## 一次情報
+## Primary sources
 
 - [github/spec-kit](https://github.com/github/spec-kit)
 - [spec-driven.md](https://github.com/github/spec-kit/blob/main/spec-driven.md)
-- [agentic-sdd.md (コマンドとゲート)](https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md)
-- [GitHub Blog の紹介記事](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/)
+- [agentic-sdd.md (commands and gates)](https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md)
+- [GitHub Blog introduction](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/)
 - [Introducing Kiro](https://kiro.dev/blog/introducing-kiro/)
 - [Böckeler: Understanding Spec-Driven-Development](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)
