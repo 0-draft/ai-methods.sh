@@ -39,6 +39,11 @@ sources:
     title: "Claude Code docs: GitHub Actions"
     kind: primary
     checked: 2026-12-14
+  - id: adopt-optiver
+    url: https://www.optiver.com/insights/technology-blog/engineering-the-agentic-sdlc/
+    title: "Engineering the Agentic SDLC (Optiver technology blog)"
+    kind: primary
+    checked: 2026-12-15
 driving:
   initiation:
     value: mixed
@@ -126,6 +131,13 @@ tryIt:
     - Assign Copilot, or install the Claude GitHub App and comment @claude on the issue
     - Review the agent's PR to the same standard as a PR written by a person
     - Write down where a human decision was needed
+adoption:
+  - org: "Optiver"
+    date: 2026-06-23
+    what: "Redesigned its development lifecycle around agents from the ground up instead of adding agents to a human process, piloted on exchange connectivity work."
+    outcome: "Reports \"75%\" less time to market and \"85%\" less engineering effort, with no baseline or method given."
+    evidence: self
+    src: [adopt-optiver]
 repos: []
 events:
   - date: 2025-05-19
@@ -140,7 +152,7 @@ events:
   - date: 2026-04-29
     label: Paper on arXiv comparing traditional SDLC and Agentic SDLC
     src: [arxiv]
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 ## In one line

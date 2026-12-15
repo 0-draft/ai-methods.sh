@@ -88,6 +88,8 @@ adoption:
   - what: "4 人が AWS の AI-DLC Unicorn Gym に参加したあと、PdM 7 人とエンジニア 26 人の計 33 人、7 チームで 2 日間の社内 AI-DLC ワークショップを開いた。"
     outcome: "報告されているのは参加者アンケート (5 段階で総合 4.12) だけで、開発の成果は書かれていない。"
     org: "カンリー"
+  - what: "Kiro と組み合わせた AI-DLC を社内で試験導入し、部門横断のチームの要件・設計・計画・実装に広げた。"
+    outcome: "「Dynata reduced the development phase of features that typically spanned 3–4 sprints to approximately one sprint's worth of time.」"
 ---
 
 ## 一言でいうと

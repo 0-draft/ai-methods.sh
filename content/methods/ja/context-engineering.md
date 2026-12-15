@@ -62,6 +62,15 @@ events:
   - label: Thoughtworks Radar Vol.33 で Assess
   - label: AGENTS.md が Linux Foundation の Agentic AI Foundation に移る
   - label: Thoughtworks Radar Vol.34 で Adopt
+adoption:
+  - what: "全社規模のコード移行に使うバックグラウンドのコーディングエージェントに、あえて少ないツールしか持たせず、文脈は最初のプロンプトに詰め、完了状態を例付きのテストで定めている。"
+    outcome: "「about 50 migrations」に使い、「the majority of the background agent PRs merged into production」としている。"
+  - what: "エージェントに Next.js のドキュメントを渡す方法として AGENTS.md と skills を比べ、AGENTS.md 用の 8KB のドキュメント索引を公式の @next/codemod に入れた。"
+    outcome: "評価では AGENTS.md の索引が「achieved a 100% pass rate」、skills は「maxed out at 79%」だった。"
+  - what: "3 人から 7 人に増えた社内チームが、コードをすべて Codex に書かせて製品を作った。約 100 行の AGENTS.md を、構造化した docs/ への地図として使っている。"
+    outcome: "5 か月で約 1,500 の PR をマージした。「We estimate that we built this in about 1/10th the time it would have taken to write the code by hand.」"
+  - what: "3 人の会社が、調査・計画・実装の段階ごとにコンテキストを 40〜60% に保つ流れを開発全体の軸にし、30 万行の Rust のコードベースにも適用した。"
+    outcome: "「Our intern shipped 2 PRs on his first day, and 10 on his 8th day.」"
 ---
 
 ## 一言でいうと

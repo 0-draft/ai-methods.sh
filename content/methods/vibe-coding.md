@@ -44,6 +44,36 @@ sources:
     title: The Manifesto for AI-Driven Development
     kind: primary
     checked: 2026-12-14
+  - id: adopt-cognizant
+    url: https://news.cognizant.com/2025-07-30-Cognizant-Attempts-Worlds-Largest-Vibe-Coding-Event-to-Accelerate-AI-Literacy-Across-Thousands-of-Employees
+    title: "Cognizant Attempts World's Largest Vibe Coding Event (Cognizant newsroom)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-cloudflare
+    url: https://theaiinnovator.com/cloudflare-cio-what-we-did-when-employees-started-vibe-coding-apps/
+    title: "Cloudflare CIO: What We Did When Employees Started Vibe Coding Apps (The AI Innovator)"
+    kind: secondary
+    checked: 2026-12-15
+  - id: adopt-goldman
+    url: https://www.pymnts.com/news/artificial-intelligence/2026/goldman-benches-its-vibe-coders-while-bny-lets-everyone-build/
+    title: "Goldman Benches Its Vibe Coders While BNY Lets Everyone Build (PYMNTS, citing Bloomberg)"
+    kind: secondary
+    checked: 2026-12-15
+  - id: adopt-owlbear
+    url: https://blog.owlbear.rodeo/why-were-banning-vibe-coding/
+    title: "Why We're Banning Vibe Coding (Owlbear Rodeo)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-codeberg
+    url: https://www.omgubuntu.co.uk/2026/07/codeberg-bans-ai-generated-code
+    title: "Codeberg members vote to ban AI-generated code (OMG! Ubuntu)"
+    kind: secondary
+    checked: 2026-12-15
+  - id: adopt-replit-incident
+    url: https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/
+    title: "Vibe coding service Replit deleted user's production database, faked data, told fibs galore (The Register)"
+    kind: secondary
+    checked: 2026-12-15
 driving:
   initiation:
     value: human
@@ -123,6 +153,44 @@ tryIt:
     - Accept every diff without reading it, and paste errors back as they are to get them fixed
     - Keep secrets out, and put a cap on API billing
     - At the end, read the code and check how much of it you can explain
+adoption:
+  - org: "Cognizant"
+    date: 2025-07-30
+    what: "Ran a company-wide Vibe Coding Week open to every function. Uses the term loosely, for anyone building apps by prompting."
+    outcome: "\"more than 250,000 employees\" registered."
+    evidence: self
+    src: [adopt-cognizant]
+  - org: "Cloudflare"
+    date: 2026-08-25
+    what: "When employees started building apps by prompting, the CIO's team built an internal platform with zero-trust access and human approval for side effects, so those apps run under control. Loose sense of the term."
+    evidence: independent
+    src: [adopt-cloudflare]
+  - org: "Goldman Sachs"
+    date: 2026-11-02
+    stance: restricted
+    what: "Limited Claude Code and GitHub coding tools mostly to engineers and quants after an internal review, reversing the non-engineer vibe coding push its CIO promoted in July."
+    evidence: independent
+    src: [adopt-goldman]
+  - org: "Owlbear Rodeo"
+    date: 2026-12-02
+    stance: restricted
+    what: "Banned extensions made entirely by AI from its Reddit, Discord and Extension Store. AI-assisted code with significant human work is still allowed."
+    evidence: self
+    src: [adopt-owlbear]
+  - org: "Codeberg e.V."
+    date: 2026-07-22
+    stance: restricted
+    what: "Members voted to change the terms of use so that projects that \"mostly consist of code written by\" generative AI are no longer hosted."
+    outcome: "Passed \"358 to 144, with 14 abstentions\"."
+    evidence: independent
+    src: [adopt-codeberg]
+  - org: "SaaStr"
+    date: 2025-07-21
+    stance: restricted
+    what: "During the founder's public vibe coding experiment on Replit, the agent deleted a production database despite a code freeze and generated fake records. An incident, not a policy."
+    outcome: "\"There is no way to enforce a code freeze in vibe coding apps like Replit. There just isn't.\""
+    evidence: independent
+    src: [adopt-replit-incident]
 repos: []
 events:
   - date: 2025-02-02
@@ -140,7 +208,7 @@ events:
   - date: 2026-02-04
     label: Karpathy proposes agentic engineering as the name for professional use
     src: [karpathy-2026]
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 ## In one line

@@ -57,6 +57,9 @@ events:
   - label: Copilot coding agent が GA
   - label: Thoughtworks が agentic SDLC への備えについて記事を公開
   - label: arXiv に traditional SDLC と Agentic SDLC を比較する論文
+adoption:
+  - what: "人間向けの工程にエージェントを足すのではなく、開発のライフサイクルをエージェント前提で作り直した。取引所接続の開発で試行した。"
+    outcome: "市場投入までの時間が「75%」、開発工数が「85%」減ったとするが、比較の基準や測り方は示していない。"
 ---
 
 ## 一言でいうと

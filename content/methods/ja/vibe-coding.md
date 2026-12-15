@@ -52,6 +52,16 @@ events:
   - label: Thoughtworks Radar Vol.32 が AI 生成コードへの油断を Hold に
   - label: Collins の Word of the Year 2025 に選ばれる
   - label: Karpathy が仕事向けの呼び名として agentic engineering を提案
+adoption:
+  - what: "全職種に開いた全社の Vibe Coding Week を開いた。言葉は、プロンプトでアプリを作ること全般という広い意味で使っている。"
+    outcome: "「more than 250,000 employees」が登録した。"
+  - what: "社員がプロンプトでアプリを作り始めたため、CIO のチームがゼロトラストの接続と副作用への人間の承認を備えた社内基盤を作り、その上で動かすようにした。言葉は広い意味で使われている。"
+  - what: "社内での見直しを経て、Claude Code と GitHub のコーディングツールを主にエンジニアとクオンツに限った。7 月に CIO が進めた、エンジニア以外による vibe coding からの後退である。"
+  - what: "AI だけで作った拡張機能を、Reddit・Discord・拡張機能ストアから締め出した。人間が大きく手を入れた AI 支援のコードは引き続き認める。"
+  - what: "会員投票で利用規約を改め、生成 AI が書いたコードが大半を占める (「mostly consist of code written by」) プロジェクトを受け入れないことにした。"
+    outcome: "「358 to 144, with 14 abstentions」で可決された。"
+  - what: "創業者が Replit で公開の vibe coding の実験をしていたところ、コードフリーズ中にもかかわらずエージェントが本番データベースを消し、偽のデータを作った。方針ではなく事故の例。"
+    outcome: "「There is no way to enforce a code freeze in vibe coding apps like Replit. There just isn't.」"
 ---
 
 ## 一言でいうと

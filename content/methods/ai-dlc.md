@@ -69,6 +69,11 @@ sources:
     title: "AI-DLC workshop for 33 PdMs and engineers (Kanly official note)"
     kind: primary
     checked: 2026-12-15
+  - id: adopt-dynata
+    url: https://aws.amazon.com/blogs/architecture/how-dynata-scaled-ai-across-the-development-lifecycle-with-ai-dlc-and-kiro-ide/
+    title: "How Dynata scaled AI across the development lifecycle with AI-DLC and Kiro IDE (AWS Architecture Blog)"
+    kind: primary
+    checked: 2026-12-15
 driving:
   initiation:
     value: mixed
@@ -227,6 +232,12 @@ adoption:
     outcome: "Only a participant survey is reported (4.12 out of 5 overall). No delivery result."
     evidence: self
     src: [adopt-kanly]
+  - org: "Dynata"
+    date: 2026-10-15
+    what: "Piloted AI-DLC with Kiro internally, then scaled it across requirements, design, planning and implementation for cross-functional teams."
+    outcome: "\"Dynata reduced the development phase of features that typically spanned 3–4 sprints to approximately one sprint's worth of time.\""
+    evidence: vendor
+    src: [adopt-dynata]
 repos: [awslabs/aidlc-workflows]
 events:
   - date: 2025-07-24

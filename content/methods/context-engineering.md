@@ -69,6 +69,26 @@ sources:
     title: "HumanLayer: 12-factor agents (Factor 3: Own your context window)"
     kind: primary
     checked: 2026-12-14
+  - id: adopt-spotify
+    url: https://engineering.atspotify.com/2025/11/context-engineering-background-coding-agents-part-2
+    title: "Background Coding Agents: Context Engineering (Honk, Part 2) (Spotify Engineering)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-vercel
+    url: https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals
+    title: "AGENTS.md outperforms skills in our agent evals (Vercel)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-openai-harness
+    url: https://openai.com/index/harness-engineering/
+    title: "Harness engineering: leveraging Codex in an agent-first world (OpenAI)"
+    kind: primary
+    checked: 2026-12-15
+  - id: adopt-humanlayer
+    url: https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/ace-fca.md
+    title: "Getting AI to Work in Complex Codebases (HumanLayer)"
+    kind: primary
+    checked: 2026-12-15
 driving:
   initiation:
     value: human
@@ -154,6 +174,31 @@ tryIt:
     - Read the generated CLAUDE.md and cut everything except build and test commands and repository-specific conventions (aim for under 200 lines)
     - Move detailed conventions into path-scoped rules or separate files that are read only when needed
     - Compare the same task with and without the instruction file
+adoption:
+  - org: "Spotify"
+    date: 2025-11-24
+    what: "Runs a background coding agent for fleet-wide migrations with few tools on purpose, packing the context into the prompt up front and defining the end state as tests with examples."
+    outcome: "Used for \"about 50 migrations\", with \"the majority of the background agent PRs merged into production\"."
+    evidence: self
+    src: [adopt-spotify]
+  - org: "Vercel"
+    date: 2026-01-27
+    what: "Compared AGENTS.md with skills for giving agents the Next.js docs, then shipped an 8KB docs index for AGENTS.md in the official @next/codemod package."
+    outcome: "In their evals the AGENTS.md index \"achieved a 100% pass rate\" while \"skills maxed out at 79%\"."
+    evidence: self
+    src: [adopt-vercel]
+  - org: "OpenAI"
+    date: 2026-02-11
+    what: "An internal team of 3 growing to 7 engineers built a product where Codex wrote all the code, with a roughly 100-line AGENTS.md used as a map into a structured docs/ directory."
+    outcome: "About 1,500 PRs merged over five months; \"We estimate that we built this in about 1/10th the time it would have taken to write the code by hand.\""
+    evidence: self
+    src: [adopt-openai-harness]
+  - org: "HumanLayer"
+    date: 2025-08-29
+    what: "A three-person company built its coding workflow around research, plan and implement steps that keep the context window 40 to 60 percent full, and applied it to a 300k-line Rust codebase."
+    outcome: "\"Our intern shipped 2 PRs on his first day, and 10 on his 8th day.\""
+    evidence: self
+    src: [adopt-humanlayer]
 repos: []
 events:
   - date: 2025-06-19
@@ -183,7 +228,7 @@ events:
   - date: 2026-04
     label: Adopt in Thoughtworks Radar Vol.34
     src: [tw-vol34]
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 ## In one line
