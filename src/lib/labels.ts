@@ -78,6 +78,7 @@ const en = {
     maturity: ['Maturity', 'Adoption and how stable the definition is.'],
     radar: ['Ring', 'Adopt / Trial / Assess / Hold: our call, with reasons and history.'],
     novelty: ['Novelty', 'Genuinely new, or existing practice under a new name.'],
+    adoption: ['Adoption reports', 'Named organizations that reported using or restricting it, marked as their own report, the vendor\'s write-up, or independent reporting.'],
   } as Record<string, [string, string]>,
   ui: {
     siteName: 'AI Methods',
@@ -221,6 +222,7 @@ const ja: Dict = {
     maturity: ['成熟度', '採用の広がりと定義の安定度'],
     radar: ['推奨度', 'Adopt / Trial / Assess / Hold。判断の理由と履歴つき'],
     novelty: ['新規性', '本当に新しいのか、既存の実践に新しい名前を付けたものか'],
+    adoption: ['採用報告', '採用または制限を報告した、名前の出ている組織。本人の発信か、提供元の紹介か、第三者の報道かを区別する'],
   },
   ui: {
     siteName: 'AI Methods',

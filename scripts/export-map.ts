@@ -28,8 +28,8 @@ function table(lang: 'en' | 'ja') {
   const t = L(lang);
   const head =
     lang === 'ja'
-      ? ['手法', '種類', '推奨度', '一言でいうと', 'GitHub ★']
-      : ['Method', 'Kind', 'Ring', 'In one line', 'GitHub ★'];
+      ? ['手法', '種類', '推奨度', '一言でいうと', '採用報告', 'GitHub ★']
+      : ['Method', 'Kind', 'Ring', 'In one line', 'Adopters', 'GitHub ★'];
   const rows = [...methods]
     .sort((a, b) => rank(a.data) - rank(b.data) || a.data.name.localeCompare(b.data.name))
     .map((m) => {
@@ -40,10 +40,13 @@ function table(lang: 'en' | 'ja') {
       const s = repo ? stats.repos[repo] : undefined;
       const star = s ? `[${fmtStars(s.stars)}](https://github.com/${repo})` : '';
       const cell = (x: string) => x.replace(/\|/g, '\\|');
-      return `| [${cell(d.name)}](${url}) | ${t.kind[d.kind]} | ${ring} | ${cell(d.summary)} | ${star} |`;
+      return `| [${cell(d.name)}](${url}) | ${t.kind[d.kind]} | ${ring} | ${cell(d.summary)} | ${d.adoption.length} | ${star} |`;
     });
   const asOf = stats.generatedAt.slice(0, 10);
-  const note = lang === 'ja' ? `★ は ${asOf} 時点。` : `Stars as of ${asOf}.`;
+  const note =
+    lang === 'ja'
+      ? `採用報告は、名前の出ている組織が採用または制限を報告した件数 (出典は各手法のページ)。★ は ${asOf} 時点。`
+      : `Adopters counts reports from named organizations that adopted or restricted the method; the sources are on each method page. Stars as of ${asOf}.`;
   return [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows, '', note].join('\n');
 }
 

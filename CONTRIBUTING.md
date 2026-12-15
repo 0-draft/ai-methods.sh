@@ -27,6 +27,14 @@ Everything the site shows comes from Markdown files in `content/`. Each collecti
 - If you cannot confirm a value, write `value: unknown` and say what is missing in `note`. Do not guess.
 - When you change a value, update `checked` on the sources you re-read and `updated` on the entry.
 
+### Adoption reports
+
+- Only named organizations. "A Fortune 500 bank" does not count.
+- The page must say the organization used (or restricted) this method, not just an AI coding tool.
+- Set `evidence` to `self` for the organization's own post or talk, `vendor` for a write-up by the method's owner (including customer stories), and `independent` for third-party reporting.
+- Put numbers in `outcome` only as the source states them, in quotes, and say when the source gives no baseline.
+- Bans, restrictions and public incidents go in with `stance: restricted`.
+
 ### Rings
 
 A ring change is a new row in `radar.history` with the date, the new ring, the movement (`in` or `out`) and a reason. The last row must match `radar.ring`. [docs/radar.md](docs/radar.md) describes when rings move.
