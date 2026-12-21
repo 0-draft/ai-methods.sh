@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-14T14:51:15.516Z",
+  "generatedAt": "2026-12-21T05:37:25.368Z",
   "repos": {
     "awslabs/aidlc-workflows": {
-      "stars": 6551,
-      "forks": 1197,
-      "openIssues": 386,
-      "pushedAt": "2026-12-14T14:16:03Z",
+      "stars": 6652,
+      "forks": 1207,
+      "openIssues": 419,
+      "pushedAt": "2026-12-21T05:32:05Z",
       "createdAt": "2025-11-13T22:05:08Z",
       "archived": false,
       "license": "MIT-0",
@@ -17,14 +17,18 @@
         {
           "date": "2026-12-14",
           "stars": 6551
+        },
+        {
+          "date": "2026-12-21",
+          "stars": 6652
         }
       ]
     },
     "bmad-code-org/BMAD-METHOD": {
-      "stars": 56677,
-      "forks": 6264,
-      "openIssues": 31,
-      "pushedAt": "2026-12-14T08:49:10Z",
+      "stars": 57096,
+      "forks": 6286,
+      "openIssues": 36,
+      "pushedAt": "2026-12-21T04:50:41Z",
       "createdAt": "2025-04-13T14:54:25Z",
       "archived": false,
       "license": "NOASSERTION",
@@ -36,49 +40,41 @@
         {
           "date": "2026-12-14",
           "stars": 56677
+        },
+        {
+          "date": "2026-12-21",
+          "stars": 57096
         }
       ]
     },
     "github/spec-kit": {
-      "stars": 155521,
-      "forks": 13949,
-      "openIssues": 276,
-      "pushedAt": "2026-12-11T20:40:56Z",
+      "stars": 156413,
+      "forks": 14029,
+      "openIssues": 221,
+      "pushedAt": "2026-12-17T21:53:24Z",
       "createdAt": "2025-08-21T22:54:31Z",
       "archived": false,
       "license": "MIT",
       "latestRelease": {
-        "tag": "v1.5.0",
-        "publishedAt": "2026-12-09T23:04:14Z"
+        "tag": "v1.5.1",
+        "publishedAt": "2026-12-15T17:14:11Z"
       },
       "snapshots": [
         {
           "date": "2026-12-14",
           "stars": 155521
-        }
-      ]
-    },
-    "humanlayer/12-factor-agents": {
-      "stars": 27698,
-      "forks": 2088,
-      "openIssues": 29,
-      "pushedAt": "2025-09-21T14:37:40Z",
-      "createdAt": "2025-03-30T22:10:39Z",
-      "archived": false,
-      "license": "NOASSERTION",
-      "latestRelease": null,
-      "snapshots": [
+        },
         {
-          "date": "2026-12-14",
-          "stars": 27698
+          "date": "2026-12-21",
+          "stars": 156413
         }
       ]
     },
     "obra/superpowers": {
-      "stars": 337671,
-      "forks": 30153,
-      "openIssues": 237,
-      "pushedAt": "2026-12-12T00:33:23Z",
+      "stars": 341413,
+      "forks": 30376,
+      "openIssues": 242,
+      "pushedAt": "2026-12-18T17:52:18Z",
       "createdAt": "2025-10-09T19:45:18Z",
       "archived": false,
       "license": "MIT",
@@ -90,25 +86,10 @@
         {
           "date": "2026-12-14",
           "stars": 337671
-        }
-      ]
-    },
-    "paralleldrive/aidd": {
-      "stars": 391,
-      "forks": 32,
-      "openIssues": 73,
-      "pushedAt": "2026-06-12T20:01:01Z",
-      "createdAt": "2025-07-03T21:39:04Z",
-      "archived": false,
-      "license": "MIT",
-      "latestRelease": {
-        "tag": "v3.1.0",
-        "publishedAt": "2026-03-30T10:53:14Z"
-      },
-      "snapshots": [
+        },
         {
-          "date": "2026-12-14",
-          "stars": 391
+          "date": "2026-12-21",
+          "stars": 341413
         }
       ]
     }
