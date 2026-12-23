@@ -8,6 +8,7 @@ The issue lists every tracked repository whose latest release changed since the 
 
 - Nothing changed for users of the method (dependency bumps, fixes): no entry.
 - The procedure, the artifacts, the gates or the install command changed: update the method entry, add an `events` row, and write a log entry from `templates/log.md` with `change: release`.
+- Also compare the install commands, skill names and direct quotes on the method page with the new release. Quote a rule in full: an ellipsis must not hide an exception.
 - The release replaces the method or ends it: log entry with `change: deprecation`, and consider a ring review ([radar.md](radar.md)).
 
 ## 2. Watch list

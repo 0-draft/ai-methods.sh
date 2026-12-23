@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-21T05:37:25.368Z",
+  "generatedAt": "2026-12-23T18:28:37.807Z",
   "repos": {
     "awslabs/aidlc-workflows": {
-      "stars": 6652,
-      "forks": 1207,
-      "openIssues": 419,
-      "pushedAt": "2026-12-21T05:32:05Z",
+      "stars": 6949,
+      "forks": 1239,
+      "openIssues": 432,
+      "pushedAt": "2026-12-23T05:04:11Z",
       "createdAt": "2025-11-13T22:05:08Z",
       "archived": false,
       "license": "MIT-0",
@@ -21,20 +21,24 @@
         {
           "date": "2026-12-21",
           "stars": 6652
+        },
+        {
+          "date": "2026-12-23",
+          "stars": 6949
         }
       ]
     },
     "bmad-code-org/BMAD-METHOD": {
-      "stars": 57096,
-      "forks": 6286,
+      "stars": 57255,
+      "forks": 6299,
       "openIssues": 36,
-      "pushedAt": "2026-12-21T04:50:41Z",
+      "pushedAt": "2026-12-23T16:57:48Z",
       "createdAt": "2025-04-13T14:54:25Z",
       "archived": false,
       "license": "NOASSERTION",
       "latestRelease": {
-        "tag": "v7.2.1",
-        "publishedAt": "2026-12-07T02:39:26Z"
+        "tag": "v7.3.0",
+        "publishedAt": "2026-12-23T04:08:16Z"
       },
       "snapshots": [
         {
@@ -44,14 +48,18 @@
         {
           "date": "2026-12-21",
           "stars": 57096
+        },
+        {
+          "date": "2026-12-23",
+          "stars": 57255
         }
       ]
     },
     "github/spec-kit": {
-      "stars": 156413,
-      "forks": 14029,
-      "openIssues": 221,
-      "pushedAt": "2026-12-17T21:53:24Z",
+      "stars": 156676,
+      "forks": 14045,
+      "openIssues": 235,
+      "pushedAt": "2026-12-22T16:27:22Z",
       "createdAt": "2025-08-21T22:54:31Z",
       "archived": false,
       "license": "MIT",
@@ -67,13 +75,17 @@
         {
           "date": "2026-12-21",
           "stars": 156413
+        },
+        {
+          "date": "2026-12-23",
+          "stars": 156676
         }
       ]
     },
     "obra/superpowers": {
-      "stars": 341413,
-      "forks": 30376,
-      "openIssues": 242,
+      "stars": 342800,
+      "forks": 30354,
+      "openIssues": 248,
       "pushedAt": "2026-12-18T17:52:18Z",
       "createdAt": "2025-10-09T19:45:18Z",
       "archived": false,
@@ -90,6 +102,10 @@
         {
           "date": "2026-12-21",
           "stars": 341413
+        },
+        {
+          "date": "2026-12-23",
+          "stars": 342800
         }
       ]
     }
