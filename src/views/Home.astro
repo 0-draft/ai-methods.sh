@@ -70,7 +70,6 @@ const panel = Object.fromEntries(
       summary: m.data.summary,
       kind: t.kind[m.data.kind],
       ring: m.data.radar ? t.ring[m.data.radar.ring] : t.ui.notRated,
-      ringClass: m.data.radar ? `ring-${m.data.radar.ring}` : '',
       score: driverScore(m.data),
       href: href(lang, `methods/${m.id}/`),
     },
@@ -79,34 +78,42 @@ const panel = Object.fromEntries(
 ---
 
 <Base lang={lang} wide>
-  <h1 class="max-w-[22ch]">{ja ? '誰が運転しているのか' : "Who's driving?"}</h1>
-  <p class="measure mt-4 text-[1.1rem]">
+  <h1>{ja ? '誰が運転しているのか' : "Who's driving?"}</h1>
+  <p class="measure mt-3 text-[1.05rem]">
     {
       ja
-        ? 'AI 駆動開発を名乗る手法の違いは、どのフェーズを扱い、そこで誰が承認するかに出る。青い点は人間が承認する地点、赤紫の点は AI が承認する地点。色の付いた枠に点がなければ、そのフェーズは承認なしで進む。'
-        : 'Methods that call themselves AI-driven differ in which phases they cover and who signs off in each. A blue dot is a point where a human approves; a magenta dot is one where the AI approves. A shaded cell with no dot is a phase the method covers without any sign-off.'
+        ? 'AI 駆動開発を名乗る手法の違いは、どのフェーズを扱い、そこで誰が承認するかに出る。手法ごとに 1 行の決裁欄にした。丸印は人間の承認、角印は AI の承認。空欄は承認なしで進むフェーズ、斜線はその手法が扱わないフェーズ。'
+        : 'Methods that call themselves AI-driven differ in which phases they cover and who signs off in each. Here each method gets one row of an approval sheet. A round seal is a human sign-off and a square stamp is the AI\'s. An empty box is a phase that runs with no sign-off. A slash is a phase the method does not cover.'
     }
   </p>
 
-  <section class="mt-8" aria-label={ja ? 'フェーズごとの承認' : 'Sign-offs by phase'}>
+  <section class="mt-7" aria-label={ja ? 'フェーズごとの承認' : 'Sign-offs by phase'}>
     <GateMatrix lang={lang} rows={ordered} caption={ja ? '手法ごと・フェーズごとの承認者' : 'Who signs off, by method and phase'} />
-    <ul class="mt-6 grid gap-x-10 gap-y-3 md:grid-cols-3">
-      {facts.map((f) => <li class="measure">{f}</li>)}
+    <ul class="measure mt-6 list-disc space-y-1 pl-5">
+      {facts.map((f) => <li>{f}</li>)}
     </ul>
   </section>
 
   <section class="mt-14">
     <h2 class="mt-0!">{ja ? '状況から探す' : 'Start from your situation'}</h2>
-    <ul class="mt-4 grid gap-x-10 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
-      {
-        situations.map((s) => (
-          <li>
-            <a href={href(lang, `methods/?${s.q}`)} class="font-medium">{s.label}</a>
-            <p class="small muted mt-1">{s.hits.length ? s.hits.join(ja ? '、' : ', ') : ja ? '該当なし' : 'None listed yet'}</p>
-          </li>
-        ))
-      }
-    </ul>
+    <table class="data">
+      <thead>
+        <tr>
+          <th scope="col" class="w-[45%]">{ja ? '状況' : 'Situation'}</th>
+          <th scope="col">{ja ? '当てはまる手法' : 'Methods that fit'}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          situations.map((s) => (
+            <tr>
+              <td><a href={href(lang, `methods/?${s.q}`)}>{s.label}</a></td>
+              <td>{s.hits.length ? s.hits.join(ja ? '、' : ', ') : ja ? '該当なし' : 'None listed yet'}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
   </section>
 
   <section class="mt-14" aria-label={t.ui.nav.map}>
@@ -121,7 +128,7 @@ const panel = Object.fromEntries(
     <div class="-mx-5 mt-4 overflow-x-auto px-5">
       <div id="map" class="min-w-[880px]" set:html={svg} />
     </div>
-    <aside id="panel" class="mt-4 border-t border-[var(--line)] pt-4" aria-live="polite" hidden>
+    <aside id="panel" class="mt-4 border-2 border-[var(--form)] p-5" aria-live="polite" hidden>
       <div id="panel-body" class="grid gap-x-10 gap-y-2 md:grid-cols-[minmax(0,1fr)_260px]">
         <div>
           <p class="small muted" data-f="kind"></p>
@@ -174,7 +181,7 @@ const panel = Object.fromEntries(
 <script>
   const data = JSON.parse(document.getElementById('panel-data')!.textContent!) as Record<
     string,
-    { name: string; summary: string; kind: string; ring: string; ringClass: string; score: number | null; href: string }
+    { name: string; summary: string; kind: string; ring: string; score: number | null; href: string }
   >;
   const svg = document.querySelector<SVGSVGElement>('#map svg')!;
   const body = document.getElementById('panel-body')!;
@@ -201,9 +208,7 @@ const panel = Object.fromEntries(
     f('kind').textContent = d.kind;
     f('name').textContent = d.name;
     f('summary').textContent = d.summary;
-    const ring = f('ring');
-    ring.textContent = d.ring;
-    ring.className = `ring-tag ${d.ringClass}`;
+    f('ring').textContent = d.ring;
     const bar = f('bar');
     bar.toggleAttribute('data-unknown', d.score === null);
     const mark = bar.querySelector<HTMLElement>('.driver-mark')!;

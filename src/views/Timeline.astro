@@ -43,7 +43,7 @@ const years = [...new Set(recent.map((e) => e.date.slice(0, 4)))];
 const Y0 = 2024;
 const Y1 = 2027;
 const W = 1000;
-const LX = 190;
+const LX = 215;
 const x = (d: string) => {
   const [y, m = '6', day = '15'] = d.split('-');
   const t0 = Number(y) + (Number(m) - 1) / 12 + (Number(day) - 1) / 365;
@@ -59,8 +59,8 @@ const H = 40 + lanes.length * LH;
   <p class="measure mt-3">
     {
       ja
-        ? '2024 年以降の、各手法の初出と主な出来事、キャッチアップログを 1 本の時系列にまとめた。点の色は推奨度。それより前は歴史のページにある。'
-        : 'First appearances and major events for each method since 2024, with catch-up log entries, on one timeline. Dot colour is the ring. Earlier events are on the history page.'
+        ? '2024 年以降の、各手法の初出と主な出来事、キャッチアップログを 1 本の時系列にまとめた。それより前は歴史のページにある。'
+        : 'First appearances and major events for each method since 2024, with catch-up log entries, on one timeline. Earlier events are on the history page.'
     }
   </p>
 
@@ -71,7 +71,7 @@ const H = 40 + lanes.length * LH;
           <g>
             <line x1={x(`${y}-01-01`)} x2={x(`${y}-01-01`)} y1="18" y2={H} stroke="var(--line)" />
             <text x={x(`${y}-01-01`) + 4} y="14" fill="var(--muted)">
-              {y}
+              {y < Y1 && y}
             </text>
           </g>
         ))
@@ -81,7 +81,7 @@ const H = 40 + lanes.length * LH;
           const y = 40 + i * LH;
           const pts = m.data.events.filter((e) => Number(e.date.slice(0, 4)) >= Y0);
           return (
-            <g class={m.data.radar ? `ring-${m.data.radar.ring}` : ''}>
+            <g>
               <a href={href(lang, `methods/${m.id}/`)}>
                 <text x="0" y={y + 4} fill="var(--ink)" font-weight="700">
                   {m.data.name}
@@ -89,7 +89,7 @@ const H = 40 + lanes.length * LH;
               </a>
               <line x1={x(pts[0].date)} x2={x(pts[pts.length - 1].date)} y1={y} y2={y} stroke="var(--line)" stroke-width="2" />
               {pts.map((e) => (
-                <circle cx={x(e.date)} cy={y} r="7" fill="var(--paper)" stroke="var(--ring, var(--ink))" stroke-width="2.5">
+                <circle cx={x(e.date)} cy={y} r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5">
                   <title>
                     {fmtDate(e.date, lang)}: {e.label}
                   </title>
@@ -106,14 +106,13 @@ const H = 40 + lanes.length * LH;
     years.reverse().map((y) => (
       <section>
         <h2 class="text-[1.3rem]!">{y}</h2>
-        <ol class="border-l border-[var(--line)] pl-5">
+        <ol class="ledger">
           {recent
             .filter((e) => e.date.startsWith(y))
             .reverse()
             .map((e) => (
-              <li class="relative mb-3 grid gap-x-4 sm:grid-cols-[9rem_1fr]">
-                <span class="absolute -left-[25px] top-[0.6em] h-2 w-2 rounded-full" style={`background:${e.method ? 'var(--ink)' : e.link ? 'var(--human)' : 'var(--muted)'}`} />
-                <span class="small muted">{fmtDate(e.date, lang)}</span>
+              <li>
+                <span class="small">{fmtDate(e.date, lang)}</span>
                 <div>
                   {e.url ? <a href={e.url}>{e.label}</a> : e.link ? <a href={e.link}>{e.label}</a> : e.label}
                   <div class="small muted">

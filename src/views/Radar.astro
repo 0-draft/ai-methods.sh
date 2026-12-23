@@ -16,32 +16,7 @@ const methods = await getMethods(lang);
 const rated = methods.filter((m) => m.data.radar);
 const unrated = methods.filter((m) => !m.data.radar);
 
-const SECTORS = ['methodology', 'practice', 'toolkit'] as const;
-const R = 300;
-const C = 320;
-const RADII = [0.32, 0.56, 0.78, 1].map((x) => x * R); // outer edge of each ring
-
-// stable placement: spread blips of one sector+ring across the sector's angle
-const blips = rated
-  .sort((a, b) => RINGS.indexOf(a.data.radar!.ring) - RINGS.indexOf(b.data.radar!.ring) || a.data.name.localeCompare(b.data.name))
-  .map((m, i) => ({ m, n: i + 1 }));
-const placed = blips.map(({ m, n }) => {
-  const r = m.data.radar!;
-  const si = SECTORS.indexOf(m.data.kind as (typeof SECTORS)[number]);
-  const ri = RINGS.indexOf(r.ring);
-  const same = blips.filter((b) => b.m.data.kind === m.data.kind && b.m.data.radar!.ring === r.ring);
-  const k = same.findIndex((b) => b.m.id === m.id);
-  const a0 = -Math.PI / 2 + (si * 2 * Math.PI) / 3;
-  const a = a0 + ((k + 1) / (same.length + 1)) * ((2 * Math.PI) / 3);
-  const inner = ri === 0 ? 0 : RADII[ri - 1];
-  const rr = inner + (RADII[ri] - inner) * (same.length > 1 && k % 2 ? 0.66 : 0.4);
-  const last = r.history[r.history.length - 1];
-  return { m, n, x: C + rr * Math.cos(a), y: C + rr * Math.sin(a), move: last.movement };
-});
-const sectorLabel = (si: number) => {
-  const a = -Math.PI / 2 + ((si + 0.5) * 2 * Math.PI) / 3;
-  return { x: C + (R + 6) * Math.cos(a), y: C + (R + 6) * Math.sin(a), a };
-};
+const byRing = RINGS.map((ring) => ({ ring, items: rated.filter((m) => m.data.radar!.ring === ring).sort((a, b) => a.data.name.localeCompare(b.data.name)) }));
 ---
 
 <Base lang={lang} title={t.ui.nav.radar} wide>
@@ -54,107 +29,48 @@ const sectorLabel = (si: number) => {
     }
   </p>
 
-  <div class="mt-8 grid items-start gap-10 lg:grid-cols-[640px_1fr]">
-    <svg viewBox="-130 -30 900 700" class="w-full max-w-[640px]" role="img" aria-label={t.ui.nav.radar}>
-      {
-        [...RADII].reverse().map((r, i) => (
-          <circle cx={C} cy={C} r={r} fill={i % 2 ? 'var(--paper)' : 'var(--paper-2)'} stroke="var(--line)" />
-        ))
-      }
-      {
-        SECTORS.map((_, si) => {
-          const a = -Math.PI / 2 + (si * 2 * Math.PI) / 3;
-          return <line x1={C} y1={C} x2={C + R * Math.cos(a)} y2={C + R * Math.sin(a)} stroke="var(--line)" stroke-width="2" />;
-        })
-      }
-      {
-        RINGS.map((ring, i) => (
-          <text x={C + 4} y={C - (i === 0 ? 0 : RADII[i - 1]) - 8} font-size="15" fill="var(--muted)" class={`ring-${ring}`}>
-            <tspan fill="var(--ring)" font-weight="700">{t.ring[ring]}</tspan>
-          </text>
-        ))
-      }
-      {
-        SECTORS.map((s, si) => {
-          const p = sectorLabel(si);
-          const anchor = Math.abs(Math.cos(p.a)) < 0.2 ? 'middle' : Math.cos(p.a) > 0 ? 'start' : 'end';
-          return (
-            <text x={p.x} y={p.y + (Math.sin(p.a) > 0 ? 14 : -4)} text-anchor={anchor} font-size="18" font-weight="700" fill="var(--ink)">
-              {t.kind[s]}
-            </text>
-          );
-        })
-      }
-      {
-        placed.map((b) => (
-          <a href={href(lang, `methods/${b.m.id}/`)} class={`ring-${b.m.data.radar!.ring}`}>
-            <title>
-              {b.m.data.name}: {t.ring[b.m.data.radar!.ring]} ({t.move[b.move]})
-            </title>
-            {b.move === 'in' || b.move === 'out' ? (
-              <path d={`M${b.x},${b.y - 13} L${b.x + 12},${b.y + 8} L${b.x - 12},${b.y + 8} z`} fill="var(--ring)" transform={b.move === 'out' ? `rotate(180 ${b.x} ${b.y})` : undefined} />
-            ) : (
-              <circle cx={b.x} cy={b.y} r="11" fill="var(--ring)" />
-            )}
-            {b.move === 'new' && <circle cx={b.x} cy={b.y} r="15" fill="none" stroke="var(--ring)" stroke-width="1.5" />}
-            <text x={b.x} y={b.y + 4} text-anchor="middle" font-size="11" font-weight="700" fill="var(--paper)">
-              {b.n}
-            </text>
-            <text x={b.x + 20} y={b.y + 5} font-size="18" font-weight="600" fill="var(--ink)" stroke="var(--paper)" stroke-width="4" paint-order="stroke">
-              {b.m.data.name}
-            </text>
-          </a>
-        ))
-      }
-    </svg>
-
-    <div>
-      {
-        RINGS.map((ring) => {
-          const inRing = placed.filter((b) => b.m.data.radar!.ring === ring);
-          return (
-            <section class={`ring-${ring} mb-6`}>
-              <h2 class="mt-0! text-[1.2rem]!">
-                <span class="ring-tag">{t.ring[ring]}</span> <span class="muted small font-normal">{t.ringDesc[ring]}</span>
-              </h2>
-              {inRing.length ? (
-                <ol class="space-y-3">
-                  {inRing.map((b) => (
-                    <li value={b.n} class="grid grid-cols-[2rem_1fr]">
-                      <span class="muted">{b.n}.</span>
-                      <div>
-                        <a href={href(lang, `methods/${b.m.id}/`)} class="font-bold">
-                          {b.m.data.name}
-                        </a>{' '}
-                        <span class="small muted">
-                          {t.move[b.move]}, {fmtDate(b.m.data.radar!.history.at(-1)!.date, lang)}
-                        </span>
-                        <p class="small mt-1">{b.m.data.radar!.rationale}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p class="small muted">{ja ? 'なし' : 'None'}</p>
-              )}
-            </section>
-          );
-        })
-      }
-      <section>
-        <h2 class="mt-0! text-[1.2rem]!">{t.ui.notRated}</h2>
-        <p class="small">
-          {unrated.map((m, i) => (
-            <>
-              {i > 0 && (ja ? '、' : ', ')}
-              <a href={href(lang, `methods/${m.id}/`)}>{m.data.name}</a>
-            </>
-          ))}
-        </p>
-      </section>
-      <p class="small muted mt-6">
-        {ja ? '円は変更なし、外側の輪は新規、三角は前回からリングを移動したもの。' : 'Circle: no change. Outer ring: new. Triangle: moved ring since the last review.'}
-      </p>
-    </div>
+  <div class="mt-8 border-t-2 border-[var(--form)]">
+    {
+      byRing.map(({ ring, items }) => (
+        <section class="grid gap-x-10 gap-y-4 border-b-2 border-[var(--form)] py-6 md:grid-cols-[15rem_minmax(0,1fr)]">
+          <div>
+            <h2 class="m-0! text-[1.9rem]! leading-none!">{t.ring[ring]}</h2>
+            <p class="mt-2 muted">{t.ringDesc[ring]}</p>
+          </div>
+          {items.length ? (
+            <ul class="space-y-6">
+              {items.map((m) => {
+                const last = m.data.radar!.history.at(-1)!;
+                return (
+                  <li>
+                    <h3 class="m-0!">
+                      <a href={href(lang, `methods/${m.id}/`)}>{m.data.name}</a>
+                    </h3>
+                    <p class="mt-1 measure">{m.data.radar!.rationale}</p>
+                    <p class="mt-1 small muted">
+                      {ja
+                        ? `${t.kind[m.data.kind]}。${fmtDate(last.date, lang)}に${last.movement === 'unchanged' ? '見直し、変更なし' : `「${t.move[last.movement]}」として記録`}`
+                        : `${t.kind[m.data.kind]}. ${t.move[last.movement]} on ${fmtDate(last.date, lang)}.`}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p class="muted">{ja ? 'なし' : 'None'}</p>
+          )}
+        </section>
+      ))
+    }
   </div>
+  <p class="mt-6">
+    {t.ui.notRated}: {
+      unrated.map((m, i) => (
+        <>
+          {i > 0 && (ja ? '、' : ', ')}
+          <a href={href(lang, `methods/${m.id}/`)}>{m.data.name}</a>
+        </>
+      ))
+    }
+  </p>
 </Base>

@@ -68,28 +68,31 @@ const sorts = [
   <p class="measure mt-3">
     {
       ja
-        ? '比較軸で絞り込み、並べ替えられる。同じ軸の中で複数選ぶと「どれか」、軸をまたぐと「すべて」に当てはまるものが残る。'
-        : 'Narrow the list by any axis and sort it. Several choices within one axis match any of them; choices across axes must all match.'
+        ? '当てはまるものを丸で囲む。同じ行で複数選ぶと「どれか」、行をまたぐと「すべて」に当てはまる手法が残る。'
+        : 'Circle what applies. Several choices in one row match any of them; choices in different rows must all match.'
     }
   </p>
 
-  <form id="filters" class="mt-6 space-y-2" aria-label={t.ui.filter}>
+  <form id="filters" class="mt-6" aria-label={t.ui.filter}>
     {
       groups.map(([key, label, opts]) => (
-        <fieldset class="flex flex-wrap items-baseline gap-2">
-          <legend class="mr-1 w-full text-[0.85rem] muted sm:w-40 sm:float-left">{label}</legend>
+        <fieldset class="filter-row">
+          <legend class="sr-only">{label}</legend>
+          <span class="filter-label" aria-hidden="true">{label}</span>
+          <div class="flex flex-wrap items-center gap-x-1 px-2 py-1">
           {opts.map(([v, l]) => (
-            <button type="button" class="chip" aria-pressed="false" data-group={key} data-value={v}>
+            <button type="button" class="choice" aria-pressed="false" data-group={key} data-value={v}>
               {l}
             </button>
           ))}
+          </div>
         </fieldset>
       ))
     }
     <div class="flex flex-wrap items-center gap-4 pt-3">
       <label class="text-[0.9rem]"
         >{t.ui.sort}
-        <select id="sort" class="ml-2 rounded border border-[var(--line)] bg-[var(--paper)] px-2 py-1">
+        <select id="sort" class="ml-2 border border-[var(--form)] bg-[var(--paper)] px-2 py-1">
           {sorts.map(([v, l]) => <option value={v}>{l}</option>)}
         </select>
       </label>
@@ -138,13 +141,13 @@ const sorts = [
                   </div>
                 </td>
                 <td>
-                  {d.radar ? <span class:list={['ring-tag', `ring-${d.radar.ring}`]}>{t.ring[d.radar.ring]}</span> : <span class="muted small">{t.ui.notRated}</span>}
+                  {d.radar ? <span class="ring-tag">{t.ring[d.radar.ring]}</span> : <span class="muted small">{t.ui.notRated}</span>}
                 </td>
                 <td>
                   {phases.length ? (
                     <span class="flex gap-[3px]" role="img" aria-label={phases.map((p) => t.phase[p]).join(', ')} title={phases.map((p) => t.phase[p]).join(', ')}>
                       {PHASES.map((p) => (
-                        <span class="inline-block h-3 w-3 rounded-[2px]" style={phases.includes(p) ? 'background:var(--ink)' : 'border:1px solid var(--line)'} />
+                        <span class="inline-block h-3.5 w-3" style={phases.includes(p) ? 'background:var(--form)' : 'border:1px solid var(--line)'} />
                       ))}
                     </span>
                   ) : (
@@ -179,6 +182,36 @@ const sorts = [
     {ja ? '工程の欄は左から 要件・設計・実装・テスト・レビュー・デプロイ・運用。' : 'Lifecycle squares, left to right: requirements, design, implementation, testing, review, deploy, operations.'}
   </p>
 </Base>
+
+<style>
+  .filter-row {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    border: 1px solid var(--line);
+    border-top-width: 0;
+    border-inline: 2px solid var(--form);
+  }
+  .filter-row:first-child {
+    border-top: 2px solid var(--form);
+  }
+  .filter-row:nth-last-child(2) {
+    border-bottom: 2px solid var(--form);
+  }
+  .filter-label {
+    padding: 0.5rem 0.8rem;
+    background: var(--paper-2);
+    color: var(--form);
+    font-size: 0.9rem;
+  }
+  @media (max-width: 640px) {
+    .filter-row {
+      grid-template-columns: 1fr;
+    }
+    .filter-label {
+      padding-block: 0.25rem;
+    }
+  }
+</style>
 
 <script>
   const form = document.getElementById('filters')!;

@@ -57,7 +57,7 @@ const axisKeys = ['initiation', 'decision', 'gates', 'artifacts', 'lifecycle', '
       ))
     }
   </ol>
-  <h3>{ja ? '運転者バーの位置' : 'Where the driver bar points'}</h3>
+  <h3>{ja ? '運転者の目盛り' : 'Where the driver scale points'}</h3>
   <p class="measure">
     {
       ja
@@ -70,7 +70,7 @@ const axisKeys = ['initiation', 'decision', 'gates', 'artifacts', 'lifecycle', '
   <ul class="space-y-1">
     {
       RINGS.map((r) => (
-        <li class={`ring-${r}`}>
+        <li>
           <span class="ring-tag">{t.ring[r]}</span> {t.ringDesc[r]}
         </li>
       ))
