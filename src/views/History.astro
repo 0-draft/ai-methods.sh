@@ -28,7 +28,7 @@ const rendered = await Promise.all(eras.map(async (e) => ({ e, Content: (await e
     }
   </p>
 
-  <ol class="mt-8 grid border-2 border-[var(--form)] sm:grid-cols-5" aria-label={ja ? '時代' : 'Eras'}>
+  <ol class="mt-8 grid border-2 border-[var(--rule)] sm:grid-cols-5" aria-label={ja ? '時代' : 'Eras'}>
     {
       eras.map((e, i) => (
         <li class="border-b border-[var(--line)] sm:border-b-0 sm:border-l sm:first:border-l-0">

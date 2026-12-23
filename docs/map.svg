@@ -2,8 +2,8 @@
 <title id="aim-map-title">Who's driving: a map of AI-driven development methods</title>
 <desc id="aim-map-desc">Horizontal: who drives the work, human on the left, AI on the right. Vertical: kind of method. Lines show relations between methods; the bottom row shows the older ideas they build on.</desc>
 <style>
-      .aim-map{--ink:#18202e;--muted:#4d605a;--line:#9cc3b6;--form:#1d6652;--paper:#ffffff;--human:#c5301b;--ai:#18202e}
-      @media (prefers-color-scheme: dark){.aim-map{--ink:#e9f0ec;--muted:#a6bab2;--line:#41685b;--form:#86c9b3;--paper:#13231e;--human:#ff7a62;--ai:#e9f0ec}}
+      .aim-map{--ink:#000000;--muted:#555555;--line:#a6a6a6;--rule:#000000;--paper:#ffffff}
+      @media (prefers-color-scheme: dark){.aim-map{--ink:#f2f2f2;--muted:#b8b8b8;--line:#666666;--rule:#d0d0d0;--paper:#242424}}
     </style>
 <rect width="1120" height="670" fill="var(--paper)"/>
 <defs>
@@ -11,9 +11,9 @@
     <marker id="aim-tee" viewBox="0 0 4 10" refX="2" refY="5" markerWidth="4" markerHeight="8" orient="auto"><path d="M2,0 V10" stroke="var(--ink)" stroke-width="2"/></marker>
   </defs>
 <g class="aim-axis">
-<path d="M130,34 H1060 M130,34 v-7 M223,34 v-7 M316,34 v-7 M409,34 v-7 M502,34 v-7 M595,34 v-7 M688,34 v-7 M781,34 v-7 M874,34 v-7 M967,34 v-7 M1060,34 v-7" stroke="var(--form)" stroke-width="1.5" fill="none"/>
-<text x="130" y="21" font-size="13" fill="var(--human)" font-weight="600">Human drives</text>
-<text x="1060" y="21" font-size="13" fill="var(--ai)" font-weight="600" text-anchor="end">AI drives</text>
+<path d="M130,34 H1060 M130,34 v-7 M223,34 v-7 M316,34 v-7 M409,34 v-7 M502,34 v-7 M595,34 v-7 M688,34 v-7 M781,34 v-7 M874,34 v-7 M967,34 v-7 M1060,34 v-7" stroke="var(--rule)" stroke-width="1.5" fill="none"/>
+<text x="130" y="21" font-size="13" fill="var(--ink)" font-weight="600">Human drives</text>
+<text x="1060" y="21" font-size="13" fill="var(--ink)" font-weight="600" text-anchor="end">AI drives</text>
 </g>
 <line x1="20" x2="1100" y1="70" y2="70" stroke="var(--line)" stroke-width="1"/>
 <text x="24" y="123" font-size="13" fill="var(--muted)" >Umbrella term</text>
