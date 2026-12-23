@@ -32,7 +32,7 @@ const aiGates = rated.filter((m) => m.data.driving.gates.some((g) => g.approver 
 const noGates = rated.filter((m) => m.data.driving.gates.length === 0);
 const facts = [
   ja
-    ? `推奨度の付いた ${rated.length} 件のうち、デプロイか運用まで扱うのは ${reachDeploy.length} 件 (${names(reachDeploy) || 'なし'})。ほかは実装とレビューで終わる。`
+    ? `推奨度の付いた ${rated.length} 件のうち、デプロイか運用まで扱うのは ${reachDeploy.length} 件 (${names(reachDeploy) || 'なし'})。ほかの手法は実装とレビューまでを対象とする。`
     : `Of the ${rated.length} rated methods, ${reachDeploy.length === 1 ? 'only 1 covers' : `${reachDeploy.length} cover`} deploy or operations (${names(reachDeploy) || 'none'}). The rest stop at implementation and review.`,
   ja
     ? `AI が承認する地点を持つのは ${aiGates.length} 件 (${names(aiGates) || 'なし'})。それ以外では、承認するのは常に人間。`
@@ -49,12 +49,12 @@ const value = (m: Method, g: string): string[] =>
 const match = (m: Method, q: Q) => Object.entries(q).every(([g, vs]) => value(m, g).some((v) => vs.includes(v)));
 const situations = (
   [
-    [ja ? '1 人で、エージェントに規律を持たせたい' : 'Working alone and want the agent kept in line', { scale: ['solo'], verify: ['tests'] }],
-    [ja ? 'チームで、承認の記録を残したい' : 'A team that needs sign-offs on record', { scale: ['team', 'enterprise'], verify: ['phase-gates'] }],
-    [ja ? 'デプロイと運用まで扱いたい' : 'Need deploy and operations covered', { phase: ['deploy', 'operations'] }],
-    [ja ? '実案件で試せる段階のものだけ' : 'Only what is ready for a real project', { ring: ['adopt', 'trial'] }],
-    [ja ? 'AI のレビューを手順に組み込みたい' : 'Want AI review built into the procedure', { verify: ['ai-review'] }],
-    [ja ? '大きな組織に持ち込みたい' : 'Bringing it into a large organization', { scale: ['enterprise'] }],
+    [ja ? '個人開発で、エージェントに一定の規律を求める' : 'Working alone and want the agent kept in line', { scale: ['solo'], verify: ['tests'] }],
+    [ja ? 'チーム開発で、承認の記録を残す必要がある' : 'A team that needs sign-offs on record', { scale: ['team', 'enterprise'], verify: ['phase-gates'] }],
+    [ja ? 'デプロイと運用まで扱う必要がある' : 'Need deploy and operations covered', { phase: ['deploy', 'operations'] }],
+    [ja ? '実案件で試用できる段階の手法に限定する' : 'Only what is ready for a real project', { ring: ['adopt', 'trial'] }],
+    [ja ? 'AI によるレビューを手順に組み込む' : 'Want AI review built into the procedure', { verify: ['ai-review'] }],
+    [ja ? '大規模な組織に導入する' : 'Bringing it into a large organization', { scale: ['enterprise'] }],
   ] as [string, Q][]
 ).map(([label, q]) => ({
   label,
@@ -82,7 +82,7 @@ const panel = Object.fromEntries(
   <p class="measure mt-3 text-[1.05rem]">
     {
       ja
-        ? 'AI 駆動開発を名乗る手法の違いは、どのフェーズを扱い、そこで誰が承認するかに出る。手法ごとに 1 行の決裁欄にした。丸印は人間の承認、角印は AI の承認。空欄は承認なしで進むフェーズ、斜線はその手法が扱わないフェーズ。'
+        ? 'AI 駆動開発を名乗る手法の違いは、どのフェーズを扱い、そこで誰が承認するかに表れる。以下の表は、手法ごとの決裁欄である。丸印は人間の承認、角印は AI の承認。空欄は承認なしで進むフェーズ、斜線はその手法が扱わないフェーズ。'
         : 'Methods that call themselves AI-driven differ in which phases they cover and who signs off in each. Here each method gets one row of an approval sheet. A round seal is a human sign-off and a square stamp is the AI\'s. An empty box is a phase that runs with no sign-off. A slash is a phase the method does not cover.'
     }
   </p>
@@ -117,11 +117,11 @@ const panel = Object.fromEntries(
   </section>
 
   <section class="mt-14" aria-label={t.ui.nav.map}>
-    <h2 class="mt-0!">{ja ? '手法どうしの関係' : 'How they relate'}</h2>
+    <h2 class="mt-0!">{ja ? '手法間の関係' : 'How they relate'}</h2>
     <p class="measure mt-2">
       {
         ja
-          ? '横位置は「誰が始めるか」「誰が決めるか」と自律性の平均。手法を選ぶと、関係する手法と下敷きにしている考え方がつながる。もう一度押すと詳細へ移る。'
+          ? '横位置は「誰が始めるか」「誰が決めるか」と自律性の平均。手法を選ぶと、関係する手法ともとになった考え方との接続が表示される。再度選択すると詳細ページに移動する。'
           : 'Horizontal position is the mean of who starts the work, who decides, and autonomy. Select a method to light up its relations and the older ideas it builds on; select it again to open it.'
       }
     </p>
@@ -147,7 +147,7 @@ const panel = Object.fromEntries(
 
   <section class="mt-16 grid gap-10 md:grid-cols-2">
     <div>
-      <h2 class="mt-0! text-[1.15rem]!">{ja ? 'どこから来たか' : 'Where this came from'}</h2>
+      <h2 class="mt-0! text-[1.15rem]!">{ja ? 'これまでの経緯' : 'Where this came from'}</h2>
       <ol class="mt-2 space-y-1">
         {
           eras.map((e) => (

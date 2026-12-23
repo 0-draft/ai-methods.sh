@@ -62,6 +62,13 @@ html {
 body {
   min-height: 100vh;
 }
+input[type='checkbox'] {
+  accent-color: var(--ink);
+}
+h2[id],
+section[id] {
+  scroll-margin-top: 1rem;
+}
 
 @layer base {
   a:not(svg a) {
@@ -201,6 +208,26 @@ table.data th {
   }
 }
 
+@media (max-width: 640px) {
+  table.data.labelled thead {
+    display: none;
+  }
+  table.data.labelled td[data-label] {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 0 0.75rem;
+  }
+  table.data.labelled td[data-label]::before {
+    content: attr(data-label);
+    grid-row: 1 / span 9;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .choice {
+    min-height: 44px;
+  }
+}
+
 /* ---------- driver scale: a ruler from human (left) to AI (right) ---------- */
 .driver {
   position: relative;
@@ -243,8 +270,15 @@ table.data th {
   transform: rotate(-1.5deg);
   pointer-events: none;
 }
+.choice[aria-pressed='false']:not(:disabled) {
+  text-decoration: underline dotted 1px;
+  text-underline-offset: 0.3em;
+}
 .choice:hover::after {
   border-color: var(--line);
+}
+.choice > * {
+  pointer-events: none;
 }
 .choice[aria-pressed='true'] {
   font-weight: 700;

@@ -24,7 +24,7 @@ const byRing = RINGS.map((ring) => ({ ring, items: rated.filter((m) => m.data.ra
   <p class="measure mt-3">
     {
       ja
-        ? '各手法をどこまで勧めるかの判断。Thoughtworks の Technology Radar にならって 4 つのリングに置いている。判断には必ず理由と変更履歴を付ける。傘概念は手順を持たないので置かない。'
+        ? '各手法の推奨度の判断。Thoughtworks の Technology Radar にならって 4 つのリングに置いている。判断には必ず理由と変更履歴を付ける。傘概念は手順を持たないため対象外とする。'
         : 'How far we would recommend each method, on four rings in the style of the Thoughtworks Technology Radar. Every placement has a written reason and a change history. Umbrella terms have no procedure to adopt, so they are not placed.'
     }
   </p>
