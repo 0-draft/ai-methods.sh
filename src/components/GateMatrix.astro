@@ -1,12 +1,13 @@
 ---
-// Method × lifecycle phase. Each cell says whether the method covers the phase
-// and who signs off there: a cobalt dot is a human gate, a magenta dot an AI gate.
-// A covered phase with no dot runs without a sign-off.
+// Method × lifecycle phase, drawn as an approval sheet. A seal marks a sign-off,
+// an empty box is a phase the method covers without one, and a slash voids a
+// phase the method does not cover.
 import type { Method } from '../schema';
 import { PHASES } from '../schema';
 import type { Lang } from '../schema/i18n';
 import { L } from '../lib/labels';
 import { href } from '../lib/paths';
+import { sealHtml } from '../lib/seal';
 
 interface Row {
   id: string;
@@ -40,77 +41,72 @@ function cell(m: Method, p: (typeof PHASES)[number]) {
 ---
 
 <div class={strip ? 'gm gm-strip' : 'gm'}>
-  <table class="gm-table">
-    {caption && <caption class="sr-only">{caption}</caption>}
-    <colgroup>
-      {!strip && <col class="gm-c-name" />}
-      {PHASES.map(() => <col />)}
-      {!strip && <col class="gm-c-ring" />}
-      {!strip && <col class="gm-c-adopt" />}
-    </colgroup>
-    <thead>
-      <tr>
-        {!strip && <th scope="col" class="gm-name"><span class="sr-only">{ja ? '手法' : 'Method'}</span></th>}
-        {PHASES.map((p) => <th scope="col" class="gm-phase">{t.phase[p]}</th>)}
-        {!strip && <th scope="col" class="gm-ring">{t.axes.radar[0]}</th>}
-        {!strip && <th scope="col" class="gm-ring gm-adopt" title={ja ? '名前の出ている組織による採用・制限の報告' : 'Reports of use or restriction by named organizations'}>{ja ? '採用報告' : 'Adopters'}</th>}
-      </tr>
-    </thead>
-    <tbody>
-      {
-        rows.map((r) => (
-          <tr class={r.data.radar ? '' : 'gm-concept'}>
-            {!strip && (
-              <th scope="row" class="gm-name">
-                <a href={href(lang, `methods/${r.id}/`)}>{r.data.name}</a>
-              </th>
-            )}
-            {PHASES.map((p) => {
-              const c = cell(r.data, p);
-              const label = [
-                t.phase[p],
-                c.covered === null ? W.unknown : c.covered ? (c.gates.length ? '' : W.open) : c.gates.length ? '' : W.none,
-                ...c.gates.map((g) => `${W[g.approver]}: ${g.what}`),
-              ]
-                .filter(Boolean)
-                .join(' / ');
-              return (
-                <td class:list={['gm-cell', c.covered === true && 'is-covered', c.covered === null && 'is-unknown']} title={label}>
-                  <span class="sr-only">{label}</span>
-                  <span class="gm-dots" aria-hidden="true">
-                    {c.gates.map((g) => (
-                      <span class={`gm-dot gm-${g.approver}`} />
-                    ))}
-                  </span>
+  <div class="gm-scroll">
+    <table class="gm-table">
+      {caption && <caption class="sr-only">{caption}</caption>}
+      <colgroup>
+        {!strip && <col class="gm-c-name" />}
+        {PHASES.map(() => <col />)}
+        {!strip && <col class="gm-c-ring" />}
+        {!strip && <col class="gm-c-adopt" />}
+      </colgroup>
+      <thead>
+        <tr>
+          {!strip && <th scope="col">{ja ? '手法' : 'Method'}</th>}
+          {PHASES.map((p) => <th scope="col" class="gm-phase">{t.phase[p]}</th>)}
+          {!strip && <th scope="col" class="gm-end">{t.axes.radar[0]}</th>}
+          {!strip && <th scope="col" class="gm-end" title={ja ? '名前の出ている組織による採用・制限の報告' : 'Reports of use or restriction by named organizations'}>{ja ? '採用報告' : 'Adopters'}</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r, ri) => (
+            <tr class={!strip && !r.data.radar && (ri === 0 || rows[ri - 1].data.radar) ? 'gm-first-concept' : undefined}>
+              {!strip && (
+                <th scope="row">
+                  <a href={href(lang, `methods/${r.id}/`)}>{r.data.name}</a>
+                </th>
+              )}
+              {PHASES.map((p, pi) => {
+                const c = cell(r.data, p);
+                const label = [
+                  t.phase[p],
+                  c.covered === null ? W.unknown : c.covered ? (c.gates.length ? '' : W.open) : c.gates.length ? '' : W.none,
+                  ...c.gates.map((g) => `${W[g.approver]}: ${g.what}`),
+                ]
+                  .filter(Boolean)
+                  .join(' / ');
+                return (
+                  <td class:list={['gm-cell', c.covered === false && !c.gates.length && 'is-void', c.covered === null && 'is-unknown']} title={label}>
+                    <span class="sr-only">{label}</span>
+                    {c.covered === null && !c.gates.length && <span aria-hidden="true">?</span>}
+                    <span class="gm-seals" aria-hidden="true" set:html={c.gates.map((g, gi) => sealHtml(g.approver, lang, ri * 3 + pi + gi)).join('')} />
+                  </td>
+                );
+              })}
+              {!strip && <td class="gm-end">{r.data.radar ? <span class="ring-tag">{t.ring[r.data.radar.ring]}</span> : <span class="muted">{ja ? '対象外' : 'Not rated'}</span>}</td>}
+              {!strip && (
+                <td class="gm-end">
+                  {r.data.adoption.length ? (
+                    <a href={href(lang, `methods/${r.id}/`)} title={r.data.adoption.map((a) => a.org).join(', ')}>
+                      {r.data.adoption.length}
+                    </a>
+                  ) : (
+                    <span class="muted">0</span>
+                  )}
                 </td>
-              );
-            })}
-            {!strip && (
-              <td class="gm-ring">
-                {r.data.radar ? <span class={`ring-tag ring-${r.data.radar.ring}`}>{t.ring[r.data.radar.ring]}</span> : <span class="muted small">{t.ui.notRated}</span>}
-              </td>
-            )}
-            {!strip && (
-              <td class="gm-ring gm-adopt">
-                {r.data.adoption.length ? (
-                  <a href={href(lang, `methods/${r.id}/`)} title={r.data.adoption.map((a) => a.org).join(', ')}>
-                    {r.data.adoption.length}
-                  </a>
-                ) : (
-                  <span class="muted">0</span>
-                )}
-              </td>
-            )}
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
-  <ul class="gm-legend small muted" aria-hidden="true">
-    <li><span class="gm-dot gm-human"></span>{W.human}</li>
-    <li><span class="gm-dot gm-ai"></span>{W.ai}</li>
-    <li><span class="gm-dot gm-mixed"></span>{W.mixed}</li>
-    <li><span class="gm-swatch is-covered"></span>{W.open}</li>
-    <li><span class="gm-swatch"></span>{W.none}</li>
+              )}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <ul class="gm-legend" aria-hidden="true">
+    <li><Fragment set:html={sealHtml('human', lang)} />{W.human}</li>
+    <li><Fragment set:html={sealHtml('ai', lang)} />{W.ai}</li>
+    <li><span class="gm-box"></span>{W.open}</li>
+    <li><span class="gm-box gm-cell is-void"></span>{W.none}</li>
+    {rows.some((r) => !Array.isArray(r.data.lifecycle.value)) && <li><b>?</b>{W.unknown}</li>}
   </ul>
 </div>

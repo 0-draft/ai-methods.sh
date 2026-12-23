@@ -4,6 +4,7 @@ import type { Lang } from '../schema/i18n';
 import { L } from '../lib/labels';
 import { getEras, getMethods, getRoots } from '../lib/content';
 import { href, fmtDate } from '../lib/paths';
+import { sealHtml } from '../lib/seal';
 
 interface Props {
   lang: Lang;
@@ -15,7 +16,6 @@ const eras = await getEras(lang);
 const methods = new Map((await getMethods(lang)).map((m) => [m.id, m]));
 const roots = new Map((await getRoots(lang)).map((r) => [r.id, r]));
 const rendered = await Promise.all(eras.map(async (e) => ({ e, Content: (await e.render()).Content })));
-const pos = { human: 8, mixed: 50, ai: 92 } as const;
 ---
 
 <Base lang={lang} title={t.ui.nav.history}>
@@ -28,16 +28,14 @@ const pos = { human: 8, mixed: 50, ai: 92 } as const;
     }
   </p>
 
-  <ol class="mt-8 grid gap-2 sm:grid-cols-5" aria-label={ja ? '時代' : 'Eras'}>
+  <ol class="mt-8 grid border-2 border-[var(--form)] sm:grid-cols-5" aria-label={ja ? '時代' : 'Eras'}>
     {
-      eras.map((e) => (
-        <li>
-          <a href={`#${e.id}`} class="block no-underline">
-            <div class="driver">
-              <span class="driver-mark" style={`left:${pos[e.data.driver]}%`} />
-            </div>
-            <div class="mt-2 small font-bold leading-snug">{e.data.title}</div>
-            <div class="small muted">
+      eras.map((e, i) => (
+        <li class="border-b border-[var(--line)] sm:border-b-0 sm:border-l sm:first:border-l-0">
+          <a href={`#${e.id}`} class="block h-full no-underline hover:bg-[var(--paper-2)]">
+            <div class="flex h-14 items-center justify-center gap-1 border-b border-[var(--line)]" set:html={sealHtml(e.data.driver, lang, i)} />
+            <div class="px-3 pt-2 small font-bold leading-snug">{e.data.title}</div>
+            <div class="px-3 pb-3 small muted">
               {e.data.from.slice(0, 4)}–{e.data.to ? e.data.to.slice(0, 4) : ja ? '現在' : 'now'}
             </div>
           </a>
@@ -51,19 +49,19 @@ const pos = { human: 8, mixed: 50, ai: 92 } as const;
       <section id={e.id} class="scroll-mt-6">
         <h2>{e.data.title}</h2>
         <p class="muted small">
-          {fmtDate(e.data.from, lang)} – {e.data.to ? fmtDate(e.data.to, lang) : ja ? '現在' : 'now'} / {t.ui.whoDrove}: <b style={`color:var(--${e.data.driver === 'ai' ? 'ai' : e.data.driver === 'human' ? 'human' : 'ink'})`}>{t.driver[e.data.driver]}</b>
+          {fmtDate(e.data.from, lang)} – {e.data.to ? fmtDate(e.data.to, lang) : ja ? '現在' : 'now'} / {t.ui.whoDrove}: <b>{t.driver[e.data.driver]}</b>
         </p>
         <p class="measure mt-3 text-[1.05rem]">{e.data.summary}</p>
-        <div class="prose mt-4 [&_h2]:text-[1.05rem] [&_h2]:mt-6 [&_h2]:text-[var(--muted)]">
+        <div class="prose mt-4 [&_h2]:text-[1.05rem]! [&_h2]:mt-6! [&_h2]:text-[var(--muted)]!">
           <Content />
         </div>
-        <ol class="mt-6 border-l border-[var(--line)] pl-5">
+        <ol class="ledger mt-6">
           {e.data.events.map((ev) => {
             const srcs = ev.src.map((id) => e.data.sources.find((s) => s.id === id)!).filter(Boolean);
             return (
-              <li class="relative mb-3">
-                <span class="absolute -left-[25px] top-[0.6em] h-2 w-2 rounded-full bg-[var(--ink)]" />
-                <span class="small muted">{fmtDate(ev.date, lang)}</span>
+              <li>
+                <span class="small">{fmtDate(ev.date, lang)}</span>
+                <div>
                 <div>
                   {ev.label}
                   {srcs.map((s, i) => (
@@ -88,6 +86,7 @@ const pos = { human: 8, mixed: 50, ai: 92 } as const;
                     ))}
                   </div>
                 )}
+                </div>
               </li>
             );
           })}

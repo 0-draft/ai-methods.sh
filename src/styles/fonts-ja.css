@@ -1,0 +1,3 @@
+/* Japanese glyph subsets. Large, so only the Japanese pages load it, without blocking render. */
+@import '@fontsource/biz-udpgothic/400.css';
+@import '@fontsource/biz-udpgothic/700.css';

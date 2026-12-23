@@ -83,7 +83,7 @@ export function layoutMap(methods: MapMethod[], roots: MapRoot[]) {
       .map((m): Placed => {
         const score = driverScore(m.data);
         const label = m.data.name;
-        const w = textWidth(label, 15) + 40;
+        const w = textWidth(label, 15) + 26;
         return {
           id: m.id,
           label,
@@ -169,24 +169,24 @@ export function renderMap(methods: MapMethod[], roots: MapRoot[], opts: MapOptio
 
   if (opts.standalone) {
     out.push(`<style>
-      .aim-map{--ink:#1b1f27;--muted:#5d6472;--line:#d3d8e0;--paper:#f5f7fa;--human:#2e4fd6;--ai:#b8236f;--compete:#a4361b}
-      @media (prefers-color-scheme: dark){.aim-map{--ink:#e6e9ef;--muted:#9aa3b2;--line:#353c48;--paper:#141820;--human:#7d97ff;--ai:#f06aae;--compete:#f08a6b}}
+      .aim-map{--ink:#18202e;--muted:#4d605a;--line:#9cc3b6;--form:#1d6652;--paper:#ffffff;--human:#c5301b;--ai:#18202e}
+      @media (prefers-color-scheme: dark){.aim-map{--ink:#e9f0ec;--muted:#a6bab2;--line:#41685b;--form:#86c9b3;--paper:#13231e;--human:#ff7a62;--ai:#e9f0ec}}
     </style>`);
     out.push(`<rect width="${W}" height="${height}" fill="var(--paper)"/>`);
   }
 
   out.push(`<defs>
     <marker id="aim-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
-    <linearGradient id="aim-axis" x1="0" x2="1"><stop offset="0" stop-color="var(--human)"/><stop offset="1" stop-color="var(--ai)"/></linearGradient>
+    <marker id="aim-tee" viewBox="0 0 4 10" refX="2" refY="5" markerWidth="4" markerHeight="8" orient="auto"><path d="M2,0 V10" stroke="var(--ink)" stroke-width="2"/></marker>
   </defs>`);
 
   // axis
   const axisY = 34;
   out.push(
     `<g class="aim-axis">`,
-    `<rect x="${X0 - 40}" y="${axisY - 3}" width="${X1 - X0 + 40}" height="6" rx="3" fill="url(#aim-axis)"/>`,
-    `<text x="${X0 - 40}" y="${axisY - 12}" font-size="13" fill="var(--human)" font-weight="600">${t.ui.humanDrives}</text>`,
-    `<text x="${X1}" y="${axisY - 12}" font-size="13" fill="var(--ai)" font-weight="600" text-anchor="end">${t.ui.aiDrives}</text>`,
+    `<path d="M${X0 - 40},${axisY} H${X1} ${Array.from({ length: 11 }, (_, i) => `M${X0 - 40 + ((X1 - X0 + 40) * i) / 10},${axisY} v-7`).join(' ')}" stroke="var(--form)" stroke-width="1.5" fill="none"/>`,
+    `<text x="${X0 - 40}" y="${axisY - 13}" font-size="13" fill="var(--human)" font-weight="600">${t.ui.humanDrives}</text>`,
+    `<text x="${X1}" y="${axisY - 13}" font-size="13" fill="var(--ai)" font-weight="600" text-anchor="end">${t.ui.aiDrives}</text>`,
     `</g>`,
   );
 
@@ -239,7 +239,7 @@ export function renderMap(methods: MapMethod[], roots: MapRoot[], opts: MapOptio
         rel.type === 'includes'
           ? `stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)"`
           : rel.type === 'competes'
-            ? `stroke="var(--compete)" stroke-width="1.6" stroke-dasharray="6 5"`
+            ? `stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="5 4" marker-start="url(#aim-tee)" marker-end="url(#aim-tee)"`
             : rel.type === 'complements'
               ? `stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"`
               : `stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="7 4" marker-end="url(#aim-arrow)"`;
@@ -255,17 +255,13 @@ export function renderMap(methods: MapMethod[], roots: MapRoot[], opts: MapOptio
   for (const p of placed) {
     const x = p.x - p.w / 2;
     const y = p.y - p.h / 2;
-    const pct = p.score === null ? 50 : Math.round(p.score * 100);
-    const stroke = p.root ? 'var(--muted)' : `color-mix(in oklab, var(--human), var(--ai) ${pct}%)`;
+    const stroke = p.root ? 'var(--muted)' : 'var(--ink)';
     const href = opts.base + p.href;
     out.push(
       `<a href="${esc(href)}" class="aim-node${p.root ? ' aim-node-root' : ''}" data-node="${p.id}"${p.root ? ' data-root="1"' : ''}>`,
       p.full && p.full !== p.label ? `<title>${esc(p.full)}</title>` : '',
-      `<rect x="${x}" y="${y}" width="${p.w}" height="${p.h}" rx="${p.h / 2}" fill="var(--paper)" stroke="${stroke}" stroke-width="${p.root ? 1 : 2}"${p.score === null && !p.root ? ' stroke-dasharray="4 3"' : ''}/>`,
-      p.root
-        ? ''
-        : `<circle cx="${x + 14}" cy="${p.y}" r="4" fill="${stroke}"/>`,
-      `<text x="${p.root ? p.x : p.x + 5}" y="${p.y + (p.root ? 4.5 : 5)}" font-size="${p.root ? 13 : 15}" text-anchor="middle" fill="var(--ink)" font-weight="${p.root ? 400 : 600}">${esc(p.label)}</text>`,
+      `<rect x="${x}" y="${y}" width="${p.w}" height="${p.h}" fill="var(--paper)" stroke="${stroke}" stroke-width="${p.root ? 1 : 1.5}"${p.score === null && !p.root ? ' stroke-dasharray="4 3"' : ''}/>`,
+      `<text x="${p.x}" y="${p.y + (p.root ? 4.5 : 5)}" font-size="${p.root ? 13 : 15}" text-anchor="middle" fill="var(--ink)" font-weight="${p.root ? 400 : 600}">${esc(p.label)}</text>`,
       `</a>`,
     );
   }
@@ -286,10 +282,10 @@ export function renderMap(methods: MapMethod[], roots: MapRoot[], opts: MapOptio
     `<g font-size="12" fill="var(--muted)" class="aim-legend">`,
     item(`<line x1="0" x2="34" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)"/>`, lg[0]),
     item(`<line x1="0" x2="34" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="7 4" marker-end="url(#aim-arrow)"/>`, lg[1]),
-    item(`<line x1="0" x2="34" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--compete)" stroke-width="1.6" stroke-dasharray="6 5"/>`, lg[2]),
+    item(`<line x1="0" x2="34" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="5 4" marker-start="url(#aim-tee)" marker-end="url(#aim-tee)"/>`, lg[2]),
     item(`<line x1="0" x2="34" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/>`, lg[3]),
     item(`<line x1="0" x2="34" y1="${ly - 4}" y2="${ly - 4}" stroke="var(--line)" stroke-width="1.2"/>`, lg[4]),
-    item(`<rect x="2" y="${ly - 12}" width="30" height="14" rx="7" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/>`, lg[5]),
+    item(`<rect x="2" y="${ly - 12}" width="30" height="14" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/>`, lg[5]),
     `</g>`,
   );
 
