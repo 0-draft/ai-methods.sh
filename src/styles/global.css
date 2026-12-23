@@ -6,32 +6,32 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  The site is drawn as an approval sheet (決裁書), because its question is who
-  signs off where. Form green prints the rules and labels, blue-black ink fills
-  in the values, and vermilion is kept for one thing: a human's approval.
+  The site is drawn as a photocopied approval sheet (決裁書), because its
+  question is who signs off where. Everything is black on white. Vermilion is
+  the only colour, and it means one thing: a human approved here.
 */
 :root {
   --paper: #ffffff;
-  --paper-2: #e7f1ec;
-  --ink: #18202e;
-  --muted: #4d605a;
-  --form: #1d6652;
-  --line: #9cc3b6;
+  --paper-2: #f0f0f0;
+  --ink: #000000;
+  --muted: #555555;
+  --rule: #000000;
+  --line: #a6a6a6;
   --human: #c5301b;
-  --ai: #18202e;
-  --focus: #1d6652;
+  --ai: #000000;
+  --focus: #000000;
   color-scheme: light;
 }
 .dark {
-  --paper: #13231e;
-  --paper-2: #1d332c;
-  --ink: #e9f0ec;
-  --muted: #a6bab2;
-  --form: #86c9b3;
-  --line: #41685b;
+  --paper: #242424;
+  --paper-2: #333333;
+  --ink: #f2f2f2;
+  --muted: #b8b8b8;
+  --rule: #d0d0d0;
+  --line: #666666;
   --human: #ff7a62;
-  --ai: #e9f0ec;
-  --focus: #86c9b3;
+  --ai: #f2f2f2;
+  --focus: #f2f2f2;
   color-scheme: dark;
 }
 
@@ -156,7 +156,7 @@ table.data {
   border-collapse: collapse;
   width: 100%;
   font-size: 0.94rem;
-  border: 2px solid var(--form);
+  border: 2px solid var(--rule);
 }
 .prose th,
 .prose td,
@@ -171,7 +171,7 @@ table.data td {
 .prose th,
 table.data th {
   font-weight: 400;
-  color: var(--form);
+  color: var(--rule);
   background: var(--paper-2);
 }
 .prose blockquote {
@@ -187,7 +187,7 @@ table.data th {
   }
   table.data.stack tr {
     display: block;
-    border-bottom: 2px solid var(--form);
+    border-bottom: 2px solid var(--rule);
   }
   table.data.stack tr:last-child {
     border-bottom: 0;
@@ -206,9 +206,9 @@ table.data th {
   position: relative;
   height: 9px;
   margin-top: 13px;
-  border-bottom: 2px solid var(--form);
-  border-right: 1px solid var(--form);
-  background: linear-gradient(90deg, var(--form) 1px, transparent 1px) 0 0 / 10% 100%;
+  border-bottom: 2px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  background: linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 10% 100%;
 }
 .driver[data-unknown] {
   background: none;
@@ -264,8 +264,8 @@ table.data th {
   display: inline-flex;
   align-items: center;
   padding: 0.25rem 0.7rem;
-  border: 1px solid var(--form);
-  color: var(--form);
+  border: 1px solid var(--rule);
+  color: var(--rule);
   background: var(--paper);
   font-size: 0.875rem;
   cursor: pointer;
@@ -289,7 +289,7 @@ table.data th {
   border-bottom: 1px solid var(--line);
 }
 .ledger > li > :first-child {
-  color: var(--form);
+  color: var(--rule);
 }
 @media (max-width: 640px) {
   .ledger > li {
@@ -375,16 +375,16 @@ table.data th {
 
 /* ---------- approval sheet: method x phase ---------- */
 .gm-scroll { overflow-x: auto; }
-.gm-table { border-collapse: collapse; width: 100%; min-width: 900px; table-layout: fixed; border: 2px solid var(--form); }
+.gm-table { border-collapse: collapse; width: 100%; min-width: 900px; table-layout: fixed; border: 2px solid var(--rule); }
 .gm-table th, .gm-table td { border: 1px solid var(--line); }
 .gm-c-name { width: 12.5rem; }
 .gm-c-ring { width: 6.5rem; }
 .gm-c-adopt { width: 5.5rem; }
-.gm-table thead th { background: var(--paper-2); color: var(--form); font-weight: 400; font-size: 0.74rem; padding: 0.45rem 0.1rem; text-align: center; border-bottom: 2px solid var(--form); }
+.gm-table thead th { background: var(--paper-2); color: var(--rule); font-weight: 400; font-size: 0.74rem; padding: 0.45rem 0.1rem; text-align: center; border-bottom: 2px solid var(--rule); }
 .gm-table tbody th { text-align: left; font-weight: 700; padding: 0 0.8rem; background: var(--paper); }
 .gm-table tbody th a { text-decoration: none; }
 .gm-table tbody th a:hover { text-decoration: underline; }
-.gm-first-concept > * { border-top: 2px solid var(--form) !important; }
+.gm-first-concept > * { border-top: 2px solid var(--rule) !important; }
 td.gm-cell { height: 3.1rem; }
 .gm-cell { text-align: center; vertical-align: middle; }
 /* a slash voids a box that does not apply; an empty box means nobody signs */
@@ -397,8 +397,8 @@ td.gm-cell { height: 3.1rem; }
 .gm-legend li { display: inline-flex; align-items: center; gap: 0.5rem; }
 .gm-legend .seal { width: 1.45rem; height: 1.45rem; font-size: 0.72rem; }
 .gm-box { display: inline-block; width: 1.9rem; height: 1.45rem; border: 1px solid var(--line); }
-.gm-mini-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 20rem; border: 1px solid var(--form); }
-.gm-mini-row > span { display: flex; flex-direction: column; align-items: center; border-left: 1px solid var(--line); font-size: 0.72rem; color: var(--form); }
+.gm-mini-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 20rem; border: 1px solid var(--rule); }
+.gm-mini-row > span { display: flex; flex-direction: column; align-items: center; border-left: 1px solid var(--line); font-size: 0.72rem; color: var(--rule); }
 .gm-mini-row > span:first-child { border-left: 0; }
 .gm-mini-row .gm-cell { display: flex; align-items: center; justify-content: center; width: 100%; height: 1.9rem; border-top: 1px solid var(--line); }
 .gm-mini-row .seal { width: 1.15rem; height: 1.15rem; font-size: 0.6rem; border-width: 1.5px; }

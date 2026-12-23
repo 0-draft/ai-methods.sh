@@ -169,8 +169,8 @@ export function renderMap(methods: MapMethod[], roots: MapRoot[], opts: MapOptio
 
   if (opts.standalone) {
     out.push(`<style>
-      .aim-map{--ink:#18202e;--muted:#4d605a;--line:#9cc3b6;--form:#1d6652;--paper:#ffffff;--human:#c5301b;--ai:#18202e}
-      @media (prefers-color-scheme: dark){.aim-map{--ink:#e9f0ec;--muted:#a6bab2;--line:#41685b;--form:#86c9b3;--paper:#13231e;--human:#ff7a62;--ai:#e9f0ec}}
+      .aim-map{--ink:#000000;--muted:#555555;--line:#a6a6a6;--rule:#000000;--paper:#ffffff}
+      @media (prefers-color-scheme: dark){.aim-map{--ink:#f2f2f2;--muted:#b8b8b8;--line:#666666;--rule:#d0d0d0;--paper:#242424}}
     </style>`);
     out.push(`<rect width="${W}" height="${height}" fill="var(--paper)"/>`);
   }
@@ -184,9 +184,9 @@ export function renderMap(methods: MapMethod[], roots: MapRoot[], opts: MapOptio
   const axisY = 34;
   out.push(
     `<g class="aim-axis">`,
-    `<path d="M${X0 - 40},${axisY} H${X1} ${Array.from({ length: 11 }, (_, i) => `M${X0 - 40 + ((X1 - X0 + 40) * i) / 10},${axisY} v-7`).join(' ')}" stroke="var(--form)" stroke-width="1.5" fill="none"/>`,
-    `<text x="${X0 - 40}" y="${axisY - 13}" font-size="13" fill="var(--human)" font-weight="600">${t.ui.humanDrives}</text>`,
-    `<text x="${X1}" y="${axisY - 13}" font-size="13" fill="var(--ai)" font-weight="600" text-anchor="end">${t.ui.aiDrives}</text>`,
+    `<path d="M${X0 - 40},${axisY} H${X1} ${Array.from({ length: 11 }, (_, i) => `M${X0 - 40 + ((X1 - X0 + 40) * i) / 10},${axisY} v-7`).join(' ')}" stroke="var(--rule)" stroke-width="1.5" fill="none"/>`,
+    `<text x="${X0 - 40}" y="${axisY - 13}" font-size="13" fill="var(--ink)" font-weight="600">${t.ui.humanDrives}</text>`,
+    `<text x="${X1}" y="${axisY - 13}" font-size="13" fill="var(--ink)" font-weight="600" text-anchor="end">${t.ui.aiDrives}</text>`,
     `</g>`,
   );
 

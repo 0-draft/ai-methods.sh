@@ -27,11 +27,11 @@ const rendered = await Promise.all(roots.map(async (r) => ({ r, Content: (await 
   </p>
 
   <nav class="mt-6" aria-label={t.ui.nav.roots}>
-    <ol class="gap-x-10 border-y-2 border-[var(--form)] py-4 sm:columns-2 lg:columns-3">
+    <ol class="gap-x-10 border-y-2 border-[var(--rule)] py-4 sm:columns-2 lg:columns-3">
       {
         roots.map((r) => (
           <li class="flex gap-3 break-inside-avoid py-0.5">
-            <span class="w-12 flex-none text-[var(--form)]">{r.data.firstSeen.value === 'unknown' ? '?' : String(r.data.firstSeen.value).slice(0, 4)}</span>
+            <span class="w-12 flex-none text-[var(--rule)]">{r.data.firstSeen.value === 'unknown' ? '?' : String(r.data.firstSeen.value).slice(0, 4)}</span>
             <a href={`#${r.id}`}>{r.data.name}</a>
           </li>
         ))

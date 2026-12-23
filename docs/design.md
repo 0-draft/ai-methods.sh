@@ -14,7 +14,7 @@ The site asks who signs off where, so it is drawn as a Japanese approval sheet (
 
 ## Rules
 
-- Form green is for rules, labels and table headers. Blue-black ink is for values. Vermilion is only for human approval.
+- Black on white, with grey for inner rules, header fills and secondary text. Vermilion is the only colour and means a human approved. The logo repeats the two marks; nothing else is coloured.
 - The typeface is BIZ UDPGothic, a face made for Japanese business documents. Code uses BIZ UDGothic. Japanese glyphs load only on Japanese pages.
 - A mark must read without colour: shape and letter come first.
 - Comparable things go in a table. Dated things go in a `ledger` list.
@@ -22,6 +22,7 @@ The site asks who signs off where, so it is drawn as a Japanese approval sheet (
 
 ## Do not add
 
+- A second accent colour, or vermilion on anything that is not a human approval.
 - Gradients as decoration, shadows, glass, pills, rounded cards or card grids.
 - Small labels above headings, uppercase labels, monospace labels, arrows after link text.
 - Colour for rings. The word is enough.
