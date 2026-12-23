@@ -9,4 +9,4 @@ confusedWith:
     difference: "Ostroff らの 2004 年の用語は TDD と Design by Contract の組み合わせで、LLM とは関係がない。"
 ---
 
-Böckeler は、仕様がどれだけ長く生きるか、正本かどうかによって、spec-first・spec-anchored・spec-as-source の 3 段階に分けている。
+Böckeler は、仕様がどの程度長く維持されるか、正本かどうかによって、spec-first・spec-anchored・spec-as-source の 3 段階に分けている。

@@ -16,13 +16,13 @@ driving:
 artifacts:
   note: issue、PR、セッションログと監査ログ、指示ファイル。この概念に固有の成果物はない
 lifecycle:
-  note: 定義上は全段階を扱う。ただし実際のツールで示されているのは実装・テスト・レビュー・運用が中心で、要件と設計は薄い
+  note: 定義上は全段階を扱う。ただし実際のツールで示されているのは実装・テスト・レビュー・運用が中心で、要件と設計の扱いは少ない
 teamScale:
   note: 組織の運営モデルとして語られることが多い。ツール自体は 1 人でも使える
 autonomy:
-  note: 非同期で PR を丸ごと作らせ、マージで人間が判断する。3〜4 の幅
+  note: 非同期で PR 全体を作成させ、マージで人間が判断する。3〜4 の幅
 verification:
-  note: エージェント自身が CI・テスト・linter を回し、人間が PR をレビューする。ブランチ保護と監査ログ
+  note: エージェント自身が CI・テスト・linter を実行し、人間が PR をレビューする。ブランチ保護と監査ログ
 origin:
   proposers: []
   org: 特定の提唱元なし (Microsoft / GitHub の Agentic DevOps が最も早い一次情報の 1 つ)
@@ -32,7 +32,7 @@ maturity:
   note: ツール (Copilot coding agent、Claude Code の GitHub Actions など) は GA 済み。概念は標準化されておらず、ベンダーごとに指す範囲が違う
 novelty:
   newElements:
-    - CI のサンドボックスで動くエージェントに、タスクを丸ごと非同期で委任する
+    - CI のサンドボックスで動くエージェントに、タスク全体を非同期で委任する
     - 人間の主な仕事が、コードを書くことから意図の記述とレビューに移る
   rebundledFrom:
     - DevOps と CI/CD
@@ -40,7 +40,7 @@ novelty:
     - SRE
 relations:
   - note: Infracost の用語集は、AWS AI-DLC を agentic SDLC を実践する名前付きの方法の 1 つに挙げている
-  - note: 実装からブランチの仕上げまでをエージェントに進めさせる、具体的な道具立ての 1 つ
+  - note: 実装からブランチの仕上げまでをエージェントに進めさせる、具体的なツールの 1 つ
 roots:
   - how: Microsoft は Agentic DevOps を "the next evolution of DevOps" と呼んでいる
   - how: Thoughtworks は human-in-the-loop から human-on-the-loop への移行を論じている
@@ -51,7 +51,7 @@ tryIt:
     - 練習用のリポジトリで issue を 1 つ書く (受け入れ条件を具体的に)
     - Copilot をアサインするか、Claude の GitHub App を入れて issue に @claude とコメントする
     - エージェントが作った PR を、人間が書いた PR と同じ基準でレビューする
-    - どこで人間の判断が必要だったかを書き出す
+    - 人間の判断が必要だった箇所を記録する
 events:
   - label: Microsoft / GitHub が Agentic DevOps を発表。Copilot coding agent をパブリックプレビューで公開
   - label: Copilot coding agent が GA
@@ -62,24 +62,24 @@ adoption:
     outcome: "市場投入までの時間が「75%」、開発工数が「85%」減ったとするが、比較の基準や測り方は示していない。"
 ---
 
-## 一言でいうと
+## 概要
 
 開発ライフサイクルの各段階をエージェントが受け持ち、人間は意図を書いて結果を監督する、という開発の姿をまとめて呼ぶ言葉である。決まった手順や役割、成果物があるわけではない。
 
-## 何が新しいのか／何が束ね直しか
+## 新しい点と既存の実践の再構成
 
-中身の大半は DevOps、CI/CD、PR レビュー、SRE で、その担い手がエージェントに替わったものである。Microsoft 自身も "the next evolution of DevOps" と呼んでいる。
+内容の大半は DevOps、CI/CD、PR レビュー、SRE で、その担い手がエージェントに替わったものである。Microsoft 自身も "the next evolution of DevOps" と呼んでいる。
 
-新しい点は、CI のサンドボックスで動くエージェントに issue を丸ごと渡し、PR になって返ってくるのを待つという非同期の任せ方にある。それに合わせて、人間の仕事は意図を書くこととレビューが中心になる。
+新しい点は、CI のサンドボックスで動くエージェントに issue 全体を委任し、PR の提出を待つという非同期の進め方にある。これに伴い、人間の仕事は意図を書くこととレビューが中心になる。
 
-AI-DLC はフェーズ、儀式、リポジトリを備えた具体的な手順である。Agentic SDLC のほうはライフサイクルの形を指す言葉で、手順は含まない。
+AI-DLC はフェーズ、儀式、リポジトリを備えた具体的な手順である。一方、Agentic SDLC はライフサイクルの形を指す言葉で、手順は含まない。
 
 ## 向いている場面・向いていない場面
 
-総称なので、場面で選ぶものではない。実際に取り入れるときは、どの段階をエージェントに任せるか、マージ権限とブランチ保護をどう設計するか、監査ログをどう残すかを決めることになる。
+総称なので、場面で選ぶものではない。実際に取り入れるときは、どの段階をエージェントに任せるか、マージ権限とブランチ保護をどう設計するか、監査ログをどう残すかを決める必要がある。
 
 ベンダーの記事は生産性の数字を出していることが多いが、独立した検証は少ない。
 
 ## 試し方
 
-GitHub なら、issue に Copilot をアサインすると PR が返ってくる (cloud agent の有効化が必要)。Claude Code なら `/install-github-app` で GitHub App とワークフローを入れ、issue や PR に `@claude` とコメントする。
+GitHub なら、issue に Copilot をアサインすると PR が作成される (cloud agent の有効化が必要)。Claude Code なら `/install-github-app` で GitHub App とワークフローを入れ、issue や PR に `@claude` とコメントする。

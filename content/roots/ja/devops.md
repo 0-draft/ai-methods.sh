@@ -12,8 +12,8 @@ firstSeen:
 
 ## 考え方
 
-開発と運用の壁をなくし、デプロイを小さく頻繁にする。そのための自動化 (CI/CD) と監視、それを支える文化をまとめて指す。
+開発と運用の障壁をなくし、デプロイを小さく頻繁にする。そのための自動化 (CI/CD) と監視、それを支える文化をまとめて指す。
 
-## AI 時代にどう引き継がれたか
+## AI 時代への継承
 
-Microsoft は Agentic DevOps を "the next evolution of DevOps" と呼んだ。Agentic SDLC の中身の大半は、DevOps・CI/CD・SRE の担い手をエージェントに置き換えたものである。AI-DLC v2 の Operations フェーズも同じ領域を扱う。
+Microsoft は Agentic DevOps を "the next evolution of DevOps" と呼んだ。Agentic SDLC の内容の大半は、DevOps・CI/CD・SRE の担い手をエージェントに置き換えたものである。AI-DLC v2 の Operations フェーズも同じ領域を扱う。

@@ -10,8 +10,8 @@ proposers:
 
 ## 考え方
 
-知識をすべてモデルの中に持たせておかず、必要なときに外から取ってきて文脈に入れる。
+知識をすべてモデルの中に持たせておかず、必要なときに外部から取得して文脈に加える。
 
-## AI 時代にどう引き継がれたか
+## AI 時代への継承
 
-Karpathy は context engineering の要素に RAG を挙げた。Anthropic は事前に全部入れるより、エージェントが必要なときに取りに行く (just-in-time retrieval) やり方を勧めている。コーディングエージェントがファイルを grep して読むのも同じ発想である。
+Karpathy は context engineering の要素に RAG を挙げた。Anthropic は事前にすべて入れるより、エージェントが必要なときに取得する (just-in-time retrieval) 方法を勧めている。コーディングエージェントがファイルを grep して読むのも同じ発想である。
