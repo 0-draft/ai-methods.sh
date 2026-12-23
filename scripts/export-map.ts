@@ -28,7 +28,7 @@ function table(lang: 'en' | 'ja') {
   const t = L(lang);
   const head =
     lang === 'ja'
-      ? ['手法', '種類', '推奨度', '一言でいうと', '採用報告', 'GitHub ★']
+      ? ['手法', '種類', '推奨度', '概要', '採用報告', 'GitHub ★']
       : ['Method', 'Kind', 'Ring', 'In one line', 'Adopters', 'GitHub ★'];
   const rows = [...methods]
     .sort((a, b) => rank(a.data) - rank(b.data) || a.data.name.localeCompare(b.data.name))

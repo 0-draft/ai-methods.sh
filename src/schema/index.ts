@@ -288,18 +288,18 @@ export type LogEntry = z.infer<typeof logSchema>;
 export const SECTIONS = {
   methods: {
     en: ['In one line', "What's new and what's rebundled", "Where it fits and where it doesn't", 'Try it'],
-    ja: ['一言でいうと', '何が新しいのか／何が束ね直しか', '向いている場面・向いていない場面', '試し方'],
+    ja: ['概要', '新しい点と既存の実践の再構成', '向いている場面・向いていない場面', '試し方'],
   },
   roots: {
     en: ['The idea', 'How it carried into the AI era'],
-    ja: ['考え方', 'AI 時代にどう引き継がれたか'],
+    ja: ['考え方', 'AI 時代への継承'],
   },
   history: {
     en: ['What happened', 'Who was driving'],
-    ja: ['何が起きたか', '誰が運転していたか'],
+    ja: ['経緯', '誰が運転していたか'],
   },
   log: {
     en: ['What changed', 'Why it matters', 'What it overlaps with'],
-    ja: ['何が変わったか', 'なぜ大事か', '既存の何と重なるか'],
+    ja: ['何が変わったか', '変更の意義', '既存の何と重なるか'],
   },
 } as const;

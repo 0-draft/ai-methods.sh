@@ -3,7 +3,7 @@ name: モブプログラミング
 aka:
   - Mob Programming
   - Ensemble Programming
-summary: チーム全員が同じものを、同じ時間に、同じ場所で、1 台のコンピュータで作るやり方。
+summary: チーム全員が同じものを、同じ時間に、同じ場所で、1 台のコンピュータで作る方法。
 proposers:
   - Woody Zuill
 firstSeen:
@@ -12,8 +12,8 @@ firstSeen:
 
 ## 考え方
 
-ペアプログラミングをチーム全員に広げたやり方である。キーボードを持つ人 (driver) が交代し、残りが考えて指示する。
+ペアプログラミングをチーム全員に広げた方法である。キーボードを持つ人 (driver) が交代し、残りが考えて指示する。
 
-## AI 時代にどう引き継がれたか
+## AI 時代への継承
 
-AI-DLC は Mob Elaboration / Mob Construction として、1 つの部屋と 1 つの画面でチームが AI の提案を詰める儀式を定義した。v2 では "mob" が複数エージェントの並列生成を指すように変わっている。
+AI-DLC は Mob Elaboration / Mob Construction として、1 つの部屋と 1 つの画面でチームが AI の提案を具体化する儀式を定義した。v2 では "mob" が複数エージェントの並列生成を指すように変わっている。

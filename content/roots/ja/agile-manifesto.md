@@ -16,6 +16,6 @@ firstSeen:
 
 "X over Y" の形で 4 つの価値を並べ、軽量な開発手法に共通する考え方を宣言した。
 
-## AI 時代にどう引き継がれたか
+## AI 時代への継承
 
 BMAD は名前に Agile を含む。ai-driven-development.org の AIDD マニフェストは "Method over Model" のように、同じ "X over Y" の形式と原則のリストを借りている。
