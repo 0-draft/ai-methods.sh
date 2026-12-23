@@ -72,6 +72,7 @@ export function repoSummary(repos: string[]) {
     release: main.s.latestRelease,
     archived: main.s.archived,
     delta30: starDelta(main.s.snapshots, 30),
+    deltaSince: deltaSince(main.s.snapshots, 30),
   };
 }
 
@@ -83,6 +84,21 @@ export function starDelta(snaps: { date: string; stars: number }[], days: number
   const ref = [...snaps].reverse().find((s) => s.date <= cutoff) ?? snaps[0];
   if (ref === last) return null;
   return last.stars - ref.stars;
+}
+
+/** first date the star delta is measured from, as M/D */
+export function deltaSince(snaps: { date: string; stars: number }[], days: number): string | null {
+  if (snaps.length < 2) return null;
+  const last = snaps[snaps.length - 1];
+  const cutoff = new Date(new Date(last.date).getTime() - days * 864e5).toISOString().slice(0, 10);
+  const ref = [...snaps].reverse().find((s) => s.date <= cutoff) ?? snaps[0];
+  return `${Number(ref.date.slice(5, 7))}/${Number(ref.date.slice(8, 10))}`;
+}
+
+export function agoText(iso: string, ja: boolean) {
+  const n = daysSince(iso);
+  if (n === 0) return ja ? '当日' : 'same day';
+  return ja ? `${n} 日前` : `${n} day${n === 1 ? '' : 's'} ago`;
 }
 
 /** days since an ISO timestamp, relative to the last sync (keeps builds reproducible) */

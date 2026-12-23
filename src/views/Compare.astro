@@ -53,7 +53,7 @@ const data = methods.map((m) => {
     [
       'gates',
       t.axes.gates[0],
-      d.driving.gates.map((g) => `${g.phase}:${g.approver}`).join(','),
+      d.driving.gates.map((g) => `${g.phase}:${g.approver}:${g.what}`).join(','),
       strip(d) +
       (d.driving.gates.length
         ? `<ul class="space-y-1 small mt-3">${d.driving.gates.map((g) => `<li><span class="muted">${t.phase[g.phase]}</span> ${t.driver[g.approver]}: ${esc(g.what)}</li>`).join('')}</ul>`
@@ -69,7 +69,7 @@ const data = methods.map((m) => {
       t.axes.origin[0],
       String(d.origin.firstSeen.value),
       esc([d.origin.proposers.join(sep), d.origin.org].filter(Boolean).join(' / ')) +
-        `<div class="small muted">${d.origin.firstSeen.value === 'unknown' ? t.ui.unknown : fmtDate(String(d.origin.firstSeen.value), lang)}</div>`,
+        `<div class="small muted">${t.ui.firstSeen}: ${d.origin.firstSeen.value === 'unknown' ? t.ui.unknown : fmtDate(String(d.origin.firstSeen.value), lang)}</div>`,
     ],
     ['stars', t.ui.stars, String(repo?.stars ?? ''), repo ? `${fmtNum(repo.stars, lang)} <span class="muted small">${esc(repo.repo)}</span>` : '<span class="muted">-</span>'],
     [
@@ -78,7 +78,7 @@ const data = methods.map((m) => {
       String(d.adoption.length),
       d.adoption.length
         ? `${d.adoption.length}<div class="small muted">${esc(d.adoption.map((a) => a.org).join(sep))}</div>`
-        : `<span class="muted">${ja ? 'まだ確認できていない' : 'None found yet'}</span>`,
+        : `<span class="muted">${ja ? '確認できた報告なし' : 'None found yet'}</span>`,
     ],
     ['try', t.ui.tryIt, d.tryIt.install[0]?.cmd ?? '', d.tryIt.install[0] ? `<code class="font-mono text-[0.85em] break-all">${esc(d.tryIt.install[0].cmd)}</code>` : ''],
   ];
@@ -90,6 +90,7 @@ const data = methods.map((m) => {
   <h1>{t.ui.nav.compare}</h1>
   <p class="measure mt-3">{t.ui.compareHint}</p>
 
+  <p id="limit" class="small muted mt-2" aria-live="polite" data-tpl={ja ? '一度に比較できるのは {max} 件まで。別の手法を選ぶと、最後に選んだ手法と入れ替わる。' : 'Up to {max} at a time. Picking another replaces the last one.'}></p>
   <form id="pick" class="mt-6 flex flex-wrap items-center gap-2" aria-label={t.ui.compareAdd}>
     {
       data.map((m) => (
@@ -98,27 +99,83 @@ const data = methods.map((m) => {
         </button>
       ))
     }
-    <label class="ml-4 flex items-center gap-2 text-[0.9rem]"><input type="checkbox" id="diff" checked />{t.ui.compareDiff}</label>
+    <label class="ml-4 flex items-center gap-2 text-[0.9rem]"><input type="checkbox" id="diff" />{t.ui.compareDiff}</label>
   </form>
 
   <noscript><p class="mt-6 muted">{t.ui.noJs}</p></noscript>
-  <div class="mt-8 overflow-x-auto">
-    <table class="data min-w-[900px] table-fixed" id="cmp"></table>
-  </div>
+  <table class="data mt-6 table-fixed" id="cmp" role="table"></table>
   <script is:inline type="application/json" id="cmp-data" set:html={JSON.stringify(data)} />
 </Base>
 
 <style is:global>
+  /* collapsed borders do not travel with a sticky header, so rows would show through above it */
+  #cmp {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  #cmp th,
+  #cmp td {
+    border-width: 0 1px 1px 0;
+  }
+  #cmp code {
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+  #cmp thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    box-shadow: 0 2px 0 var(--rule);
+  }
+  #cmp thead a {
+    font-weight: 700;
+  }
+  #cmp td {
+    overflow-wrap: anywhere;
+  }
   #cmp tr.differs th {
     font-weight: 700;
-    color: var(--ink);
   }
   #cmp tr.same th,
   #cmp tr.same td {
     color: var(--muted);
   }
-  #cmp th[scope='row'] {
+  #cmp th[scope='row'],
+  #cmp thead th:first-child {
     width: 11rem;
+  }
+  /* phone: the axis name sits above its values, so two methods fit without sideways scrolling */
+  @media (max-width: 767px) {
+    #cmp,
+    #cmp thead,
+    #cmp tbody {
+      display: block;
+    }
+    #cmp thead {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    #cmp tr {
+      display: grid;
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    }
+    #cmp thead th {
+      position: static;
+      width: auto;
+    }
+    #cmp thead th:first-child,
+    #cmp .gm-mini-row {
+      display: none;
+    }
+    #cmp td ul {
+      margin-top: 0;
+    }
+    #cmp th[scope='row'] {
+      grid-column: 1 / -1;
+      width: auto;
+      padding-block: 0.25rem;
+    }
   }
 </style>
 
@@ -128,43 +185,53 @@ const data = methods.map((m) => {
   const pick = document.getElementById('pick')!;
   const table = document.getElementById('cmp')!;
   const diff = document.getElementById('diff') as HTMLInputElement;
-  const MAX = 3;
+  const limit = document.getElementById('limit')!;
+  const narrow = matchMedia('(max-width: 767px)');
+  const max = () => (narrow.matches ? 2 : 3);
 
-  const chosen = () => [...pick.querySelectorAll<HTMLButtonElement>('button[aria-pressed="true"]')].map((b) => b.dataset.id!);
+  let order: string[] = []; // selection order, so columns follow it and the last pick is the one replaced
+  const mark = () => pick.querySelectorAll<HTMLButtonElement>('button[data-id]').forEach((b) => b.setAttribute('aria-pressed', String(order.includes(b.dataset.id!))));
 
   function draw() {
-    const ids = chosen();
+    const ids = order;
+    mark();
     const ms = ids.map((id) => data.find((d) => d.id === id)!).filter(Boolean);
-    pick.querySelectorAll<HTMLButtonElement>('button[data-id]').forEach((b) => {
-      b.disabled = ms.length >= MAX && b.getAttribute('aria-pressed') !== 'true';
-    });
+    limit.textContent = ms.length >= max() ? limit.dataset.tpl!.replace('{max}', String(max())) : '';
+    table.style.setProperty('--n', String(ms.length));
     const q = ids.length ? `?m=${ids.join(',')}` : location.pathname;
     history.replaceState(null, '', q);
     if (!ms.length) {
       table.innerHTML = '';
       return;
     }
-    const head = `<thead><tr><th></th>${ms.map((m) => `<th scope="col"><a href="${m.href}" class="text-[1.05rem] text-[var(--ink)]">${m.name}</a></th>`).join('')}</tr></thead>`;
+    const head = `<thead role="rowgroup"><tr role="row"><th role="cell"></th>${ms.map((m) => `<th scope="col" role="columnheader"><a href="${m.href}">${m.name}</a></th>`).join('')}</tr></thead>`;
     const body = ms[0].rows
       .map((_, i) => {
         const vals = ms.map((m) => m.rows[i]);
         const differs = ms.length > 1 && new Set(vals.map((v) => v[2])).size > 1 && vals[0][2] !== '';
         const same = ms.length > 1 && vals[0][2] !== '' && !differs;
-        return `<tr class="${diff.checked ? (differs ? 'differs' : same ? 'same' : '') : ''}"><th scope="row">${vals[0][1]}</th>${vals.map((v) => `<td>${v[3]}</td>`).join('')}</tr>`;
+        if (diff.checked && same) return '';
+        return `<tr role="row" class="${differs ? 'differs' : same ? 'same' : ''}"><th scope="row" role="rowheader">${vals[0][1]}</th>${vals.map((v) => `<td role="cell">${v[3]}</td>`).join('')}</tr>`;
       })
       .join('');
-    table.innerHTML = head + `<tbody>${body}</tbody>`;
+    table.innerHTML = head + `<tbody role="rowgroup">${body}</tbody>`;
   }
 
   pick.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-id]');
-    if (!b || b.disabled) return;
-    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+    if (!b) return;
+    const id = b.dataset.id!;
+    order = order.includes(id) ? order.filter((x) => x !== id) : [...order.slice(0, max() - 1), id];
     draw();
   });
   diff.addEventListener('change', draw);
 
+  narrow.addEventListener('change', () => {
+    order = order.slice(0, max());
+    draw();
+  });
+
   const initial = (new URLSearchParams(location.search).get('m') ?? 'spec-driven-development,ai-dlc,superpowers').split(',');
-  initial.slice(0, MAX).forEach((id) => pick.querySelector(`button[data-id="${id}"]`)?.setAttribute('aria-pressed', 'true'));
+  order = [...new Set(initial)].filter((id) => data.some((d) => d.id === id)).slice(0, max());
   draw();
 </script>

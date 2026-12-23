@@ -20,8 +20,8 @@ const axisKeys = ['initiation', 'decision', 'gates', 'artifacts', 'lifecycle', '
     {
       ja ? (
         <>
-          <p>AI Methods は、AI 駆動開発まわりの手法を同じ物差しで比べるための知識ベース。リンク集でも用語集でもなく、中心にあるのは「誰が運転しているのか」という問いだ。作業を始めるのは誰か、決めるのは誰か、承認のゲートはどこにあるか、何がリポジトリに残るか。</p>
-          <p>中身はすべて GitHub リポジトリの Markdown にある。1 つの手法が 1 つのファイルで、比較軸は frontmatter の構造化データとして持っている。このサイトはそれを描画しているだけだ。</p>
+          <p>AI Methods は、AI 駆動開発まわりの手法を同じ基準で比較するための知識ベース。リンク集でも用語集でもなく、中心にあるのは「誰が運転しているのか」という問いである。作業を始めるのは誰か、決めるのは誰か、承認のゲートはどこにあるか、何がリポジトリに残るか。</p>
+          <p>内容はすべて GitHub リポジトリの Markdown にある。1 つの手法が 1 つのファイルで、比較軸は frontmatter の構造化データとして保持している。このサイトはそれを表示する。</p>
         </>
       ) : (
         <>
@@ -61,7 +61,7 @@ const axisKeys = ['initiation', 'decision', 'gates', 'artifacts', 'lifecycle', '
   <p class="measure">
     {
       ja
-        ? '「誰が開始するか」「誰が決めるか」を 人間 = 0、混在 = 0.5、AI = 1 として、自律性を 0〜1 に直した値と平均したもの。未確認の値は計算に入れない。全部未確認なら位置を出さない。'
+        ? '「誰が開始するか」「誰が決めるか」を 人間 = 0、混在 = 0.5、AI = 1 として、自律性を 0〜1 に直した値と平均したもの。未確認の値は計算に入れない。すべて未確認の場合は位置を表示しない。'
         : 'The mean of "who starts the work" and "who decides" (human = 0, mixed = 0.5, AI = 1) and autonomy rescaled to 0 to 1. Unverified values are left out. If everything is unverified, no position is shown.'
     }
   </p>

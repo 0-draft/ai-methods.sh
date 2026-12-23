@@ -18,6 +18,9 @@ The site asks who signs off where, so it is drawn as a Japanese approval sheet (
 - The typeface is BIZ UDPGothic, a face made for Japanese business documents. Code uses BIZ UDGothic. Japanese glyphs load only on Japanese pages.
 - A mark must read without colour: shape and letter come first.
 - Comparable things go in a table. Dated things go in a `ledger` list.
+- A filter option shows how many methods it would return, and one that would return none is disabled. An empty result says what to do.
+- Compare takes three methods on a wide screen and two on a phone. Its header row stays visible, and picking one more replaces the last pick.
+- On a phone a wide table becomes labelled blocks; only the home matrix scrolls sideways.
 - Colours live in `src/styles/global.css`. `src/lib/map.ts` repeats them for the README image, so change both.
 
 ## Do not add

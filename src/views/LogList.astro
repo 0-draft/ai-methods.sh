@@ -20,7 +20,7 @@ const methods = new Map((await getMethods(lang)).map((m) => [m.id, m]));
   <p class="measure mt-3">
     {
       ja
-        ? '新しい動きを日付順に記録する。各エントリは「何が変わったか」「なぜ大事か」「既存の何と重なるか」の 3 つに答える。'
+        ? '新しい動きを日付順に記録する。各エントリは「何が変わったか」「変更の意義」「既存の何と重なるか」の 3 つに答える。'
         : 'New developments, newest first. Each entry answers three questions: what changed, why it matters, and what it overlaps with.'
     }
     <a href={href(lang, 'log/rss.xml')}>{t.ui.rss}</a>
