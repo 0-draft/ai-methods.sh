@@ -8,11 +8,11 @@ driving:
   initiation:
     note: 人間が目的を出し、v7 では bmad エージェント (Chief of Staff) が次の手順を提案する
   decision:
-    note: '"A build always stops at built; only you ... mark a story done."'
+    note: '"A build always stops at built; only you, or a script or agent session you explicitly direct, mark a story done."'
   gates:
     - what: PRD・エピックのストーリー分割の承認 (承認後にストーリーファイルが書かれる)
     - what: v6 では実装着手前の readiness ゲート (PASS / CONCERNS / FAIL)
-    - what: ストーリーを done にできるのは人間のみ
+    - what: ビルドは built で止まり、done にするのは人間か、人間が明示的に指示したスクリプト・エージェントのセッション
     - what: 組織で使う場合の 5 つの正式なサインオフ
 artifacts:
   note: v4 は docs/prd.md・docs/architecture.md をシャーディングして epics/・stories/ に分割していた。v7 は「チケットが仕様」で、_bmad-output/ に Program → Initiative → Epic → Story のツリーを持つ
@@ -21,9 +21,9 @@ lifecycle:
 teamScale:
   note: README は "solo builders and real teams"。複数チームの Program 単位まで定義している
 autonomy:
-  note: 既定は 3。bmad-build-auto や BMad Loop (エピック単位の無人ビルド) を使うと 4 相当になるが、done にする権限は人間にある
+  note: 既定は 3。Amelia の auto モードや BMad Loop (エピック単位の無人ビルド) を使うと 4 相当になるが、ビルドは done の手前で止まる
 verification:
-  note: コードレビューの skill、QA / TEA モジュールのゲート、複数ペルソナに議論させる party mode
+  note: コードレビューの skill (low・medium・high の 3 段階、既定は medium)、QA / TEA モジュールのゲート、複数ペルソナに議論させる party mode
 origin:
   proposers:
     - Brian Madison
@@ -62,7 +62,7 @@ tryIt:
   minimal:
     - インストール後、エージェントに `bmad setup` を依頼する
     - "`bmad` エージェントに作成したいものを伝え、提案される次の手順 (Clarify → Plan → Build and verify) に沿って進める"
-    - 小さな変更では fast lane (bmad-build) を使い、標準のフローとの差を確認する
+    - 小さな変更では fast lane (/bmad-agent-dev) を使い、標準のフローとの差を確認する
     - _bmad-output/ に残るチケットツリーとストーリーファイルを読む
 events:
   - label: BMAD-METHOD リポジトリの最初のコミット
@@ -71,6 +71,7 @@ events:
   - label: v6 初の安定版 6.0.1
   - label: v7.0.0 (Agent Skills を基盤に再構築)
   - label: Thoughtworks Radar Vol.35 が documentation sprawl の例に挙げる
+  - label: v7.3.0 (bmad-build を開発者エージェントに統合、レビューの深さを段階化)
 adoption:
   - what: "BMAD の作者が Extend に勤めており、BMAD を枠組みにした AI SDLC への転換を率いている。手作業でコードを書かない 2 週間のスプリントも行った。話し手が手法の作者である点に注意。"
     outcome: "定性的な評価のみ (「has spread across the organization」)。"
@@ -95,7 +96,7 @@ Brian Madison が始めたフレームワークで、アジャイルチームの
 | Winston | アーキテクト |
 | Amelia | 開発者 |
 
-人間は各段階の成果物を承認する。ストーリーを done にできるのも人間だけである。
+人間は各段階の成果物を承認する。ビルドは built で止まり、ストーリーを done にするのは人間か、人間が明示的に指示したスクリプトやセッションである。
 
 ## 新しい点と既存の実践の再構成
 
@@ -103,7 +104,7 @@ Brian Madison が始めたフレームワークで、アジャイルチームの
 
 新しいのは、役割ごとに LLM のペルソナを分け、PM と開発者を別人格として振る舞わせる点である。文脈の受け渡しの設計も新しく、前の段階で決めたことをストーリーファイルに集約して実装エージェントに渡す。
 
-版によって内容が大きく異なるため、参照する説明がどの版を対象としているかの確認が必要である。v4 は Web UI で計画を立てて IDE で開発する 2 段構成で、v6 は 4 フェーズだった。v7 は Clarify / Plan / Build and verify / Learn and adjust の 4 つの「活動」に再編され、順番に進むものではないと明記されている。v7 では Scrum Master と QA がコアのペルソナから外れ、テストは任意の TEA モジュールに移った。
+版によって内容が大きく異なるため、参照する説明がどの版を対象としているかの確認が必要である。v4 は Web UI で計画を立てて IDE で開発する 2 段構成で、v6 は 4 フェーズだった。v7 は Clarify / Plan / Build and verify / Learn and adjust の 4 つの「活動」に再編され、順番に進むものではないと明記されている。v7 では Scrum Master と QA がコアのペルソナから外れ、テストは任意の TEA モジュールに移った。v7.3 では `bmad-build` と `bmad-build-auto` が非推奨となり、開発者エージェントの Amelia (`/bmad-agent-dev`) に置き換わった。
 
 ## 向いている場面・向いていない場面
 

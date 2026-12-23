@@ -8,17 +8,17 @@ sources:
     url: https://github.com/bmad-code-org/BMAD-METHOD
     title: bmad-code-org/BMAD-METHOD README
     kind: primary
-    checked: 2026-12-14
+    checked: 2026-12-24
   - id: how
     url: https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/start/how-bmad-works.md
     title: How BMad works (v7)
     kind: primary
-    checked: 2026-12-14
+    checked: 2026-12-24
   - id: agents
     url: https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/agents/agents.md
     title: BMad agents (v7)
     kind: primary
-    checked: 2026-12-14
+    checked: 2026-12-24
   - id: v4-readme
     url: https://github.com/bmad-code-org/BMAD-METHOD/blob/v4.39.0/README.md
     title: BMAD-METHOD README (v4.39.0)
@@ -48,7 +48,12 @@ sources:
     url: https://github.com/bmad-code-org/BMAD-METHOD/releases
     title: BMAD-METHOD releases
     kind: primary
-    checked: 2026-12-14
+    checked: 2026-12-24
+  - id: v73
+    url: https://github.com/bmad-code-org/BMAD-METHOD/releases/tag/v7.3.0
+    title: BMAD-METHOD v7.3.0 release notes
+    kind: primary
+    checked: 2026-12-24
   - id: tw-vol35
     url: https://www.thoughtworks.com/content/dam/thoughtworks/documents/radar/2026/11/tr_technology_radar_vol_35_en.pdf
     title: "Thoughtworks Technology Radar Vol.35 (2026-11): AI-driven documentation sprawl"
@@ -82,7 +87,7 @@ driving:
   decision:
     value: human
     src: [how]
-    note: '"A build always stops at built; only you ... mark a story done."'
+    note: '"A build always stops at built; only you, or a script or agent session you explicitly direct, mark a story done."'
   gates:
     - phase: requirements
       approver: human
@@ -94,7 +99,7 @@ driving:
       src: [v6-map]
     - phase: implementation
       approver: human
-      what: Only a human can mark a story done
+      what: A build stops at "built". A human, or a script or agent session they explicitly direct, marks the story done
       src: [how]
     - phase: review
       approver: human
@@ -114,12 +119,12 @@ teamScale:
   note: The README says "solo builders and real teams". It defines units up to a multi-team Program.
 autonomy:
   value: 3
-  src: [how, repo]
-  note: 3 by default. bmad-build-auto or BMad Loop (unattended builds per epic) make it roughly a 4, but a human still marks stories done.
+  src: [how, repo, v73]
+  note: 3 by default. Amelia's auto mode or BMad Loop (unattended builds per epic) make it roughly a 4, but builds still stop short of done.
 verification:
   value: [human-review, phase-gates, ai-review, tests]
-  src: [how, v6-map]
-  note: A code review skill, gates in the QA / TEA modules, and party mode where several personas debate.
+  src: [how, v6-map, v73]
+  note: A code review skill with low, medium and high effort (medium by default), gates in the QA / TEA modules, and party mode where several personas debate.
 origin:
   proposers: [Brian Madison]
   org: BMad Code, LLC
@@ -191,7 +196,7 @@ tryIt:
   minimal:
     - After installing, ask the agent to run `bmad setup`
     - "Tell the `bmad` agent what you want to build and follow the next steps it proposes (Clarify → Plan → Build and verify)"
-    - Use the fast lane (bmad-build) for a small change to see how it differs from the heavy flow
+    - Use the fast lane (/bmad-agent-dev) for a small change to see how it differs from the heavy flow
     - Read the ticket tree and story files left in _bmad-output/
 adoption:
   - org: "Extend"
@@ -237,7 +242,10 @@ events:
   - date: 2026-11
     label: Thoughtworks Radar Vol.35 cites it as an example of documentation sprawl
     src: [tw-vol35]
-updated: 2026-12-15
+  - date: 2026-12-23
+    label: v7.3.0 (one developer agent replaces bmad-build, review effort levels)
+    src: [v73]
+updated: 2026-12-24
 ---
 
 ## In one line
@@ -254,7 +262,7 @@ A framework started by Brian Madison. Each role on an agile team is set up as an
 | Winston | Architect |
 | Amelia | Developer |
 
-A human approves the outputs of each stage. Only a human can mark a story done.
+A human approves the outputs of each stage. A build stops at "built", and the human, or a script or session they explicitly direct, marks the story done.
 
 ## What's new and what's rebundled
 
@@ -276,7 +284,7 @@ Versions differ a lot, so always check which version a description refers to.
 - **v6**: four phases
 - **v7**: four "activities", Clarify / Plan / Build and verify / Learn and adjust. The docs state they are not meant to run in sequence
 
-In v7 the Scrum Master and QA were removed from the core personas, and testing moved to the optional TEA module.
+In v7 the Scrum Master and QA were removed from the core personas, and testing moved to the optional TEA module. Since v7.3, `bmad-build` and `bmad-build-auto` are deprecated in favor of the developer agent Amelia (`/bmad-agent-dev`).
 
 ## Where it fits and where it doesn't
 
