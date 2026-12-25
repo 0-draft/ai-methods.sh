@@ -2,7 +2,7 @@
 
 Who's driving? A sourced field guide to AI-driven development methods: spec-driven development, AI-DLC, BMAD, Superpowers, context engineering and the rest, compared on the same axes.
 
-[Site](https://0-draft.github.io/ai-methods.sh/) | [Methods](https://0-draft.github.io/ai-methods.sh/methods/) | [Compare](https://0-draft.github.io/ai-methods.sh/compare/) | [Radar](https://0-draft.github.io/ai-methods.sh/radar/) | [History](https://0-draft.github.io/ai-methods.sh/history/) | [Log (RSS)](https://0-draft.github.io/ai-methods.sh/log/rss.xml) | [日本語](README.ja.md)
+[Site](https://0-draft.github.io/ai-methods.sh/) | [Methods](https://0-draft.github.io/ai-methods.sh/methods/) | [Compare](https://0-draft.github.io/ai-methods.sh/compare/) | [Radar](https://0-draft.github.io/ai-methods.sh/radar/) | [Adopt](https://0-draft.github.io/ai-methods.sh/adopt/) | [History](https://0-draft.github.io/ai-methods.sh/history/) | [Log (RSS)](https://0-draft.github.io/ai-methods.sh/log/rss.xml) | [日本語](README.ja.md)
 
 [![Map of AI-driven development methods. Horizontal position shows who drives the work, from human on the left to AI on the right. Rows group umbrella terms, methodologies, practices and toolkits. Older ideas each method builds on sit at the bottom.](docs/map.svg)](https://0-draft.github.io/ai-methods.sh/)
 
@@ -111,6 +111,7 @@ content/
   methods/    one file per method, English; ja/ holds the Japanese overlays
   roots/      older ideas the methods build on (TDD, DDD, Working Backwards ...)
   history/    eras from before AI to now
+  guides/     how to adopt a method in a team
   glossary/   terms that get confused with each other
   log/        dated catch-up entries, also published as RSS
   data/       repo-stats.json, written by scripts/sync-repos.ts

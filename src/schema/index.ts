@@ -254,6 +254,17 @@ export const eraSchema = z.object({
 
 export type Era = z.infer<typeof eraSchema>;
 
+/* ---------- guides ---------- */
+
+export const guideSchema = z.object({
+  title: z.string(),
+  summary: z.string().min(10).max(240),
+  sources: z.array(source).min(1),
+  updated: isoDate,
+});
+
+export type Guide = z.infer<typeof guideSchema>;
+
 /* ---------- glossary ---------- */
 
 export const glossarySchema = z.object({
@@ -297,6 +308,10 @@ export const SECTIONS = {
   history: {
     en: ['What happened', 'Who was driving'],
     ja: ['経緯', '誰が運転していたか'],
+  },
+  guides: {
+    en: ['What four companies did', '1. List the work', '2. Pick a method', '3. Try it on one piece of work', '4. Measure', '5. Widen it or stop'],
+    ja: ['4 社が行ったこと', '1. 仕事を洗い出す', '2. 手法を選ぶ', '3. 1 件の仕事で試す', '4. 測る', '5. 広げるか、やめる'],
   },
   log: {
     en: ['What changed', 'Why it matters', 'What it overlaps with'],

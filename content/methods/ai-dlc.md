@@ -261,7 +261,7 @@ events:
   - date: 2026-12-09
     label: v2.12.0 (5 phases, 33 stages, 14 agents)
     src: [releases, glossary]
-updated: 2026-12-15
+updated: 2026-12-26
 ---
 
 ## In one line
@@ -313,5 +313,13 @@ Note that the 2025 paper, blog posts and v0.1 line (3 phases, `aidlc-docs/`) are
 2. Run `aidlc config --harness claude` in the target repository
 3. In Claude Code, enter `/aidlc <what you want to build>`
 4. Answer the questions and approve each stage
+
+We ran steps 1 and 2 in an empty repository on 2026-12-26, with v2.12.0 on an Apple Silicon Mac:
+
+- The installer took 38 seconds. It downloads the release and its checksums.
+- `aidlc config` took under a second and added 412 files, in `.claude/`, `aidlc/`, `.gitattributes` and `.gitignore`. It asks you to commit them so that teammates get the same setup. Try it on a branch.
+- `aidlc doctor` reported no problems and 4 warnings. One says the hooks have not run yet, which is expected before the first chat.
+
+We have not run steps 3 and 4, so we cannot say how long a first Intent takes.
 
 The old v0.1.5 rules file version can be tried by copying `core-workflow.md` as `CLAUDE.md`. The steps are in the v0.1.5 README.

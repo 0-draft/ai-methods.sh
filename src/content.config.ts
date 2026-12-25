@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { eraSchema, glossarySchema, logSchema, methodSchema, rootSchema } from './schema';
+import { eraSchema, glossarySchema, guideSchema, logSchema, methodSchema, rootSchema } from './schema';
 
 // Content lives at the repo root (content/), not under src/:
 // the Markdown is the product, the site only renders it.
@@ -16,11 +16,13 @@ export const collections = {
   methods: defineCollection({ loader: en('methods'), schema: methodSchema }),
   roots: defineCollection({ loader: en('roots'), schema: rootSchema }),
   history: defineCollection({ loader: en('history'), schema: eraSchema }),
+  guides: defineCollection({ loader: en('guides'), schema: guideSchema }),
   glossary: defineCollection({ loader: en('glossary'), schema: glossarySchema }),
   log: defineCollection({ loader: en('log'), schema: logSchema }),
   methodsJa: defineCollection({ loader: ja('methods'), schema: overlay }),
   rootsJa: defineCollection({ loader: ja('roots'), schema: overlay }),
   historyJa: defineCollection({ loader: ja('history'), schema: overlay }),
+  guidesJa: defineCollection({ loader: ja('guides'), schema: overlay }),
   glossaryJa: defineCollection({ loader: ja('glossary'), schema: overlay }),
   logJa: defineCollection({ loader: ja('log'), schema: overlay }),
 };

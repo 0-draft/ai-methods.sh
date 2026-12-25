@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { z } from 'astro/zod';
-import { eraSchema, glossarySchema, logSchema, methodSchema, rootSchema, SECTIONS, UNKNOWN } from '../src/schema';
+import { eraSchema, glossarySchema, guideSchema, logSchema, methodSchema, rootSchema, SECTIONS, UNKNOWN } from '../src/schema';
 import { applyOverlay, checkOverlay } from '../src/schema/i18n';
 import { parse as parseYaml } from 'yaml';
 import { CONTENT, ROOT, readCollection, type RawEntry } from './lib/load';
@@ -118,6 +118,7 @@ function load<S extends z.ZodTypeAny>(col: Col, schema: S) {
 const methods = load('methods', methodSchema);
 const roots = load('roots', rootSchema);
 const eras = load('history', eraSchema);
+const guides = load('guides', guideSchema);
 const glossary = load('glossary', glossarySchema);
 const logs = load('log', logSchema);
 
@@ -169,6 +170,10 @@ for (const { file, data: d } of eras) {
     if (dateKey(d.events[i].date) < dateKey(d.events[i - 1].date)) err(file, `events must be in date order ("${d.events[i].label}")`);
 }
 
+/* ---------- guides ---------- */
+
+for (const { file, data } of guides) checkSources(file, data, false);
+
 /* ---------- glossary ---------- */
 
 for (const { file, data } of glossary) {
@@ -199,6 +204,7 @@ const TEMPLATES: [string, z.ZodTypeAny, keyof typeof SECTIONS | null][] = [
   ['method', methodSchema, 'methods'],
   ['root', rootSchema, 'roots'],
   ['era', eraSchema, 'history'],
+  ['guide', guideSchema, 'guides'],
   ['glossary', glossarySchema, null],
   ['log', logSchema, 'log'],
 ];
@@ -226,7 +232,7 @@ for (const [name, schema, col] of TEMPLATES) {
 
 /* ---------- stray files ---------- */
 
-for (const col of ['methods', 'roots', 'history', 'glossary', 'log']) {
+for (const col of ['methods', 'roots', 'history', 'guides', 'glossary', 'log']) {
   const dir = join(CONTENT, col);
   if (!existsSync(dir)) continue;
   for (const f of readdirSync(dir)) if (f !== 'ja' && !f.endsWith('.md')) err(`content/${col}/${f}`, 'unexpected file');
@@ -237,5 +243,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `✓ content valid: ${methods.length} methods, ${roots.length} roots, ${eras.length} eras, ${glossary.length} glossary, ${logs.length} log (en + ja)`,
+  `✓ content valid: ${methods.length} methods, ${roots.length} roots, ${eras.length} eras, ${guides.length} guides, ${glossary.length} glossary, ${logs.length} log (en + ja)`,
 );

@@ -51,6 +51,11 @@ events:
     src: [boeckeler]
     methods: [spec-driven-development]
     roots: [model-driven-development]
+  - date: "2025-12-02"
+    label: "AWS DevOps Agent in public preview"
+    src: [aws-preview]
+    methods: [agentic-sre]
+    roots: []
   - date: "2025-12-09"
     label: "AGENTS.md and MCP move to the Linux Foundation's Agentic AI Foundation"
     src: [aaif]
@@ -60,6 +65,35 @@ events:
     label: "Karpathy proposes \"agentic engineering\" for supervised professional use"
     src: [agentic-eng]
     methods: [vibe-coding]
+    roots: []
+  - date: "2026-03-31"
+    label: "AWS DevOps Agent generally available"
+    src: [aws-ga]
+    methods: [agentic-sre]
+    roots: []
+  - date: "2026-05"
+    label: "Google SRE describes five autonomy levels for operations (month as reported by Rootly)"
+    src: [google-sre, rootly]
+    methods: [agentic-sre]
+    roots: [human-in-the-loop]
+  - date: "2026-06-19"
+    label: "AI-DLC v1.0.0"
+    src: [aidlc-rel]
+    methods: [ai-dlc]
+    roots: []
+  - date: "2026-11-29"
+    label: "BMAD v7.0.0, rebuilt on Agent Skills"
+    src: [bmad7]
+    methods: [bmad-method]
+    roots: []
+  - date: "2026-12-02"
+    label: "AWS DevOps Agent renamed AWS Ops Agent"
+    src: [aws-news]
+    methods: [agentic-sre]
+  - date: "2026-12-09"
+    label: "AI-DLC v2.12.0, with 33 stages in 5 phases"
+    src: [aidlc-rel]
+    methods: [ai-dlc]
     roots: []
 sources:
   - id: vibe
@@ -117,11 +151,48 @@ sources:
     title: "Karpathy: agentic engineering (2026-02-04)"
     kind: primary
     checked: 2026-12-14
-updated: 2026-12-14
+  - id: aws-preview
+    url: https://aws.amazon.com/blogs/aws/aws-devops-agent-helps-you-accelerate-incident-response-and-improve-system-reliability-preview/
+    title: "AWS News Blog: AWS DevOps Agent preview (2025-12-02)"
+    kind: primary
+    checked: 2026-12-26
+  - id: aws-ga
+    url: https://aws.amazon.com/blogs/mt/announcing-general-availability-of-aws-devops-agent/
+    title: "AWS Cloud Operations Blog: AWS DevOps Agent GA (2026-03-31)"
+    kind: primary
+    checked: 2026-12-26
+  - id: aws-news
+    url: https://docs.aws.amazon.com/devopsagent/latest/userguide/whats-new.html
+    title: "AWS Ops Agent: what's new"
+    kind: primary
+    checked: 2026-12-26
+  - id: google-sre
+    url: https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/
+    title: "Google SRE: AI in SRE"
+    kind: primary
+    checked: 2026-12-26
+  - id: rootly
+    url: https://rootly.com/blog/agentic-problems-agentic-cures-2026-recap
+    title: "Rootly: Agentic problems, agentic cures: a 2026 recap"
+    kind: secondary
+    checked: 2026-12-26
+  - id: aidlc-rel
+    url: https://github.com/awslabs/aidlc-workflows/releases
+    title: "aidlc-workflows releases"
+    kind: primary
+    checked: 2026-12-26
+  - id: bmad7
+    url: https://github.com/bmad-code-org/BMAD-METHOD/releases
+    title: "BMAD-METHOD releases"
+    kind: primary
+    checked: 2026-12-26
+updated: 2026-12-26
 ---
 ## What happened
 
 Vibe coding named one end of the range: let the agent write everything and do not read it. Most of what followed in 2025 was a reaction from the other side. Kiro and spec-kit put a written spec in front of the agent. AI-DLC added phases, rituals and an approval at the end of every stage. BMAD gave each agile role to a separate AI persona. Superpowers made the agent follow TDD and review steps whether or not it wanted to. Context engineering and AGENTS.md treated the instructions themselves as something to design and version.
+
+In 2026 the methods grew into tools. AI-DLC went from a rules file to a CLI with 33 stages, and BMAD was rebuilt on Agent Skills. Operations followed a different path: vendors shipped agents that investigate alerts (AWS, Microsoft) and Google described its own levels of autonomy, but we found no operations method that works without a particular product.
 
 ## Who was driving
 

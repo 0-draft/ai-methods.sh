@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../schema/i18n';
+import { L } from '../lib/labels';
+import { getGuides } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = L(lang);
+const guide = (await getGuides(lang)).find((g) => g.id === 'adopt')!;
+const { Content } = await guide.render();
+const d = guide.data;
+---
+
+<Base lang={lang} title={d.title} description={d.summary} file={guide.file}>
+  <h1>{d.title}</h1>
+  <p class="measure mt-3">{d.summary}</p>
+  <div class="prose mt-8">
+    <Content />
+  </div>
+  <section class="mt-12">
+    <h2>{t.ui.sources}</h2>
+    <ul class="small mt-2 list-disc pl-5">
+      {
+        d.sources.map((s) => (
+          <li>
+            <a href={s.url}>{s.title}</a>{' '}
+            <span class="muted">
+              ({s.kind === 'primary' ? t.ui.primary : t.ui.secondary}, {t.ui.checked} {s.checked})
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
