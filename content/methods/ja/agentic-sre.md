@@ -25,7 +25,7 @@ origin:
   proposers: []
   org: 特定の提唱元なし (Google SRE、Microsoft、AWS がそれぞれの形を説明している)
   firstSeen:
-    note: この言葉の初出は確認できていない。ここで挙げた最も早い一次情報は 2025-05-19 の Azure SRE Agent の発表だが、この言葉は使っていない
+    note: どちらの言葉も初出は確認できていない。見つかった範囲で "AI SRE" の最も早い用例は、2024-03-21 の Cleric の発表である。"Agentic SRE" には同じ時期の用例が見つかっていない
 maturity:
   note: AWS のエージェントは GA 済みだが、各社が説明しているのは自社のツールで、共通の手順は見つかっていない。SRE-Marathon ベンチマークでは、10 手法のうち最高でも 100 点中 41.3 点だった。エージェントは "almost never complete repairs while the faults remain active" と報告されている
 novelty:
@@ -51,6 +51,7 @@ adoption:
   - what: "Google SRE が、本番アラートの一次対応者として AI Operator を運用している。対象は「thousands of incidents」とされる。重要な運用では人間が緩和策を承認し、軽微なインシデントは自律的に処理する。"
     outcome: "AI が書くインシデント仮説の A/B テストで「a 10% reduction in Mean Time to Mitigate」と報告している。これは支援段階 (L1) の数字で、自律的な緩和の効果ではない。"
 events:
+  - label: Cleric が "autonomous AI SRE" を発表
   - label: Microsoft が Azure SRE Agent を発表
   - label: AWS DevOps Agent が GA
   - label: Google SRE が 5 段階の自律レベルを説明 (月は Rootly の記事による)

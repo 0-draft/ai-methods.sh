@@ -54,6 +54,11 @@ sources:
     title: "SRE-Marathon: A Continuous, Change-Driven Benchmark for Autonomous Site Reliability Agents (arXiv:2609.33023)"
     kind: secondary
     checked: 2026-12-26
+  - id: cleric
+    url: https://cleric.ai/blog/introducing-cleric
+    title: "Introducing Cleric (2024-03-21)"
+    kind: primary
+    checked: 2026-12-26
 driving:
   initiation:
     value: mixed
@@ -95,7 +100,7 @@ origin:
   firstSeen:
     value: unknown
     src: []
-    note: The first use of the term has not been found. The earliest primary source here is the Azure SRE Agent announcement of 2025-05-19, which does not use the term.
+    note: The first use of either term has not been found. The earliest use of "AI SRE" found so far is Cleric's launch post of 2024-03-21. No use of "Agentic SRE" that early was found.
 maturity:
   value: emerging
   src: [aws-ga, aws-agentic-sre, marathon]
@@ -140,6 +145,9 @@ adoption:
     src: [google, rootly]
 repos: []
 events:
+  - date: 2024-03-21
+    label: Cleric announces an "autonomous AI SRE"
+    src: [cleric]
   - date: 2025-05-19
     label: Microsoft announces Azure SRE Agent
     src: [azure-announce]
