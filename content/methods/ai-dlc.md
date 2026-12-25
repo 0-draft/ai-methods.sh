@@ -261,7 +261,7 @@ events:
   - date: 2026-12-09
     label: v2.12.0 (5 phases, 33 stages, 14 agents)
     src: [releases, glossary]
-updated: 2026-12-15
+updated: 2026-12-26
 ---
 
 ## In one line

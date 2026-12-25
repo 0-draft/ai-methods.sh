@@ -87,7 +87,7 @@ events:
     methods: []
     roots: [mob-programming]
   - date: "2016-12-22"
-    label: "AWS presents EC2 Systems Manager, with an Automation feature for recurring tasks"
+    label: "AWS presents EC2 Systems Manager, with an Automation feature for building and updating AMIs"
     src: [ssm]
     methods: []
     roots: []
@@ -200,7 +200,7 @@ Royce's 1970 paper is remembered for the sequential diagram it warned against. R
 
 From the late 1990s the emphasis moved to short cycles. XP, Scrum and the Agile Manifesto traded comprehensive documents for working software and frequent conversation. TDD turned "what should this do" into executable tests. BDD rewrote tests as behaviour in Given / When / Then. DevOps extended the loop into deployment and operations.
 
-Operations had its own line. At Google, SRE handed operations to software engineers and capped tickets, on-call and manual work at 50% of their time, so that the rest went into automation. AIOps added statistics and machine learning to monitoring. Bainbridge had described the limit of all this in 1983: the more a plant runs itself, the harder the work left to the operator, and the less practice the operator gets.
+Operations had its own line. At Google, SRE handed operations to software engineers and capped tickets, on-call and manual work at 50% of their time, so that the rest went into development work. AIOps added statistics and machine learning to monitoring. Bainbridge had described the limit of all this in 1983: the more a plant runs itself, the harder the work left to the operator, and the less practice the operator gets.
 
 ## Who was driving
 

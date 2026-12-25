@@ -86,6 +86,10 @@ events:
     src: [bmad7]
     methods: [bmad-method]
     roots: []
+  - date: "2026-12-02"
+    label: "AWS DevOps Agent renamed AWS Ops Agent"
+    src: [aws-news]
+    methods: [agentic-sre]
   - date: "2026-12-09"
     label: "AI-DLC v2.12.0, with 33 stages in 5 phases"
     src: [aidlc-rel]
@@ -155,6 +159,11 @@ sources:
   - id: aws-ga
     url: https://aws.amazon.com/blogs/mt/announcing-general-availability-of-aws-devops-agent/
     title: "AWS Cloud Operations Blog: AWS DevOps Agent GA (2026-03-31)"
+    kind: primary
+    checked: 2026-12-26
+  - id: aws-news
+    url: https://docs.aws.amazon.com/devopsagent/latest/userguide/whats-new.html
+    title: "AWS Ops Agent: what's new"
     kind: primary
     checked: 2026-12-26
   - id: google-sre

@@ -29,6 +29,11 @@ sources:
     title: "AWS Ops Agent User Guide: What's new"
     kind: primary
     checked: 2026-12-26
+  - id: aws-preview
+    url: https://aws.amazon.com/blogs/aws/aws-devops-agent-helps-you-accelerate-incident-response-and-improve-system-reliability-preview/
+    title: "AWS News Blog: AWS DevOps Agent preview (2025-12-02)"
+    kind: primary
+    checked: 2026-12-26
   - id: aws-ga
     url: https://aws.amazon.com/blogs/mt/announcing-general-availability-of-aws-devops-agent/
     title: "Announcing General Availability of AWS DevOps Agent (AWS Cloud Operations Blog, 2026-03-31)"
@@ -143,6 +148,9 @@ events:
   - date: 2025-05-19
     label: Microsoft announces Azure SRE Agent
     src: [azure-announce]
+  - date: 2025-12-02
+    label: AWS DevOps Agent in public preview
+    src: [aws-preview]
   - date: 2026-03-31
     label: AWS DevOps Agent generally available
     src: [aws-ga]

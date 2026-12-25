@@ -15,9 +15,10 @@ events:
   - label: "AGENTS.md と MCP が Linux Foundation の Agentic AI Foundation に移る"
   - label: "Karpathy が監督を伴う業務向けの呼称として \"agentic engineering\" を提案"
   - label: "AWS DevOps Agent が GA"
-  - label: "Google SRE が運用の自律レベルを 5 段階で説明 (月は Rootly の記事による)"
+  - label: "Google SRE が運用の自律レベルを 5 段階で説明 (時期は Rootly の記事による)"
   - label: "AI-DLC v1.0.0"
   - label: "BMAD v7.0.0。Agent Skills を土台に作り直される"
+  - label: "AWS DevOps Agent が AWS Ops Agent に改称"
   - label: "AI-DLC v2.12.0。5 フェーズ、33 ステージ"
 ---
 ## 経緯

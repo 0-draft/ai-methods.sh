@@ -52,8 +52,9 @@ adoption:
     outcome: "AI が書くインシデント仮説の A/B テストで「a 10% reduction in Mean Time to Mitigate」と報告している。これは支援段階 (L1) の数字で、自律的な緩和の効果ではない。"
 events:
   - label: Microsoft が Azure SRE Agent を発表
+  - label: AWS DevOps Agent がパブリックプレビューになる
   - label: AWS DevOps Agent が GA
-  - label: Google SRE が 5 段階の自律レベルを説明 (月は Rootly の記事による)
+  - label: Google SRE が 5 段階の自律レベルを説明 (時期は Rootly の記事による)
   - label: AWS DevOps Agent が AWS Ops Agent に改称。ステージごとの承認を挟んで緩和計画を実行できるようになる
 ---
 
