@@ -41,6 +41,7 @@ novelty:
 relations:
   - note: Infracost の用語集は、AWS AI-DLC を agentic SDLC を実践する名前付きの方法の 1 つに挙げている
   - note: 実装からブランチの仕上げまでをエージェントに進めさせる、具体的なツールの 1 つ
+  - note: 運用にあたる部分。Microsoft は Azure SRE Agent を Agentic DevOps の一部として発表した
 roots:
   - how: Microsoft は Agentic DevOps を "the next evolution of DevOps" と呼んでいる
   - how: Thoughtworks は human-in-the-loop から human-on-the-loop への移行を論じている

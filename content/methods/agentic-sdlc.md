@@ -112,6 +112,10 @@ relations:
   - type: includes
     target: superpowers
     note: One concrete toolset that has an agent carry the work from implementation to finishing the branch.
+  - type: includes
+    target: agentic-sre
+    note: The operations part. Microsoft announced Azure SRE Agent as part of Agentic DevOps.
+    src: [azure]
 roots:
   - target: devops
     how: Microsoft calls Agentic DevOps "the next evolution of DevOps".
@@ -152,7 +156,7 @@ events:
   - date: 2026-04-29
     label: Paper on arXiv comparing traditional SDLC and Agentic SDLC
     src: [arxiv]
-updated: 2026-12-15
+updated: 2026-12-26
 ---
 
 ## In one line

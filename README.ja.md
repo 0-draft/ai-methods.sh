@@ -21,6 +21,7 @@ AI を使った開発の方法には、数週間ごとに新しい名前が付�
 | [BMAD Method](https://0-draft.github.io/ai-methods.sh/ja/methods/bmad-method/) | 方法論 | Assess | アナリスト・PM・アーキテクト・開発者などの役割を AI のペルソナに割り当て、アジャイルのチームのように企画から実装までを進めるフレームワーク。 | 4 | [57k](https://github.com/bmad-code-org/BMAD-METHOD) |
 | [Vibe Coding](https://0-draft.github.io/ai-methods.sh/ja/methods/vibe-coding/) | 実践 | Hold | 生成されたコードを読まずにすべて受け入れ、動作の有無だけを確認しながら AI との対話で開発する方法。Karpathy が 2025 年 2 月に名付けた。 | 6 |  |
 | [Agentic SDLC](https://0-draft.github.io/ai-methods.sh/ja/methods/agentic-sdlc/) | 傘概念 | 対象外 (傘概念) | 計画・実装・テスト・レビュー・リリース・運用の各段階をエージェントが担い、人間は意図を示して結果を監督する、という開発ライフサイクルの総称。 | 1 |  |
+| [Agentic SRE](https://0-draft.github.io/ai-methods.sh/ja/methods/agentic-sre/) | 傘概念 | 対象外 (傘概念) | アラートを起点にエージェントが調査し、人間が決めた範囲の中で緩和策の提案や実行まで行う、本番運用の進め方の総称。 | 1 |  |
 | [AIDD](https://0-draft.github.io/ai-methods.sh/ja/methods/aidd/) | 傘概念 | 対象外 (傘概念) | AI を開発の主要な担い手にするという意味の総称。提唱者も標準の定義もなく、使う人によって「人間が責任を持つ」から「完全自動」まで意味が異なる。 | 0 |  |
 
 採用報告は、名前の出ている組織が採用または制限を報告した件数 (出典は各手法のページ)。★ は 2026-12-23 時点。
