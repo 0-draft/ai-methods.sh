@@ -2,7 +2,7 @@
 
 誰が運転しているのか。仕様駆動開発、AI-DLC、BMAD、Superpowers、コンテキストエンジニアリングなど、AI 駆動開発の手法を同じ基準で比較する、出典付きのガイド。
 
-[サイト](https://0-draft.github.io/ai-methods.sh/ja/) | [手法一覧](https://0-draft.github.io/ai-methods.sh/ja/methods/) | [比較](https://0-draft.github.io/ai-methods.sh/ja/compare/) | [レーダー](https://0-draft.github.io/ai-methods.sh/ja/radar/) | [歴史](https://0-draft.github.io/ai-methods.sh/ja/history/) | [ログ (RSS)](https://0-draft.github.io/ai-methods.sh/ja/log/rss.xml) | [English](README.md)
+[サイト](https://0-draft.github.io/ai-methods.sh/ja/) | [手法一覧](https://0-draft.github.io/ai-methods.sh/ja/methods/) | [比較](https://0-draft.github.io/ai-methods.sh/ja/compare/) | [レーダー](https://0-draft.github.io/ai-methods.sh/ja/radar/) | [導入手順](https://0-draft.github.io/ai-methods.sh/ja/adopt/) | [歴史](https://0-draft.github.io/ai-methods.sh/ja/history/) | [ログ (RSS)](https://0-draft.github.io/ai-methods.sh/ja/log/rss.xml) | [English](README.md)
 
 [![AI 駆動開発の手法の地図。横軸は作業を誰が運転するか (左が人間、右が AI)。行は傘概念・方法論・プラクティス・ツールキット。下段に、各手法がもとになった古い考え方を並べている。](docs/map.svg)](https://0-draft.github.io/ai-methods.sh/ja/)
 

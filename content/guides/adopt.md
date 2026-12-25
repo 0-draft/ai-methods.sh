@@ -27,14 +27,16 @@ updated: 2026-12-26
 
 ## What four companies did
 
-These four published how they introduced AI-DLC. It is the only method on this site with this many accounts of a rollout, so the evidence below comes from one method. Two of the four accounts are on AWS's own blog, and none of the four describes stopping.
+These four published how they introduced AI-DLC, step by step. The evidence below therefore comes from one method. Two of the four accounts are on AWS's own blog, and none of them describes stopping.
 
-- [Benevity](https://benevity.com/blog/ai-dlc-software-development-agile-unleashed): found it in December 2025, sent a small team to a workshop in February 2026, moved half of engineering in April, planned the rest for June. What went wrong: "Our first teams spent three weeks on inception and construction phases that should have taken days." The worst team fell below its old baseline.
+Benevity and Kanly wrote before v1.0.0, and Dynata was still planning its move to v2. The tool you install today [differs a lot](https://0-draft.github.io/ai-methods.sh/methods/ai-dlc/) from the one they used. ConnectiveRx does not name a version.
+
+- [Benevity](https://benevity.com/blog/ai-dlc-software-development-agile-unleashed): found it in December 2025, sent a small team to a workshop in February 2026, moved half of engineering in April, planned the rest for June. What went wrong: "Our first teams spent three weeks on inception and construction phases that should have taken days." The worst team "underperformed" a comparable traditional sprint.
 - [Kanly](https://note.com/canly/n/n85ba9c85de57): sent 4 people to an AWS workshop in February 2026, then ran a two-day one for 33 people in April. What went wrong: missing context stalled teams most. The AI ran for over 10 minutes at a time, and several approvers had to agree with each other.
 - [Dynata](https://aws.amazon.com/blogs/architecture/how-dynata-scaled-ai-across-the-development-lifecycle-with-ai-dlc-and-kiro-ide/): a few volunteers tried it, then prepared the inputs and session leaders, then ran a three-day workshop on one feature. What went wrong: early code needed adjusting until the files that describe team standards were tuned.
 - [ConnectiveRx](https://aws.amazon.com/blogs/publicsector/how-connectiverx-accelerated-innovation-with-ai-dlc/): chose use cases, ran two workshops with small teams, then an 11-team hackathon. What went wrong: nothing reported.
 
-All four began with a small group, and three of them say that group attended or ran a workshop before the wider rollout. The five steps below follow that order. **Steps 1, 4 and 5 are mostly our own advice**, because the four accounts say little about them.
+All four began with a small group, and three of them say that group attended or ran a workshop before the wider rollout. Step 3 below follows them. **The other steps are mostly our own advice**, because the four accounts say little about them. Each step says which is which.
 
 ## 1. List the work
 
@@ -47,11 +49,11 @@ Our advice. Take the last month of tickets and count them in four groups. The me
 | Incidents | An alert | [Agentic SRE](https://0-draft.github.io/ai-methods.sh/methods/agentic-sre/), a label with no procedure |
 | Changes | An upgrade, a patch or a migration | Development methods, when the change is code |
 
-If most of the month is requests and incidents, a development method will not change much. Start with that work instead, and give the agent read-only access first.
+If most of the month is requests and incidents, a development method covers little of it. ConnectiveRx does report "2-4x faster resolution for production support issues" with its AI tools, without saying how it was measured. Start with that work instead. Give the agent read-only access, let it collect the evidence and write a proposal, and have a person act. The [Agentic SRE page](https://0-draft.github.io/ai-methods.sh/methods/agentic-sre/) lists tools to try. The author of this site has also drafted [Bainbridge](https://github.com/kanywst/bainbridge), a method for this kind of work. No team has run it yet.
 
 ## 2. Pick a method
 
-Pick by what goes wrong today. The rings are explained on the [radar](https://0-draft.github.io/ai-methods.sh/radar/).
+Our advice. Pick by what goes wrong today. The rings are explained on the [radar](https://0-draft.github.io/ai-methods.sh/radar/).
 
 | What goes wrong today | Look at | Ring |
 | --- | --- | --- |
@@ -59,6 +61,8 @@ Pick by what goes wrong today. The rings are explained on the [radar](https://0-
 | The agent builds something other than what was asked | [Spec-driven development](https://0-draft.github.io/ai-methods.sh/methods/spec-driven-development/) | Trial |
 | The agent skips tests and review | [Superpowers](https://0-draft.github.io/ai-methods.sh/methods/superpowers/) | Trial |
 | You need a record of who approved what | [AI-DLC](https://0-draft.github.io/ai-methods.sh/methods/ai-dlc/) | Assess |
+
+Assess means that we consider it too early for production use. AI-DLC also needs an approver who is available throughout.
 
 Context engineering comes first whichever you choose. Kanly names missing context as the largest cause of stalling, and Dynata says the quality of the output is "directly connected to the completeness of the context it is given".
 
@@ -70,13 +74,13 @@ Before the first session:
 
 - Have one person run the method alone, start to finish. Dynata's early sessions were led by developers from its pilot.
 - Collect the tickets, specifications and coding standards in one place, and settle any contradictions between them.
-- Name one approver. Decide what the approver looks at before saying yes, such as test coverage or a local run.
+- Decide what the approver looks at before saying yes, such as test coverage or a local run. Kanly's participants asked for this. We would also name a single approver, since they found several to be a bottleneck.
 - Tell everyone what the session is and what their part in it is.
 
 During the session:
 
 - Give the agent small pieces, so that it stops for a check within a few minutes.
-- If a result is wrong, fix the specification and generate again. Benevity calls the code "disposable".
+- If a result is wrong, throw it away. Benevity calls the code "disposable" when it "doesn't come out right the first time". We would then fix the specification before generating again.
 
 Kanly's workshop used new projects, and it lists existing products as its largest open question. If your team mostly maintains an existing product, try the method there and not on a new sample app.
 
@@ -88,7 +92,7 @@ Our advice. Write these down before you start, for two or three finished pieces 
 - Hours people spent, including review and rework
 - Bugs and rollbacks in the first month after release
 
-Record the same three for the trial. The reported numbers do not replace this. Benevity's best team reached about six times its usual velocity and its worst fell below the baseline. Dynata's reduction of about 70 percent is "by Dynata's own estimate". ConnectiveRx reports 68 to 87 percent less effort and does not say how it was measured.
+Record the same three for the trial. The reported numbers do not replace this. Benevity's best team reached roughly six times the velocity of a comparable traditional sprint, and its worst did less than one. Dynata's reduction of about 70 percent is "by Dynata's own estimate". ConnectiveRx reports 68 to 87 percent less effort and does not say how it was measured.
 
 Count review hours in particular. Time saved on writing code can come back as time spent reading it.
 
@@ -104,4 +108,4 @@ Our advice. Agree on these before the trial, while nobody has a result to defend
 
 **Stop, or go back a step,** when review takes longer than doing the work did, when approvals are given without reading, or when three pieces of work show no gain.
 
-Benevity disagrees with a slow start. It says organizations that treat AI-DLC "as a pilot or a side experiment are unlikely to see the full benefit", and it had support from its board. Without that support, we would still start with one piece of work.
+Benevity disagrees with starting as a trial. It says organizations that treat AI-DLC "as a pilot or a side experiment are unlikely to see the full benefit", and it had support from its board. Without that support, we would still start with one piece of work.
