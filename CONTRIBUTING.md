@@ -16,6 +16,7 @@ Everything the site shows comes from Markdown files in `content/`. Each collecti
 | Methods | `content/methods/` | `templates/method.md` | `<id>.md`, kebab-case |
 | Older ideas | `content/roots/` | `templates/root.md` | `<id>.md` |
 | History eras | `content/history/` | `templates/era.md` | `<id>.md` |
+| Guides | `content/guides/` | `templates/guide.md` | `<id>.md` |
 | Glossary | `content/glossary/` | `templates/glossary.md` | `<id>.md` |
 | Catch-up log | `content/log/` | `templates/log.md` | `YYYY-MM-DD-<slug>.md` |
 

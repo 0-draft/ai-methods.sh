@@ -189,6 +189,10 @@ table.data th {
 
 /* wide rows become blocks on a phone */
 @media (max-width: 640px) {
+  .prose th,
+  .prose td {
+    padding: 0.45rem 0.5rem;
+  }
   table.data:not(#cmp, [class*='min-w']) td {
     overflow-wrap: anywhere;
   }

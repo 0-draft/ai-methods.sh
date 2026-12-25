@@ -111,6 +111,7 @@ content/
   methods/    one file per method, English; ja/ holds the Japanese overlays
   roots/      older ideas the methods build on (TDD, DDD, Working Backwards ...)
   history/    eras from before AI to now
+  guides/     how to adopt a method in a team
   glossary/   terms that get confused with each other
   log/        dated catch-up entries, also published as RSS
   data/       repo-stats.json, written by scripts/sync-repos.ts
