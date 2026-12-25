@@ -12,6 +12,7 @@ events:
   - label: "Model Context Protocol 発表"
   - label: "Claude Code の research preview"
   - label: "OpenAI Codex CLI 発表"
+  - label: "Microsoft が Azure SRE Agent を発表"
   - label: "Claude Code が一般提供に"
   - label: "Claude Code のプラグイン (コマンド、サブエージェント、MCP、hooks)"
   - label: "Agent Skills 発表"

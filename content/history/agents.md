@@ -56,6 +56,11 @@ events:
     src: [codex-cli]
     methods: []
     roots: []
+  - date: "2025-05-19"
+    label: "Microsoft announces Azure SRE Agent"
+    src: [azure-sre]
+    methods: [agentic-sre]
+    roots: [devops]
   - date: "2025-05-22"
     label: "Claude Code generally available"
     src: [cc-ga]
@@ -137,7 +142,12 @@ sources:
     title: "Agent Skills (2025-10-16)"
     kind: primary
     checked: 2026-12-14
-updated: 2026-12-14
+  - id: azure-sre
+    url: https://azure.microsoft.com/en-us/blog/agentic-devops-evolving-software-development-with-github-copilot-and-microsoft-azure/
+    title: "Microsoft Azure Blog: Agentic DevOps (2025-05-19)"
+    kind: primary
+    checked: 2026-12-26
+updated: 2026-12-26
 ---
 ## What happened
 
