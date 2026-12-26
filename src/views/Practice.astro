@@ -16,10 +16,10 @@ const trials = await getTrials(lang);
 const listed = new Set((await getMethods('en')).map((m) => m.id));
 // the entry that describes a layer, linked when it exists
 const layerEntry: Record<string, string> = { operations: 'agentic-sre', support: 'support', verification: 'verification' };
-const nothing = ja ? 'まだ書けることはない' : 'Nothing to report yet';
+const nothing = ja ? 'まだない' : 'None yet';
 const intro = ja
-  ? '実際の仕事で手法を使った記録。何に使い、何が起き、使い続けるかどうかを、新しい順に示す。結論は、対象の仕事が終わるか、十分に使った後にだけ書く。'
-  : 'Methods used on real work, newest first: what the task was, what happened, and whether to keep using the method. A verdict is added only after the work it is based on.';
+  ? '実際の仕事で試した手法。新しい順。'
+  : 'Methods tried on real work, newest first.';
 ---
 
 <Base lang={lang} title={t.ui.nav.practice} description={intro}>
@@ -61,7 +61,7 @@ const intro = ja
                 <th scope="row">{ja ? '手法' : 'Method'}</th>
                 <td>
                   <a href={d.method.id ? href(lang, `methods/${d.method.id}/`) : d.method.url}>{d.method.name}</a>
-                  {d.method.prototype && <div class="small muted">{ja ? '試作段階の案で、確立した手法ではない' : 'A prototype, not an established method'}</div>}
+                  {d.method.prototype && <div class="small muted">{ja ? '試作段階' : 'Prototype'}</div>}
                 </td>
               </tr>
               <tr>

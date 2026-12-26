@@ -39,15 +39,13 @@ Everything the site shows comes from Markdown files in `content/`. Each collecti
 
 ### Trials
 
-The practice page lists methods used on real work. Copy `templates/trial.md` and fill in the fields; there is no body text.
+Copy `templates/trial.md` and fill in the fields. There is no body text.
 
-- Only real tasks. Do not run a trial to fill the page.
-- Write what has happened so far. Leave `worked` and `heavy` as `[]` until there is something to report.
-- `status: trial` is for recurring work and is shown as "Trial, not proven". `in-progress` is for a single task. `finished` needs `ended` and `verdict`, and the other two must leave both as `null`.
+- Only real tasks.
+- `status` is `trial` for recurring work, `in-progress` for a single task, and `finished` once there is a verdict. Only `finished` has `ended` and `verdict`.
 - The verdict note names what in the task led to it.
-- Set `prototype: true` when the method is one author's draft. The page then says it is not an established method.
-- `sources` holds the evidence: the pull request, issue or file that shows it. If the work is private, say so in `now` and link what is public.
-- Update `now`, `log` and `updated` in the same file as the trial goes on.
+- `prototype: true` marks a method that is one author's draft.
+- `sources` holds the evidence. Leave out private links.
 
 ### Rings
 
