@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../schema/i18n';
+import { UNKNOWN } from '../schema';
+import { L } from '../lib/labels';
+import { getMethods, getTrials } from '../lib/content';
+import { href, fmtDate, REPO_URL } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = L(lang);
+const ja = lang === 'ja';
+const trials = await getTrials(lang);
+const listed = new Set((await getMethods('en')).map((m) => m.id));
+// the entry that describes a layer, linked when it exists
+const layerEntry: Record<string, string> = { operations: 'agentic-sre', support: 'support', verification: 'verification' };
+const nothing = ja ? 'まだ書けることはない' : 'Nothing to report yet';
+const intro = ja
+  ? '実際の仕事で手法を使った記録。何に使い、何が起き、使い続けるかどうかを、新しい順に示す。結論は、対象の仕事が終わるか、十分に使った後にだけ書く。'
+  : 'Methods used on real work, newest first: what the task was, what happened, and whether to keep using the method. A verdict is added only after the work it is based on.';
+---
+
+<Base lang={lang} title={t.ui.nav.practice} description={intro}>
+  <h1>{t.ui.nav.practice}</h1>
+  <p class="measure mt-3">{intro}</p>
+  <p class="measure mt-3">
+    <a href={`${REPO_URL}/blob/main/CONTRIBUTING.md#trials`}>{ja ? '記録を追加する方法' : 'How to add a trial'}</a>
+  </p>
+  {
+    trials.map(({ id, data: d }) => {
+      const n = new Map(d.sources.map((s, i) => [s.id, i + 1]));
+      const layer = layerEntry[d.layer];
+      return (
+        <section>
+          <h2 id={id}>{d.method.name}</h2>
+          <table class="data stack">
+            <tbody>
+              <tr>
+                <th scope="row" class="w-[11rem]">{ja ? '状態' : 'Status'}</th>
+                <td>
+                  <b>{t.trialStatus[d.status]}</b>
+                  <div>{d.now}</div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">{ja ? '結論' : 'Verdict'}</th>
+                <td>
+                  {d.verdict ? (
+                    <>
+                      <b>{t.verdict[d.verdict.value]}</b>
+                      <div>{d.verdict.note}</div>
+                    </>
+                  ) : (
+                    <span class="muted">{ja ? 'まだない' : 'None yet'}</span>
+                  )}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">{ja ? '手法' : 'Method'}</th>
+                <td>
+                  <a href={d.method.id ? href(lang, `methods/${d.method.id}/`) : d.method.url}>{d.method.name}</a>
+                  {d.method.prototype && <div class="small muted">{ja ? '試作段階の案で、確立した手法ではない' : 'A prototype, not an established method'}</div>}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">{ja ? '仕事の種類' : 'Kind of work'}</th>
+                <td>{layer && listed.has(layer) ? <a href={href(lang, `methods/${layer}/`)}>{t.layer[d.layer]}</a> : t.layer[d.layer]}</td>
+              </tr>
+              <tr>
+                <th scope="row">{ja ? '対象の仕事' : 'Task'}</th>
+                <td>{d.taskUrl ? <a href={d.taskUrl}>{d.task}</a> : d.task}</td>
+              </tr>
+              <tr>
+                <th scope="row">{ja ? '期間' : 'Dates'}</th>
+                <td>
+                  {ja
+                    ? `${fmtDate(d.started, lang)}から${d.ended ? `${fmtDate(d.ended, lang)}まで` : ''}`
+                    : d.ended
+                      ? `${fmtDate(d.started, lang)} to ${fmtDate(d.ended, lang)}`
+                      : `Since ${fmtDate(d.started, lang)}`}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">{ja ? 'かけた時間' : 'Time spent'}</th>
+                <td>{d.timeSpent === UNKNOWN ? <span class="muted">{ja ? '記録なし' : 'Not recorded'}</span> : d.timeSpent}</td>
+              </tr>
+              <tr>
+                <th scope="row">{ja ? '経緯' : 'What happened'}</th>
+                <td>
+                  <ul class="space-y-1">
+                    {d.log.map((l) => (
+                      <li>
+                        <span class="muted">{fmtDate(l.date, lang)}</span>
+                        {ja ? ' ' : ': '}
+                        {l.what}
+                        {l.src.map((s) => (
+                          <sup>
+                            <a href={`#${id}-src-${n.get(s)}`} class="no-underline muted ml-0.5">[{n.get(s)}]</a>
+                          </sup>
+                        ))}
+                      </li>
+                    ))}
+                  </ul>
+                </td>
+              </tr>
+              {(
+                [
+                  [ja ? '役立った点' : 'What worked', d.worked],
+                  [ja ? '負担や不足' : 'Heavy or missing', d.heavy],
+                ] as const
+              ).map(([label, items]) => (
+                <tr>
+                  <th scope="row">{label}</th>
+                  <td>
+                    {items.length ? (
+                      <ul class="list-disc space-y-1 pl-5">
+                        {items.map((x) => (
+                          <li>{x}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <span class="muted">{nothing}</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+              <tr>
+                <th scope="row">{ja ? '根拠' : 'Evidence'}</th>
+                <td>
+                  <ol class="list-decimal space-y-1 pl-5">
+                    {d.sources.map((s, i) => (
+                      <li id={`${id}-src-${i + 1}`}>
+                        <a href={s.url}>{s.title}</a> <span class="small muted">({t.ui.checked} {s.checked})</span>
+                      </li>
+                    ))}
+                  </ol>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      );
+    })
+  }
+</Base>

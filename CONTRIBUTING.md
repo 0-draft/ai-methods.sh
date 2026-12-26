@@ -19,6 +19,7 @@ Everything the site shows comes from Markdown files in `content/`. Each collecti
 | Adoption guide | `content/guides/` | `templates/guide.md` | `adopt.md`, the only one |
 | Glossary | `content/glossary/` | `templates/glossary.md` | `<id>.md` |
 | Catch-up log | `content/log/` | `templates/log.md` | `YYYY-MM-DD-<slug>.md` |
+| Trials | `content/trials/` | `templates/trial.md` | `YYYY-MM-DD-<slug>.md`, the start date |
 
 ### Sources
 
@@ -36,13 +37,25 @@ Everything the site shows comes from Markdown files in `content/`. Each collecti
 - Put numbers in `outcome` only as the source states them, in quotes, and say when the source gives no baseline.
 - Bans, restrictions and public incidents go in with `stance: restricted`.
 
+### Trials
+
+The practice page lists methods used on real work. Copy `templates/trial.md` and fill in the fields; there is no body text.
+
+- Only real tasks. Do not run a trial to fill the page.
+- Write what has happened so far. Leave `worked` and `heavy` as `[]` until there is something to report.
+- `status: trial` is for recurring work and is shown as "Trial, not proven". `in-progress` is for a single task. `finished` needs `ended` and `verdict`, and the other two must leave both as `null`.
+- The verdict note names what in the task led to it.
+- Set `prototype: true` when the method is one author's draft. The page then says it is not an established method.
+- `sources` holds the evidence: the pull request, issue or file that shows it. If the work is private, say so in `now` and link what is public.
+- Update `now`, `log` and `updated` in the same file as the trial goes on.
+
 ### Rings
 
 A ring change is a new row in `radar.history` with the date, the new ring, the movement (`in` or `out`) and a reason. The last row must match `radar.ring`. [docs/radar.md](docs/radar.md) describes when rings move.
 
 ### Japanese overlay
 
-English is the source of truth. The Japanese file at `content/<collection>/ja/<id>.md` holds only translated strings (`name`, `summary`, `note`, `what`, `rationale`, `how`, `label`, `minimal` and the like) and the Japanese body. Lists must have the same order and length as in the English file. Values, sources and dates are never repeated there. If you cannot write Japanese, say so in the pull request and someone will add it; CI will fail until then.
+English is the source of truth. The Japanese file at `content/<collection>/ja/<id>.md` holds only translated strings (`name`, `summary`, `task`, `now`, `note`, `what`, `rationale`, `how`, `label`, `minimal` and the like) and the Japanese body. Lists must have the same order and length as in the English file. Values, sources and dates are never repeated there. If you cannot write Japanese, say so in the pull request and someone will add it; CI will fail until then.
 
 ### Writing
 
