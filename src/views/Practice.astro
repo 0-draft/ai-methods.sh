@@ -16,7 +16,6 @@ const trials = await getTrials(lang);
 const listed = new Set((await getMethods('en')).map((m) => m.id));
 // the entry that describes a layer, linked when it exists
 const layerEntry: Record<string, string> = { operations: 'agentic-sre', support: 'support', verification: 'verification' };
-const nothing = ja ? 'まだない' : 'None yet';
 const intro = ja
   ? '実際の仕事で試した手法。新しい順。'
   : 'Methods tried on real work, newest first.';
@@ -44,19 +43,15 @@ const intro = ja
                   <div>{d.now}</div>
                 </td>
               </tr>
-              <tr>
-                <th scope="row">{ja ? '結論' : 'Verdict'}</th>
-                <td>
-                  {d.verdict ? (
-                    <>
-                      <b>{t.verdict[d.verdict.value]}</b>
-                      <div>{d.verdict.note}</div>
-                    </>
-                  ) : (
-                    <span class="muted">{ja ? 'まだない' : 'None yet'}</span>
-                  )}
-                </td>
-              </tr>
+              {d.verdict && (
+                <tr>
+                  <th scope="row">{ja ? '結論' : 'Verdict'}</th>
+                  <td>
+                    <b>{t.verdict[d.verdict.value]}</b>
+                    <div>{d.verdict.note}</div>
+                  </td>
+                </tr>
+              )}
               <tr>
                 <th scope="row">{ja ? '手法' : 'Method'}</th>
                 <td>
@@ -82,10 +77,12 @@ const intro = ja
                       : `Since ${fmtDate(d.started, lang)}`}
                 </td>
               </tr>
-              <tr>
-                <th scope="row">{ja ? 'かけた時間' : 'Time spent'}</th>
-                <td>{d.timeSpent === UNKNOWN ? <span class="muted">{ja ? '記録なし' : 'Not recorded'}</span> : d.timeSpent}</td>
-              </tr>
+              {d.timeSpent !== UNKNOWN && (
+                <tr>
+                  <th scope="row">{ja ? 'かけた時間' : 'Time spent'}</th>
+                  <td>{d.timeSpent}</td>
+                </tr>
+              )}
               <tr>
                 <th scope="row">{ja ? '経緯' : 'What happened'}</th>
                 <td>
@@ -110,22 +107,20 @@ const intro = ja
                   [ja ? '役立った点' : 'What worked', d.worked],
                   [ja ? '負担や不足' : 'Heavy or missing', d.heavy],
                 ] as const
-              ).map(([label, items]) => (
-                <tr>
-                  <th scope="row">{label}</th>
-                  <td>
-                    {items.length ? (
+              )
+                .filter(([, items]) => items.length)
+                .map(([label, items]) => (
+                  <tr>
+                    <th scope="row">{label}</th>
+                    <td>
                       <ul class="list-disc space-y-1 pl-5">
                         {items.map((x) => (
                           <li>{x}</li>
                         ))}
                       </ul>
-                    ) : (
-                      <span class="muted">{nothing}</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
+                    </td>
+                  </tr>
+                ))}
               <tr>
                 <th scope="row">{ja ? '根拠' : 'Evidence'}</th>
                 <td>
