@@ -46,14 +46,14 @@ events: []
 
 診断の方法は各チームに任されている ("[Leverage any existing problem solving processes in your organization!](https://library.serviceinnovation.org/KCS/Knowledge-Centered_Success_Practices_Guide/301-Evolve_Loop/Practice_6_Process_Integration/Technique_6.1)")。[GitLab のハンドブック](https://handbook.gitlab.com/handbook/support/workflows/how-to-respond-to-tickets/)に、その公開例がある。
 
-[開発者リレーションズ](https://dev-rel.org/about/mission)と[プラットフォームチーム](https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/)はサポートを仕事に含めている。Team Topologies には、ほかのチームに教える [enabling team](https://teamtopologies.com/key-concepts) がある。読んだページには、この流れの手順は書かれていない。
+[開発者リレーションズ](https://dev-rel.org/about/mission)と[プラットフォームチーム](https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/)はサポートを仕事に含めている。Team Topologies には、ほかのチームに教える [enabling team](https://teamtopologies.com/key-concepts) がある。
 
 次の点を定めた、特定の製品によらない手順は見つからなかった。
 
 - エージェントが承認なしで送ってよい回答
 - 回答で解決したかを確認する人と、教訓の戻し先を決める人
 
-試作段階のものも見つからなかった。調べたのは公開されているウェブページだけである。
+試作段階のものも見つからなかった。
 
 ## 向いている場面・向いていない場面
 

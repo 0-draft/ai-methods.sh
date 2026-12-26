@@ -126,14 +126,14 @@ Someone asks, someone finds the cause and answers, and the lesson goes back to t
 
 It leaves diagnosis to each team: "[Leverage any existing problem solving processes in your organization!](https://library.serviceinnovation.org/KCS/Knowledge-Centered_Success_Practices_Guide/301-Evolve_Loop/Practice_6_Process_Integration/Technique_6.1)" [GitLab's handbook](https://handbook.gitlab.com/handbook/support/workflows/how-to-respond-to-tickets/) has a public version of that step.
 
-[Developer relations](https://dev-rel.org/about/mission) and [platform teams](https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/) count support as part of the job, and Team Topologies has an [enabling team](https://teamtopologies.com/key-concepts) for teaching other teams. The pages read give no steps for the loop.
+[Developer relations](https://dev-rel.org/about/mission) and [platform teams](https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/) count support as part of the job, and Team Topologies has an [enabling team](https://teamtopologies.com/key-concepts) for teaching other teams.
 
 No vendor-neutral procedure was found for these:
 
 - Which answers an agent may send without approval
 - Who checks that the answer worked, and who picks where the lesson goes
 
-No prototype was found either. The search covered public web pages only.
+No prototype was found either.
 
 ## Where it fits and where it doesn't
 
