@@ -23,6 +23,7 @@ New names for AI-assisted ways of building software show up every few weeks. Mos
 | [Agentic SDLC](https://0-draft.github.io/ai-methods.sh/methods/agentic-sdlc/) | Umbrella term | Not rated (umbrella term) | An umbrella term for a development lifecycle in which agents handle planning, implementation, testing, review, release and operations, while humans state the intent and oversee the results. | 1 |  |
 | [Agentic SRE](https://0-draft.github.io/ai-methods.sh/methods/agentic-sre/) | Umbrella term | Not rated (umbrella term) | An umbrella term for running production with agents that start from an alert, investigate it and propose or apply a mitigation, within limits set by humans. | 1 |  |
 | [AIDD](https://0-draft.github.io/ai-methods.sh/methods/aidd/) | Umbrella term | Not rated (umbrella term) | An umbrella term for making AI the main producer in development. There is no proposer and no standard definition, and its meaning ranges from "humans stay accountable" to "fully automated" depending on who uses it. | 0 |  |
+| [Support](https://0-draft.github.io/ai-methods.sh/methods/support/) | Umbrella term | Not rated (umbrella term) | Finding out why someone is stuck, answering, and fixing the cause in the docs, the product or a process. KCS is the established method. No shared procedure was found for the part agents do. | 0 |  |
 
 Adopters counts reports from named organizations that adopted or restricted the method; the sources are on each method page. Stars as of 2026-12-23.
 
