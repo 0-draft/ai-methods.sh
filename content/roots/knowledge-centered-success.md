@@ -13,22 +13,22 @@ sources:
     url: https://library.serviceinnovation.org/KCS/Knowledge-Centered_Success_Practices_Guide
     title: "Consortium for Service Innovation: Knowledge-Centered Success: Practices Guide (2027)"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: v6
     url: https://library.serviceinnovation.org/KCS/KCS_v6/KCS_v6_Practices_Guide
     title: "Consortium for Service Innovation: KCS v6 Practices Guide"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: next
     url: https://www.serviceinnovation.org/the-next-era-of-kcs/
     title: "Consortium for Service Innovation: The Next Era of KCS (2026-05-21)"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: wikipedia
     url: https://en.wikipedia.org/wiki/Knowledge-centered_support
     title: "Wikipedia: Knowledge-centered support"
     kind: secondary
-    checked: 2026-12-26
+    checked: 2026-12-27
 updated: 2026-12-26
 ---
 

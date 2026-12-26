@@ -8,47 +8,47 @@ sources:
     url: https://library.serviceinnovation.org/KCS/Knowledge-Centered_Success_Practices_Guide
     title: "Consortium for Service Innovation: Knowledge-Centered Success: Practices Guide (2027)"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: kcs-workflow
     url: https://library.serviceinnovation.org/KCS/Knowledge-Centered_Success_Practices_Guide/301-Evolve_Loop/Practice_6_Process_Integration/Technique_6.1
     title: "KCS Practices Guide, Technique 6.1: Structured Workflow Integration"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: kcs-evolve
     url: https://library.serviceinnovation.org/KCS/Knowledge-Centered_Success_Practices_Guide/301-Evolve_Loop
     title: "KCS Practices Guide: The Evolve Loop"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: gitlab
     url: https://handbook.gitlab.com/handbook/support/workflows/how-to-respond-to-tickets/
     title: "GitLab Handbook: How to respond to tickets"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: cncf
     url: https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/
     title: "CNCF: Platform Engineering Maturity Model"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: topologies
     url: https://teamtopologies.com/key-concepts
     title: "Team Topologies: Key concepts"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: devrel
     url: https://dev-rel.org/about/mission
     title: "Developer Relations Foundation: Mission"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: fin
     url: https://www.intercom.com/help/en/articles/12396892-manage-fin-ai-agent-s-escalation-guidance-and-rules
     title: "Intercom Help: Manage Fin AI Agent's escalation guidance and rules"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: ms-review
     url: https://learn.microsoft.com/en-us/dynamics365/customer-service/use/admin-km-agent-review
     title: "Microsoft Learn: Review knowledge articles created by the Customer Knowledge Management Agent"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
 driving:
   initiation:
     value: human
