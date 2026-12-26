@@ -49,6 +49,12 @@ export const RELATIONS = [
 ] as const;
 export const LOG_CHANGES = ['new', 'update', 'release', 'deprecation', 'analysis'] as const;
 
+/** kinds of work a trial can be about */
+export const LAYERS = ['development', 'spec', 'craft', 'operations', 'support', 'verification'] as const;
+/** trial = in use on recurring work, not proven; in-progress = one task, not finished; finished = has a verdict */
+export const TRIAL_STATUS = ['trial', 'in-progress', 'finished'] as const;
+export const VERDICTS = ['keep', 'limited', 'drop'] as const;
+
 export const UNKNOWN = 'unknown' as const;
 
 /* ---------- primitives ---------- */
@@ -293,6 +299,47 @@ export const logSchema = z.object({
 });
 
 export type LogEntry = z.infer<typeof logSchema>;
+
+/* ---------- trials: methods used on real work ---------- */
+
+export const trialSchema = z
+  .object({
+    method: z.object({
+      name: z.string(),
+      url: z.url(),
+      /** id in content/methods, when the method is listed there */
+      id: z.string().optional(),
+      /** true = a draft by one author, not an established method */
+      prototype: z.boolean(),
+    }),
+    layer: z.enum(LAYERS),
+    status: z.enum(TRIAL_STATUS),
+    /** the real task it was used on */
+    task: z.string().min(10),
+    taskUrl: z.url().optional(),
+    started: isoDate,
+    ended: isoDate.nullable(),
+    /** rough, e.g. "about 3 hours"; `unknown` when nobody kept track */
+    timeSpent: z.string(),
+    /** where it stands today, in one or two sentences */
+    now: z.string().min(10),
+    log: z.array(z.object({ date: isoDate, what: z.string(), src: srcIds })).min(1),
+    worked: z.array(z.string()).default([]),
+    heavy: z.array(z.string()).default([]),
+    verdict: z.object({ value: z.enum(VERDICTS), note: z.string().min(10) }).nullable(),
+    sources: z.array(source).min(1),
+    updated: isoDate,
+  })
+  .refine((d) => (d.status === 'finished') === (d.verdict !== null), {
+    path: ['verdict'],
+    message: 'a finished trial needs a verdict, and only a finished trial has one',
+  })
+  .refine((d) => (d.status === 'finished') === (d.ended !== null), {
+    path: ['ended'],
+    message: 'a finished trial needs an end date, and only a finished trial has one',
+  });
+
+export type Trial = z.infer<typeof trialSchema>;
 
 /* ---------- body structure ---------- */
 
