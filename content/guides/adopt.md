@@ -49,7 +49,7 @@ Our advice. Take the last month of tickets and count them in four groups. The me
 | Incidents | An alert | [Agentic SRE](https://0-draft.github.io/ai-methods.sh/methods/agentic-sre/), a label with no procedure |
 | Changes | An upgrade, a patch or a migration | Development methods, when the change is code |
 
-If most of the month is requests and incidents, a development method covers little of it. ConnectiveRx does report "2-4x faster resolution for production support issues" with its AI tools, without saying how it was measured. Start with that work instead. Give the agent read-only access, let it collect the evidence and write a proposal, and have a person act. The [Agentic SRE page](https://0-draft.github.io/ai-methods.sh/methods/agentic-sre/) lists tools to try. The author of this site has also drafted [Bainbridge](https://github.com/kanywst/bainbridge), a method for this kind of work. No team has run it yet.
+If most of the month is requests and incidents, a development method covers little of it. ConnectiveRx does report "2-4x faster resolution for production support issues" with its AI tools, without saying how it was measured. Start with that work instead. Give the agent read-only access, let it collect the evidence and write a proposal, and have a person act. The [Agentic SRE page](https://0-draft.github.io/ai-methods.sh/methods/agentic-sre/) lists tools to try. The author of this site has also drafted [Bainbridge](https://github.com/kanywst/bainbridge), a method for this kind of work. No team has run it yet. The [practice page](https://0-draft.github.io/ai-methods.sh/practice/) records the author's own trial.
 
 ## 2. Pick a method
 

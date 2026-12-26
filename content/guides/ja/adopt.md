@@ -27,7 +27,7 @@ Benevity とカンリーの記事は v1.0.0 より前に書かれ、Dynata も v
 | 障害対応 | アラート | [Agentic SRE](https://0-draft.github.io/ai-methods.sh/ja/methods/agentic-sre/)。手順を持たない呼び名 |
 | 変更作業 | アップグレード、パッチ、移行 | コードの変更であれば、開発の手法 |
 
-依頼と障害対応が大半を占める場合、開発の手法で扱える仕事は少ない。ConnectiveRx は、AI ツールによって本番環境のサポート案件の解決が 2〜4 倍速くなったと報告しているが、測り方は書いていない。この場合は、依頼や障害対応から始める。エージェントには読み取り専用の権限を与え、証拠の収集と提案の作成までを任せ、実行は人間が行う。試せるツールは [Agentic SRE のページ](https://0-draft.github.io/ai-methods.sh/ja/methods/agentic-sre/)にある。このサイトの作者も、この種の仕事のための手順 [Bainbridge](https://github.com/kanywst/bainbridge) の案を公開している。実際に運用したチームはまだない。
+依頼と障害対応が大半を占める場合、開発の手法で扱える仕事は少ない。ConnectiveRx は、AI ツールによって本番環境のサポート案件の解決が 2〜4 倍速くなったと報告しているが、測り方は書いていない。この場合は、依頼や障害対応から始める。エージェントには読み取り専用の権限を与え、証拠の収集と提案の作成までを任せ、実行は人間が行う。試せるツールは [Agentic SRE のページ](https://0-draft.github.io/ai-methods.sh/ja/methods/agentic-sre/)にある。このサイトの作者も、この種の仕事のための手順 [Bainbridge](https://github.com/kanywst/bainbridge) の案を公開している。実際に運用したチームはまだない。作者自身の試用は[実践記録](https://0-draft.github.io/ai-methods.sh/ja/practice/)に載せている。
 
 ## 2. 手法を選ぶ
 
