@@ -147,7 +147,7 @@ How a method checks that the agent's work is correct.
 
 ## What's new and what's rebundled
 
-Evals are the new part. The tools are examples.
+Evals are the new part.
 
 | Technique | Example | Leaves out |
 | --- | --- | --- |
@@ -158,9 +158,9 @@ Evals are the new part. The tools are examples.
 | Eval | [SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) | The change at hand |
 | Review gate | [GitHub branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) | What the reviewer missed |
 
-Maintainers [would not merge about half](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/) of the AI pull requests that passed SWE-bench Verified. OpenAI found material problems in 59.4% of the 138 tasks it audited there.
+Maintainers [would not merge about half](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/) of the pull requests by 2024 and 2025 agents that passed SWE-bench Verified. OpenAI audited 138 of its tasks that a model often failed, and 59.4% had material problems.
 
-No shared way was found to say that agent work was checked enough. The nearest are NIST's 2021 minimum, which includes 80% statement coverage and does not mention agents, and [DO-178C](https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentID/1032046) for airborne software. A [survey of 344 studies](https://arxiv.org/abs/2612.11858) leaves open what evidence is still needed. The search covered public web pages only.
+No shared way was found to say that agent work was checked enough. The nearest are NIST's 2021 minimum, which includes 80% statement coverage and does not mention agents, and [DO-178C](https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentID/1032046) for airborne software. A [survey of 344 studies](https://arxiv.org/abs/2612.11858) leaves open what evidence is still needed.
 
 ## Where it fits and where it doesn't
 

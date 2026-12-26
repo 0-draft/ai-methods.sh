@@ -43,7 +43,7 @@ events:
 
 ## 新しい点と既存の実践の再構成
 
-新しいのは eval である。ツールは例として挙げた。
+新しいのは eval である。
 
 | 技法 | 例 | 分からないこと |
 | --- | --- | --- |
@@ -54,9 +54,9 @@ events:
 | eval | [SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) | 個々の変更の正しさ |
 | レビューゲート | [GitHub のブランチ保護](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) | レビュアーの見落とし |
 
-SWE-bench Verified に合格した AI のプルリクエストの[約半分は、メンテナーならマージしない](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/)という結果がある。OpenAI が調べた 138 件のタスクでは、59.4% に重大な問題があった。
+SWE-bench Verified に合格した 2024〜2025 年のエージェントのプルリクエストのうち、[約半分は、メンテナーならマージしない](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/)という結果がある。OpenAI は、モデルがよく失敗する 138 件のタスクを調べ、59.4% に重大な問題を見つけた。
 
-エージェントの仕事を十分に確認したと言える共通の基準は、見つからなかった。近いものは、80% の命令網羅率を含む NIST の 2021 年の指針 (エージェントには触れていない) と、機上ソフトウェア向けの [DO-178C](https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentID/1032046) である。[344 件の研究の調査](https://arxiv.org/abs/2612.11858)は、どのような証拠がさらに必要かを今後の課題としている。調べたのは公開されているウェブページだけである。
+エージェントの仕事を十分に確認したと言える共通の基準は、見つからなかった。近いものは、80% の命令網羅率を含む NIST の 2021 年の指針 (エージェントには触れていない) と、機上ソフトウェア向けの [DO-178C](https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentID/1032046) である。[344 件の研究の調査](https://arxiv.org/abs/2612.11858)は、どのような証拠がさらに必要かを今後の課題としている。
 
 ## 向いている場面・向いていない場面
 
