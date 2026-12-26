@@ -2,99 +2,66 @@
 name: 検証
 aka:
   - エージェントの成果物の確認
-summary: エージェントの成果物が正しいことを、テスト、適合性テスト、eval、レビューで示す仕事。個々の技法は確立している。エージェントの仕事を十分に確認したと言える共通の基準はない。
+summary: エージェントの成果物を確認するためのテスト、適合性テスト、eval、レビュー。技法は確立しているが、十分に確認したと言える共通の基準は見つかっていない。
 driving:
-  initiation:
-    note: 手法による。変更のたびに自動で実行することも、人間が依頼することもある
-  decision:
-    note: リポジトリによる。合否は、テスト、モデル、人間のいずれも決めうる
   gates:
     - what: マージ前の承認レビュー。リポジトリが必須にしている場合に限る
-  gatesNote: 必須のレビューとステータスチェックは、リポジトリの設定である。手法が求めることはあっても、強制するのはリポジトリである
-artifacts:
-  note: 適合性テストと eval のタスクも、同じように残して使い回す
-lifecycle:
-  note: 監視などリリース後の確認も検証にあたるが、このサイトでは運用に含める
-autonomy:
-  note: 自律性は、検証される側の手法で決まる。人間の確認を減らすほど、テストに頼る部分が増える
 verification:
-  note: Anthropic は採点の方法をコード、モデル、人間の 3 つに分け、モデルによる採点は人間の評価と照合して調整するよう勧めている
+  note: Anthropic は、モデルによる採点を人間の専門家の評価と照合して調整するよう勧めている
 origin:
   proposers: []
   org: 特定の提唱元なし
-  firstSeen:
-    note: ソフトウェアテストは、エージェントよりはるかに古い。開始時期は調べていない
 maturity:
-  note: 個々の技法についての評価である。エージェントの仕事をどこまで確認すべきかについては、共通の実践がない
+  note: 技法についての値。エージェントの仕事をどこまで確認すべきかは決まっていない
 novelty:
   newElements:
-    - エージェントの成功率を、繰り返し実行して測る eval
-    - 人間が見ていない間も、エージェントを正しい方向に進めるためのテスト
+    - エージェントの成功率を測る eval
   rebundledFrom:
     - 自動テスト、ネガティブテスト、プロパティベーステスト
     - 適合性テスト
-    - コードレビューとブランチ保護
+    - コードレビュー
 relations:
-  - note: 仕様が書かれていれば、結果を何と照合するかが決まる。この関係は編集部の推論
-  - note: Superpowers は手順にテストとレビューを組み込んでおり、確認の方法の一部がそこで決まる。この関係は編集部の推論
+  - note: 仕様は照合の対象になる (編集部の推論)
 roots:
-  - how: テストは、エージェントの仕事を確認する最も一般的な方法である
-  - how: プロパティテストは、すべての入力で成り立つべきことを書く。この点が契約と似ている
+  - how: エージェントが書いたコードは、通常テストで確認する
+  - how: プロパティテストには、すべての入力で成り立つべきことを書く
 tryIt:
   minimal:
-    - エージェントが行った変更を 1 つ選び、何をもって正しいとするかを書く。拒否すべきことも含める
-    - 書いた項目ごとに、それを確かめる検査を対応させる。対応する検査がない項目に印を付ける
+    - エージェントが行った変更を 1 つ選び、満たすべき条件を書き出す。拒否すべきことも含める
+    - どの検査でも確認していない条件に印を付ける
     - コードをわざと壊し、検査が失敗することを確かめる
-    - 誰が、または何が、どの根拠で変更を受け入れたかを記録する
 adoption: []
 events:
-  - label: OpenAI が、テストの欠陥と学習データへの混入を理由に SWE-bench Verified での評価をやめる
-  - label: METR が、SWE-bench Verified に合格した AI のプルリクエストの約半分は、メンテナーがマージしないと報告
-  - label: 344 件の研究の調査が、ベンチマークから分かるのは主にテストした結果で、過程については少ないとまとめる
+  - label: OpenAI が SWE-bench Verified での評価をやめる
+  - label: METR が、SWE-bench Verified に合格した AI のプルリクエストをメンテナーが評価した結果を公開
+  - label: コーディングエージェントの信頼性に関する 344 件の研究の調査
 ---
 
 ## 概要
 
-このサイトの手法のほとんどに、検証、テスト、レビューと呼ばれる段階がある。この項目では、その段階で何が分かるのかを扱う。見るべき点は、どの検査を実行したか、結果を何と照合したか、何を確認していないかである。
+エージェントの成果物が正しいことを、手法がどう確かめるか。
 
 ## 新しい点と既存の実践の再構成
 
-技法はいずれもエージェントより古い。以下のツールは例であり、手法ではない。
+新しいのは eval である。ツールは例として挙げた。
 
-| 技法と例 | 分かること | 分からないこと |
+| 技法 | 例 | 分からないこと |
 | --- | --- | --- |
-| 適合性テスト。例: [web-platform-tests](https://web-platform-tests.org/)、[OpenID の適合性テスト](https://openid.net/certification/about-conformance-suite/) | 公開された標準のとおりに動く | 標準やテストが扱っていないこと |
-| 信頼できるプログラムとの比較。例: Anthropic は、エージェントが書いた C コンパイラを [GCC](https://www.anthropic.com/research/building-c-compiler) と比較した | 両者の結果が一致する | 比較する相手がない場合 |
-| プロパティベーステスト。例: [Hypothesis](https://hypothesis.readthedocs.io/en/latest/) | 生成した多数の入力で規則が成り立つ | 誰も書いていない規則 |
-| ネガティブテスト。[NIST が示す開発者テストの最低限](https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8397.pdf)に含まれる | 不正な入力や禁止された操作を拒否する | 想定していない悪用 |
-| eval ハーネス。例: [SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) 用のもの | 一連のタスクでのエージェントの成功率 | 目の前の変更が正しいかどうか |
-| レビューゲート。例: GitHub の[保護されたブランチ](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) | レビュアーが変更を受け入れた | レビュアーが見ていない部分 |
+| 適合性テスト | [web-platform-tests](https://web-platform-tests.org/)、[OpenID](https://openid.net/certification/about-conformance-suite/) | 標準に書かれていないこと |
+| 信頼できるプログラムとの比較 | エージェントが作った C コンパイラと [GCC](https://www.anthropic.com/research/building-c-compiler) | 比較相手がない場合 |
+| プロパティテスト | [Hypothesis](https://hypothesis.readthedocs.io/en/latest/) | 誰も書いていない規則 |
+| ネガティブテスト | [NIST が示す開発者テストの最低限](https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8397.pdf) | 想定していない悪用 |
+| eval | [SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) | 個々の変更の正しさ |
+| レビューゲート | [GitHub のブランチ保護](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) | レビュアーの見落とし |
 
-合格の意味は、検査の質で決まる。
+SWE-bench Verified に合格した AI のプルリクエストの[約半分は、メンテナーならマージしない](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/)という結果がある。OpenAI が調べた 138 件のタスクでは、59.4% に重大な問題があった。
 
-- METR は、SWE-bench Verified に合格した AI のプルリクエストをメンテナーに評価させた。判断のばらつきを補正しても、約半分はマージされないという結果だった
-- OpenAI は、同じベンチマークのうちモデルがよく失敗する 138 件を調べた。59.4% で、テストか問題文に重大な問題が見つかった
-- エージェントに 100 個の Python パッケージのプロパティベーステストを書かせた研究では、バグ報告の 56% が正しかった。残りは有効なバグではなかった
-
-**確立していない**のは、エージェントの仕事を十分に確認したと言える共通の基準である。近いものとして、次の 3 つが見つかった。
-
-- NIST の指針は、開発者テストで最低限行う技法と、80% の命令網羅率という目安を示している。2021 年のもので、ソフトウェアのセキュリティを対象とし、エージェントには触れていない
-- 航空分野には、ソフトウェアの保証を示す方法として認められた DO-178C がある。対象は認証を受ける機上システムである
-- コーディングエージェントに関する 344 件の研究をまとめた 2026 年 12 月の調査は、"Tests support only the obligations encoded by their oracles" と述べ、どのような証拠がさらに必要かを今後の課題としている
-
-調査はウェブ検索によるもので、網羅的ではない。
+エージェントの仕事を十分に確認したと言える共通の基準は、見つからなかった。近いものは、80% の命令網羅率を含む NIST の 2021 年の指針 (エージェントには触れていない) と、機上ソフトウェア向けの [DO-178C](https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentID/1032046) である。[344 件の研究の調査](https://arxiv.org/abs/2612.11858)は、どのような証拠がさらに必要かを今後の課題としている。調べたのは公開されているウェブページだけである。
 
 ## 向いている場面・向いていない場面
 
-仕事の種類を指す言葉なので、場面で選ぶものではない。検査は、起こりうる問題から選ぶ。
-
-- 公開された標準がある場合は、その適合性テストを実行する
-- 誰に何を許すかを判断するソフトウェアでは、ネガティブテストを先に書く
-- エージェントを選ぶときや変えるときは、自分たちのタスクで eval を実行する
-- 何が正しいかを誰も説明できない場合は、人間がレビューし、仕様を見直す
-
-コードとテストの両方を、エージェントだけに書かせない。これは編集部の提案である。同じ誤解が両方に入るおそれがある。
+eval はエージェントやプロンプトの比較に使う。適合性テストには、公開された標準が必要である。
 
 ## 試し方
 
-新しいツールを入れる前に、完了済みの変更を 1 つ選んで始める。報告には、何を確認したか、何と照合したか、何を確認していないかを書く。
+eval の作り方は、Anthropic の[ガイド](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)にある。
