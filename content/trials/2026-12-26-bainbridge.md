@@ -25,11 +25,11 @@ sources:
     url: https://github.com/kanywst/i-watched-movies/pull/2110
     title: "kanywst/i-watched-movies #2110"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: method
     url: https://github.com/kanywst/bainbridge/blob/main/METHOD.md
     title: "Bainbridge: modes"
     kind: primary
-    checked: 2026-12-26
-updated: 2026-12-26
+    checked: 2026-12-27
+updated: 2026-12-27
 ---
