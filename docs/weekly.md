@@ -27,6 +27,8 @@ Look for new methods and for ring evidence in these places:
 
 A new name goes into a [proposal issue](https://github.com/0-draft/ai-methods.sh/issues/new?template=new-method.yml) first. It is added only once it meets the criteria in the README.
 
+When two operations methods are listed, add an `entryPoint` field (intent, alert, request, schedule) to the schema. See [#10](https://github.com/0-draft/ai-methods.sh/issues/10).
+
 ## 3. Dead links
 
 The "Source links" section of the issue says whether every source URL answered. For each failure, find the moved page or an archived copy, update `url` and `checked`, and re-read it to confirm the claim still holds. If the claim no longer holds, change the value or set it to `unknown`.

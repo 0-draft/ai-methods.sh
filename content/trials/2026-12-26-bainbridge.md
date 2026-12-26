@@ -9,7 +9,7 @@ task: Maintenance work from a private maintenance repo.
 started: 2026-12-26
 ended: null
 timeSpent: unknown
-now: No agent has run an action yet.
+now: An agent writes at most one proposal a day. It cannot change anything.
 log:
   - date: 2026-12-26
     what: The maintainer merged one dependency update by hand.
@@ -17,6 +17,8 @@ log:
   - date: 2026-12-26
     what: The merge action was set to approve, so an agent may merge after a yes.
     src: [method]
+  - date: 2026-12-27
+    what: The agent wrote its first proposal, for a read-only check.
 worked: []
 heavy: []
 verdict: null
