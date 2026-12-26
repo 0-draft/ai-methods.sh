@@ -27,72 +27,80 @@
 <text x="24" y="546" font-size="13" fill="var(--muted)">Built on</text>
 <text x="24" y="564" font-size="13" fill="var(--muted)">older ideas</text>
 <g class="aim-edges-roots" fill="none">
-<path d="M486.6333333333333,135 C486.6333333333333,360.5 628.0556655511816,360.5 628.0556655511816,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="agentic-sdlc" data-to="devops" class="aim-edge aim-edge-root"/>
-<path d="M486.6333333333333,135 C486.6333333333333,322.5 556.6761111111095,322.5 556.6761111111095,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="agentic-sdlc" data-to="human-in-the-loop" class="aim-edge aim-edge-root"/>
-<path d="M714.2333333333215,135 C714.2333333333215,360.5 628.0556655511816,360.5 628.0556655511816,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="agentic-sre" data-to="devops" class="aim-edge aim-edge-root"/>
-<path d="M714.2333333333215,135 C714.2333333333215,322.5 556.6761111111095,322.5 556.6761111111095,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="agentic-sre" data-to="human-in-the-loop" class="aim-edge aim-edge-root"/>
-<path d="M434.1222222222225,231 C434.1222222222225,389.5 487.885740740739,389.5 487.885740740739,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="ai-dlc" data-to="scrum" class="aim-edge aim-edge-root"/>
-<path d="M434.1222222222225,231 C434.1222222222225,389.5 415.12574074073905,389.5 415.12574074073905,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="ai-dlc" data-to="domain-driven-design" class="aim-edge aim-edge-root"/>
-<path d="M434.1222222222225,231 C434.1222222222225,408.5 422.735666140008,408.5 422.735666140008,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="ai-dlc" data-to="mob-programming" class="aim-edge aim-edge-root"/>
-<path d="M434.1222222222225,231 C434.1222222222225,408.5 542.0356655511816,408.5 542.0356655511816,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="ai-dlc" data-to="working-backwards" class="aim-edge aim-edge-root"/>
-<path d="M434.1222222222225,231 C434.1222222222225,370.5 485.7361111111096,370.5 485.7361111111096,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="ai-dlc" data-to="architecture-decision-records" class="aim-edge aim-edge-root"/>
-<path d="M434.1222222222225,231 C434.1222222222225,370.5 556.6761111111095,370.5 556.6761111111095,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="ai-dlc" data-to="human-in-the-loop" class="aim-edge aim-edge-root"/>
-<path d="M602.9833333333215,135 C602.9833333333215,322.5 556.6761111111095,322.5 556.6761111111095,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="aidd" data-to="human-in-the-loop" class="aim-edge aim-edge-root"/>
-<path d="M602.9833333333215,135 C602.9833333333215,341.5 605.235740740739,341.5 605.235740740739,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="aidd" data-to="agile-manifesto" class="aim-edge aim-edge-root"/>
-<path d="M555.5722222222225,231 C555.5722222222225,389.5 487.885740740739,389.5 487.885740740739,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="bmad-method" data-to="scrum" class="aim-edge aim-edge-root"/>
-<path d="M555.5722222222225,231 C555.5722222222225,389.5 605.235740740739,389.5 605.235740740739,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="bmad-method" data-to="agile-manifesto" class="aim-edge aim-edge-root"/>
-<path d="M555.5722222222225,231 C555.5722222222225,408.5 542.0356655511816,408.5 542.0356655511816,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="bmad-method" data-to="working-backwards" class="aim-edge aim-edge-root"/>
-<path d="M555.5722222222225,231 C555.5722222222225,370.5 485.7361111111096,370.5 485.7361111111096,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="bmad-method" data-to="architecture-decision-records" class="aim-edge aim-edge-root"/>
+<path d="M437.1866687810627,135 C437.1866687810627,322.5 779.6346787384447,322.5 779.6346787384447,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="agentic-sdlc" data-to="devops" class="aim-edge aim-edge-root"/>
+<path d="M437.1866687810627,135 C437.1866687810627,341.5 580.3399251074636,341.5 580.3399251074636,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="agentic-sdlc" data-to="human-in-the-loop" class="aim-edge aim-edge-root"/>
+<path d="M810.6866630435952,135 C810.6866630435952,322.5 779.6346787384447,322.5 779.6346787384447,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="agentic-sre" data-to="devops" class="aim-edge aim-edge-root"/>
+<path d="M810.6866630435952,135 C810.6866630435952,341.5 580.3399251074636,341.5 580.3399251074636,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="agentic-sre" data-to="human-in-the-loop" class="aim-edge aim-edge-root"/>
+<path d="M434.1222222222225,231 C434.1222222222225,389.5 503.15992510746366,389.5 503.15992510746366,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="ai-dlc" data-to="scrum" class="aim-edge aim-edge-root"/>
+<path d="M434.1222222222225,231 C434.1222222222225,408.5 403.161712661051,408.5 403.161712661051,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="ai-dlc" data-to="domain-driven-design" class="aim-edge aim-edge-root"/>
+<path d="M434.1222222222225,231 C434.1222222222225,370.5 437.6829384777908,370.5 437.6829384777908,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="ai-dlc" data-to="mob-programming" class="aim-edge aim-edge-root"/>
+<path d="M434.1222222222225,231 C434.1222222222225,408.5 545.0417126610353,408.5 545.0417126610353,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="ai-dlc" data-to="working-backwards" class="aim-edge aim-edge-root"/>
+<path d="M434.1222222222225,231 C434.1222222222225,370.5 547.2174319848934,370.5 547.2174319848934,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="ai-dlc" data-to="architecture-decision-records" class="aim-edge aim-edge-root"/>
+<path d="M434.1222222222225,231 C434.1222222222225,389.5 580.3399251074636,389.5 580.3399251074636,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="ai-dlc" data-to="human-in-the-loop" class="aim-edge aim-edge-root"/>
+<path d="M553.5366649560842,135 C553.5366649560842,341.5 580.3399251074636,341.5 580.3399251074636,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="aidd" data-to="human-in-the-loop" class="aim-edge aim-edge-root"/>
+<path d="M553.5366649560842,135 C553.5366649560842,322.5 657.8646787384447,322.5 657.8646787384447,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="aidd" data-to="agile-manifesto" class="aim-edge aim-edge-root"/>
+<path d="M555.5722222222225,231 C555.5722222222225,389.5 503.15992510746366,389.5 503.15992510746366,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="bmad-method" data-to="scrum" class="aim-edge aim-edge-root"/>
+<path d="M555.5722222222225,231 C555.5722222222225,370.5 657.8646787384447,370.5 657.8646787384447,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="bmad-method" data-to="agile-manifesto" class="aim-edge aim-edge-root"/>
+<path d="M555.5722222222225,231 C555.5722222222225,408.5 545.0417126610353,408.5 545.0417126610353,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="bmad-method" data-to="working-backwards" class="aim-edge aim-edge-root"/>
+<path d="M555.5722222222225,231 C555.5722222222225,370.5 547.2174319848934,370.5 547.2174319848934,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="bmad-method" data-to="architecture-decision-records" class="aim-edge aim-edge-root"/>
 <path d="M227.14999999999998,327 C227.14999999999998,418.5 210.50999999999996,418.5 210.50999999999996,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="context-engineering" data-to="prompt-engineering" class="aim-edge aim-edge-root"/>
-<path d="M227.14999999999998,327 C227.14999999999998,437.5 211.30111111111125,437.5 211.30111111111125,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="context-engineering" data-to="retrieval-augmented-generation" class="aim-edge aim-edge-root"/>
-<path d="M261.9722222222225,231 C261.9722222222225,370.5 331.6299999999517,370.5 331.6299999999517,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="spec-driven-development" data-to="design-by-contract" class="aim-edge aim-edge-root"/>
-<path d="M261.9722222222225,231 C261.9722222222225,389.5 277.82111111111124,389.5 277.82111111111124,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="spec-driven-development" data-to="model-driven-development" class="aim-edge aim-edge-root"/>
-<path d="M261.9722222222225,231 C261.9722222222225,370.5 401.40277777777794,370.5 401.40277777777794,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="spec-driven-development" data-to="test-driven-development" class="aim-edge aim-edge-root"/>
-<path d="M261.9722222222225,231 C261.9722222222225,408.5 245.75566877331983,408.5 245.75566877331983,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="spec-driven-development" data-to="behavior-driven-development" class="aim-edge aim-edge-root"/>
-<path d="M540.8333333333334,423 C540.8333333333334,466.5 401.40277777777794,466.5 401.40277777777794,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="superpowers" data-to="test-driven-development" class="aim-edge aim-edge-root"/>
-<path d="M540.8333333333334,423 C540.8333333333334,466.5 556.6761111111095,466.5 556.6761111111095,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="superpowers" data-to="human-in-the-loop" class="aim-edge aim-edge-root"/>
-<path d="M359.483333333357,135 C359.483333333357,360.5 312.2756673176609,360.5 312.2756673176609,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="support" data-to="knowledge-centered-success" class="aim-edge aim-edge-root"/>
-<path d="M615,327 C615,418.5 623.1961111111095,418.5 623.1961111111095,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="vibe-coding" data-to="extreme-programming" class="aim-edge aim-edge-root"/>
+<path d="M227.14999999999998,327 C227.14999999999998,437.5 227.14999999999998,437.5 227.14999999999998,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="context-engineering" data-to="retrieval-augmented-generation" class="aim-edge aim-edge-root"/>
+<path d="M261.9722222222225,231 C261.9722222222225,389.5 431.04992510746365,389.5 431.04992510746365,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="spec-driven-development" data-to="design-by-contract" class="aim-edge aim-edge-root"/>
+<path d="M261.9722222222225,231 C261.9722222222225,370.5 328.5779740288299,370.5 328.5779740288299,510" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="spec-driven-development" data-to="model-driven-development" class="aim-edge aim-edge-root"/>
+<path d="M261.9722222222225,231 C261.9722222222225,408.5 469.6817126610405,408.5 469.6817126610405,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="spec-driven-development" data-to="test-driven-development" class="aim-edge aim-edge-root"/>
+<path d="M261.9722222222225,231 C261.9722222222225,408.5 261.9722222222225,408.5 261.9722222222225,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="spec-driven-development" data-to="behavior-driven-development" class="aim-edge aim-edge-root"/>
+<path d="M540.8333333333334,423 C540.8333333333334,504.5 469.6817126610405,504.5 469.6817126610405,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="superpowers" data-to="test-driven-development" class="aim-edge aim-edge-root"/>
+<path d="M540.8333333333334,423 C540.8333333333334,485.5 580.3399251074636,485.5 580.3399251074636,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="superpowers" data-to="human-in-the-loop" class="aim-edge aim-edge-root"/>
+<path d="M310.0366735089958,135 C310.0366735089958,341.5 310.0366735089958,341.5 310.0366735089958,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="support" data-to="knowledge-centered-success" class="aim-edge aim-edge-root"/>
+<path d="M666.8866630435953,135 C666.8866630435953,360.5 469.6817126610405,360.5 469.6817126610405,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="verification" data-to="test-driven-development" class="aim-edge aim-edge-root"/>
+<path d="M666.8866630435953,135 C666.8866630435953,341.5 431.04992510746365,341.5 431.04992510746365,548" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="verification" data-to="design-by-contract" class="aim-edge aim-edge-root"/>
+<path d="M615,327 C615,456.5 615.9817126610353,456.5 615.9817126610353,586" stroke="var(--line)" stroke-width="1" opacity="0.55" data-from="vibe-coding" data-to="extreme-programming" class="aim-edge aim-edge-root"/>
 </g>
 <g class="aim-edges" fill="none">
-<path d="M486.6333333333333,135 C486.6333333333333,166 434.1222222222225,166 434.1222222222225,197" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)" data-from="agentic-sdlc" data-to="ai-dlc" class="aim-edge"><title>Agentic SDLC includes AI-DLC</title></path>
-<path d="M486.6333333333333,135 C486.6333333333333,262 540.8333333333334,262 540.8333333333334,389" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)" data-from="agentic-sdlc" data-to="superpowers" class="aim-edge"><title>Agentic SDLC includes Superpowers</title></path>
-<path d="M486.6333333333333,101 Q600.4333333333275,41 714.2333333333215,101" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)" data-from="agentic-sdlc" data-to="agentic-sre" class="aim-edge"><title>Agentic SDLC includes Agentic SRE</title></path>
-<path d="M714.2333333333215,135 C714.2333333333215,166 434.1222222222225,166 434.1222222222225,197" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round" data-from="agentic-sre" data-to="ai-dlc" class="aim-edge"><title>Agentic SRE complements AI-DLC</title></path>
+<path d="M437.1866687810627,135 C437.1866687810627,166 434.1222222222225,166 434.1222222222225,197" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)" data-from="agentic-sdlc" data-to="ai-dlc" class="aim-edge"><title>Agentic SDLC includes AI-DLC</title></path>
+<path d="M437.1866687810627,135 C437.1866687810627,262 540.8333333333334,262 540.8333333333334,389" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)" data-from="agentic-sdlc" data-to="superpowers" class="aim-edge"><title>Agentic SDLC includes Superpowers</title></path>
+<path d="M437.1866687810627,101 Q623.936665912329,41 810.6866630435952,101" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)" data-from="agentic-sdlc" data-to="agentic-sre" class="aim-edge"><title>Agentic SDLC includes Agentic SRE</title></path>
+<path d="M810.6866630435952,135 C810.6866630435952,166 434.1222222222225,166 434.1222222222225,197" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round" data-from="agentic-sre" data-to="ai-dlc" class="aim-edge"><title>Agentic SRE complements AI-DLC</title></path>
 <path d="M434.1222222222225,197 Q348.0472222222225,139.61666666666667 261.9722222222225,197" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="5 4" marker-start="url(#aim-tee)" marker-end="url(#aim-tee)" data-from="ai-dlc" data-to="spec-driven-development" class="aim-edge"><title>AI-DLC competes with Spec-Driven Development</title></path>
 <path d="M434.1222222222225,197 Q494.8472222222225,156.51666666666665 555.5722222222225,197" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="5 4" marker-start="url(#aim-tee)" marker-end="url(#aim-tee)" data-from="ai-dlc" data-to="bmad-method" class="aim-edge"><title>AI-DLC competes with BMAD Method</title></path>
 <path d="M434.1222222222225,231 C434.1222222222225,262 227.14999999999998,262 227.14999999999998,293" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round" data-from="ai-dlc" data-to="context-engineering" class="aim-edge"><title>AI-DLC complements Context Engineering</title></path>
-<path d="M602.9833333333215,135 C602.9833333333215,166 434.1222222222225,166 434.1222222222225,197" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)" data-from="aidd" data-to="ai-dlc" class="aim-edge"><title>AIDD includes AI-DLC</title></path>
-<path d="M602.9833333333215,135 C602.9833333333215,166 261.9722222222225,166 261.9722222222225,197" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)" data-from="aidd" data-to="spec-driven-development" class="aim-edge"><title>AIDD includes Spec-Driven Development</title></path>
-<path d="M602.9833333333215,135 C602.9833333333215,214 615,214 615,293" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="5 4" marker-start="url(#aim-tee)" marker-end="url(#aim-tee)" data-from="aidd" data-to="vibe-coding" class="aim-edge"><title>AIDD competes with Vibe Coding</title></path>
+<path d="M553.5366649560842,135 C553.5366649560842,166 434.1222222222225,166 434.1222222222225,197" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)" data-from="aidd" data-to="ai-dlc" class="aim-edge"><title>AIDD includes AI-DLC</title></path>
+<path d="M553.5366649560842,135 C553.5366649560842,166 261.9722222222225,166 261.9722222222225,197" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aim-arrow)" data-from="aidd" data-to="spec-driven-development" class="aim-edge"><title>AIDD includes Spec-Driven Development</title></path>
+<path d="M553.5366649560842,135 C553.5366649560842,214 615,214 615,293" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="5 4" marker-start="url(#aim-tee)" marker-end="url(#aim-tee)" data-from="aidd" data-to="vibe-coding" class="aim-edge"><title>AIDD competes with Vibe Coding</title></path>
 <path d="M555.5722222222225,197 Q408.7722222222225,137 261.9722222222225,197" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="5 4" marker-start="url(#aim-tee)" marker-end="url(#aim-tee)" data-from="bmad-method" data-to="spec-driven-development" class="aim-edge"><title>BMAD Method competes with Spec-Driven Development</title></path>
 <path d="M555.5722222222225,231 C555.5722222222225,262 227.14999999999998,262 227.14999999999998,293" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round" data-from="bmad-method" data-to="context-engineering" class="aim-edge"><title>BMAD Method complements Context Engineering</title></path>
 <path d="M227.14999999999998,293 C227.14999999999998,262 261.9722222222225,262 261.9722222222225,231" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round" data-from="context-engineering" data-to="spec-driven-development" class="aim-edge"><title>Context Engineering complements Spec-Driven Development</title></path>
 <path d="M227.14999999999998,327 C227.14999999999998,358 540.8333333333334,358 540.8333333333334,389" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round" data-from="context-engineering" data-to="superpowers" class="aim-edge"><title>Context Engineering complements Superpowers</title></path>
 <path d="M261.9722222222225,231 C261.9722222222225,310 540.8333333333334,310 540.8333333333334,389" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="5 4" marker-start="url(#aim-tee)" marker-end="url(#aim-tee)" data-from="spec-driven-development" data-to="superpowers" class="aim-edge"><title>Spec-Driven Development competes with Superpowers</title></path>
-<path d="M359.483333333357,101 Q536.8583333333393,41 714.2333333333215,101" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round" data-from="support" data-to="agentic-sre" class="aim-edge"><title>Support complements Agentic SRE</title></path>
+<path d="M310.0366735089958,101 Q560.3616682762955,41 810.6866630435952,101" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round" data-from="support" data-to="agentic-sre" class="aim-edge"><title>Support complements Agentic SRE</title></path>
+<path d="M666.8866630435953,135 C666.8866630435953,166 261.9722222222225,166 261.9722222222225,197" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round" data-from="verification" data-to="spec-driven-development" class="aim-edge"><title>Verification complements Spec-Driven Development</title></path>
 <path d="M615,293 C615,262 261.9722222222225,262 261.9722222222225,231" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="5 4" marker-start="url(#aim-tee)" marker-end="url(#aim-tee)" data-from="vibe-coding" data-to="spec-driven-development" class="aim-edge"><title>Vibe Coding competes with Spec-Driven Development</title></path>
 </g>
 <g class="aim-nodes">
 <a href="https://0-draft.github.io/ai-methods.sh/methods/support/" class="aim-node" data-node="support">
 
-<rect x="315.283333333357" y="101" width="88.4" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
-<text x="359.483333333357" y="123" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="600">Support</text>
+<rect x="265.83667350899583" y="101" width="88.4" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="310.0366735089958" y="123" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="600">Support</text>
 </a>
 <a href="https://0-draft.github.io/ai-methods.sh/methods/agentic-sdlc/" class="aim-node" data-node="agentic-sdlc">
 
-<rect x="417.6833333333333" y="101" width="137.90000000000003" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
-<text x="486.6333333333333" y="123" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="600">Agentic SDLC</text>
+<rect x="368.2366687810627" y="101" width="137.90000000000003" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="437.1866687810627" y="123" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="600">Agentic SDLC</text>
 </a>
 <a href="https://0-draft.github.io/ai-methods.sh/methods/aidd/" class="aim-node" data-node="aidd">
 
-<rect x="569.5833333333215" y="101" width="66.80000000000001" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="602.9833333333215" y="123" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="600">AIDD</text>
+<rect x="520.1366649560842" y="101" width="66.80000000000001" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="553.5366649560842" y="123" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="600">AIDD</text>
+</a>
+<a href="https://0-draft.github.io/ai-methods.sh/methods/verification/" class="aim-node" data-node="verification">
+
+<rect x="600.9366630435952" y="101" width="131.90000000000003" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="666.8866630435953" y="123" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="600">Verification</text>
 </a>
 <a href="https://0-draft.github.io/ai-methods.sh/methods/agentic-sre/" class="aim-node" data-node="agentic-sre">
 
-<rect x="650.3833333333215" y="101" width="127.70000000000002" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
-<text x="714.2333333333215" y="123" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="600">Agentic SRE</text>
+<rect x="746.8366630435952" y="101" width="127.70000000000002" height="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="810.6866630435952" y="123" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="600">Agentic SRE</text>
 </a>
 <a href="https://0-draft.github.io/ai-methods.sh/methods/spec-driven-development/" class="aim-node" data-node="spec-driven-development">
 
@@ -129,80 +137,80 @@
 <rect x="130" y="510" width="161.01999999999992" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
 <text x="210.50999999999996" y="528.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">Prompt engineering</text>
 </a>
-<a href="https://0-draft.github.io/ai-methods.sh/roots/#design-by-contract" class="aim-node aim-node-root" data-node="design-by-contract" data-root="1">
-<title>Design by Contract</title>
-<rect x="307.01999999995166" y="510" width="49.22" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="331.6299999999517" y="528.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">DbC</text>
-</a>
-<a href="https://0-draft.github.io/ai-methods.sh/roots/#test-driven-development" class="aim-node aim-node-root" data-node="test-driven-development" data-root="1">
-<title>Test-driven development</title>
-<rect x="376.14277777777795" y="510" width="50.519999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="401.40277777777794" y="528.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">TDD</text>
-</a>
-<a href="https://0-draft.github.io/ai-methods.sh/roots/#architecture-decision-records" class="aim-node aim-node-root" data-node="architecture-decision-records" data-root="1">
-<title>Architecture Decision Records</title>
-<rect x="460.4761111111096" y="510" width="50.519999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="485.7361111111096" y="528.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">ADR</text>
-</a>
-<a href="https://0-draft.github.io/ai-methods.sh/roots/#human-in-the-loop" class="aim-node aim-node-root" data-node="human-in-the-loop" data-root="1">
-<title>Human-in-the-loop</title>
-<rect x="526.9961111111096" y="510" width="59.36" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="556.6761111111095" y="528.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">HITL</text>
-</a>
-<a href="https://0-draft.github.io/ai-methods.sh/roots/#extreme-programming" class="aim-node aim-node-root" data-node="extreme-programming" data-root="1">
-<title>Extreme programming</title>
-<rect x="602.3561111111095" y="510" width="41.68" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="623.1961111111095" y="528.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">XP</text>
-</a>
-<a href="https://0-draft.github.io/ai-methods.sh/roots/#retrieval-augmented-generation" class="aim-node aim-node-root" data-node="retrieval-augmented-generation" data-root="1">
-<title>Retrieval-augmented generation</title>
-<rect x="186.04111111111126" y="548" width="50.519999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="211.30111111111125" y="566.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">RAG</text>
-</a>
 <a href="https://0-draft.github.io/ai-methods.sh/roots/#model-driven-development" class="aim-node aim-node-root" data-node="model-driven-development" data-root="1">
 <title>Model-driven development</title>
-<rect x="252.56111111111125" y="548" width="50.519999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="277.82111111111124" y="566.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">MDD</text>
-</a>
-<a href="https://0-draft.github.io/ai-methods.sh/roots/#domain-driven-design" class="aim-node aim-node-root" data-node="domain-driven-design" data-root="1">
-<title>Domain-driven design</title>
-<rect x="389.86574074073906" y="548" width="50.519999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="415.12574074073905" y="566.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">DDD</text>
-</a>
-<a href="https://0-draft.github.io/ai-methods.sh/roots/#scrum" class="aim-node aim-node-root" data-node="scrum" data-root="1">
-
-<rect x="456.385740740739" y="548" width="63" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="487.885740740739" y="566.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">Scrum</text>
-</a>
-<a href="https://0-draft.github.io/ai-methods.sh/roots/#agile-manifesto" class="aim-node aim-node-root" data-node="agile-manifesto" data-root="1">
-
-<rect x="535.3857407407389" y="548" width="139.69999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="605.235740740739" y="566.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">Agile Manifesto</text>
-</a>
-<a href="https://0-draft.github.io/ai-methods.sh/roots/#behavior-driven-development" class="aim-node aim-node-root" data-node="behavior-driven-development" data-root="1">
-<title>Behavior-driven development</title>
-<rect x="220.49566877331984" y="586" width="50.519999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="245.75566877331983" y="604.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">BDD</text>
-</a>
-<a href="https://0-draft.github.io/ai-methods.sh/roots/#knowledge-centered-success" class="aim-node aim-node-root" data-node="knowledge-centered-success" data-root="1">
-<title>Knowledge-Centered Success</title>
-<rect x="287.0156673176609" y="586" width="50.519999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="312.2756673176609" y="604.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">KCS</text>
+<rect x="303.3179740288299" y="510" width="50.519999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="328.5779740288299" y="528.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">MDD</text>
 </a>
 <a href="https://0-draft.github.io/ai-methods.sh/roots/#mob-programming" class="aim-node aim-node-root" data-node="mob-programming" data-root="1">
 
-<rect x="353.535666140008" y="586" width="138.39999999999995" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="422.735666140008" y="604.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">Mob programming</text>
+<rect x="368.4829384777908" y="510" width="138.39999999999995" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="437.6829384777908" y="528.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">Mob programming</text>
 </a>
-<a href="https://0-draft.github.io/ai-methods.sh/roots/#working-backwards" class="aim-node aim-node-root" data-node="working-backwards" data-root="1">
-<title>Working Backwards (PR/FAQ)</title>
-<rect x="507.9356655511816" y="586" width="68.2" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="542.0356655511816" y="604.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">PRFAQ</text>
+<a href="https://0-draft.github.io/ai-methods.sh/roots/#architecture-decision-records" class="aim-node aim-node-root" data-node="architecture-decision-records" data-root="1">
+<title>Architecture Decision Records</title>
+<rect x="521.9574319848934" y="510" width="50.519999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="547.2174319848934" y="528.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">ADR</text>
+</a>
+<a href="https://0-draft.github.io/ai-methods.sh/roots/#agile-manifesto" class="aim-node aim-node-root" data-node="agile-manifesto" data-root="1">
+
+<rect x="588.0146787384447" y="510" width="139.69999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="657.8646787384447" y="528.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">Agile Manifesto</text>
 </a>
 <a href="https://0-draft.github.io/ai-methods.sh/roots/#devops" class="aim-node aim-node-root" data-node="devops" data-root="1">
 
-<rect x="592.1356655511817" y="586" width="71.84" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
-<text x="628.0556655511816" y="604.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">DevOps</text>
+<rect x="743.7146787384447" y="510" width="71.84" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="779.6346787384447" y="528.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">DevOps</text>
+</a>
+<a href="https://0-draft.github.io/ai-methods.sh/roots/#retrieval-augmented-generation" class="aim-node aim-node-root" data-node="retrieval-augmented-generation" data-root="1">
+<title>Retrieval-augmented generation</title>
+<rect x="201.89" y="548" width="50.519999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="227.14999999999998" y="566.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">RAG</text>
+</a>
+<a href="https://0-draft.github.io/ai-methods.sh/roots/#knowledge-centered-success" class="aim-node aim-node-root" data-node="knowledge-centered-success" data-root="1">
+<title>Knowledge-Centered Success</title>
+<rect x="284.7766735089958" y="548" width="50.519999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="310.0366735089958" y="566.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">KCS</text>
+</a>
+<a href="https://0-draft.github.io/ai-methods.sh/roots/#design-by-contract" class="aim-node aim-node-root" data-node="design-by-contract" data-root="1">
+<title>Design by Contract</title>
+<rect x="406.43992510746364" y="548" width="49.22" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="431.04992510746365" y="566.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">DbC</text>
+</a>
+<a href="https://0-draft.github.io/ai-methods.sh/roots/#scrum" class="aim-node aim-node-root" data-node="scrum" data-root="1">
+
+<rect x="471.65992510746366" y="548" width="63" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="503.15992510746366" y="566.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">Scrum</text>
+</a>
+<a href="https://0-draft.github.io/ai-methods.sh/roots/#human-in-the-loop" class="aim-node aim-node-root" data-node="human-in-the-loop" data-root="1">
+<title>Human-in-the-loop</title>
+<rect x="550.6599251074637" y="548" width="59.36" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="580.3399251074636" y="566.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">HITL</text>
+</a>
+<a href="https://0-draft.github.io/ai-methods.sh/roots/#behavior-driven-development" class="aim-node aim-node-root" data-node="behavior-driven-development" data-root="1">
+<title>Behavior-driven development</title>
+<rect x="236.71222222222252" y="586" width="50.519999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="261.9722222222225" y="604.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">BDD</text>
+</a>
+<a href="https://0-draft.github.io/ai-methods.sh/roots/#domain-driven-design" class="aim-node aim-node-root" data-node="domain-driven-design" data-root="1">
+<title>Domain-driven design</title>
+<rect x="377.901712661051" y="586" width="50.519999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="403.161712661051" y="604.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">DDD</text>
+</a>
+<a href="https://0-draft.github.io/ai-methods.sh/roots/#test-driven-development" class="aim-node aim-node-root" data-node="test-driven-development" data-root="1">
+<title>Test-driven development</title>
+<rect x="444.4217126610405" y="586" width="50.519999999999996" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="469.6817126610405" y="604.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">TDD</text>
+</a>
+<a href="https://0-draft.github.io/ai-methods.sh/roots/#working-backwards" class="aim-node aim-node-root" data-node="working-backwards" data-root="1">
+<title>Working Backwards (PR/FAQ)</title>
+<rect x="510.94171266103524" y="586" width="68.2" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="545.0417126610353" y="604.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">PRFAQ</text>
+</a>
+<a href="https://0-draft.github.io/ai-methods.sh/roots/#extreme-programming" class="aim-node aim-node-root" data-node="extreme-programming" data-root="1">
+<title>Extreme programming</title>
+<rect x="595.1417126610353" y="586" width="41.68" height="28" fill="var(--paper)" stroke="var(--muted)" stroke-width="1"/>
+<text x="615.9817126610353" y="604.5" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="400">XP</text>
 </a>
 </g>
 <g font-size="12" fill="var(--muted)" class="aim-legend">
