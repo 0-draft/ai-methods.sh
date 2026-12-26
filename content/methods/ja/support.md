@@ -3,92 +3,62 @@ name: サポート
 aka:
   - サポートエンジニアリング
   - オンボーディング
-summary: 行き詰まった人を助け、原因を見つけて答え、得られた教訓をドキュメント、製品、プロセスに戻す仕事。確立した手法として KCS がある。エージェントとの分担の仕方は定まっていない。
+summary: 行き詰まった人の原因を調べて答え、ドキュメント、製品、プロセスのいずれかで原因を取り除く仕事。確立した手法は KCS。エージェントが担う部分の共通の手順は見つかっていない。
 driving:
-  initiation:
-    note: 行き詰まった人の質問から始まる
   decision:
-    note: 製品によって異なる。Intercom の Fin は顧客に直接答え、決められた場合に人間へ引き継ぐ。Microsoft のエージェントは解決済みの案件から記事の下書きを作り、人間が確認、編集、公開できる
-  gatesNote: この項目のために読んだ KCS のページには、エージェントが書いた回答を承認する段階の定めがない。規則は製品ごとに異なる
+    note: Intercom の Fin は顧客に直接答え、設定した場合に人間へ引き継ぐ。Microsoft のエージェントは解決済みの案件から記事の下書きを作り、人間の確認に回す
 artifacts:
-  note: KCS では、回答しながら書く記事がこれにあたる。この比較軸には該当する値がない
-lifecycle:
-  note: CNCF のモデルは、利用者のサポートをプラットフォームの運用に含めている。教訓は前のフェーズに戻す
-teamScale:
-  note: KCS のガイドは、主に顧客サポートと社内ヘルプデスクの経験に基づく。全社への導入を進めている会員もいると書いている
-autonomy:
-  note: 共通の尺度は見つかっていない。ここで挙げた 2 つの製品でも、記事の下書きから顧客への直接の回答まで幅がある
+  note: KCS では、回答しながら書く記事
 verification:
-  note: KCS では、記事を再利用する人がその内容も確認する。回答で問題が解決したかどうかを確かめる仕組みは、質問した本人の確認のほかに見つかっていない
+  note: KCS では、記事を再利用する人が内容も確認する
 origin:
   proposers: []
   org: 特定の提唱元なし。KCS は Consortium for Service Innovation が管理している
-  firstSeen:
-    note: サポートという仕事は、エージェントの利用よりはるかに古い。開始時期は調べていない
 maturity:
-  note: ガイドと認定制度を持つ KCS についての評価である。エージェントが担う部分は新しく、共通の手順は見つかっていない
+  note: KCS についての値。エージェントの利用は新しい
 novelty:
   newElements:
-    - エージェントが最初に答え、決められた場合に人間へ引き継ぐ
+    - エージェントが最初に答え、人間へ引き継ぐ
     - 案件の終了時に、エージェントが記事の下書きを作る
   rebundledFrom:
-    - KCS の検索、記録、根本原因の分析
+    - KCS
     - ドキュメントを優先するサポート
-    - enabling team と開発者リレーションズ
 relations:
-  - note: Agentic SRE はアラートから始まり、サポートは行き詰まった人から始まる。どちらも教訓を製品と手順に戻す
+  - note: Agentic SRE はアラートから、サポートは質問から始まる
 roots:
-  - how: Consortium は、AI の回答を支えるナレッジ管理の例として KCS を挙げている
-  - how: Intercom は、Fin が人間に入力を求める設定をこの言葉で呼んでいる
+  - how: 質問から製品の修正までの流れを扱う
 tryIt:
   minimal:
-    - 終了した質問を 10 件選び、答えがすでに書かれていたか、教訓をどこに反映したかを記録する
-    - ドキュメントと過去の質問への読み取り専用の権限をエージェントに与え、リンク付きの回答案を書かせる。送信は人間が行う
-    - 該当する記事がなかった質問については、エージェントに下書きを作らせ、回答した人が確認する
-    - 月に 1 回、最も使われた記事を選び、その原因を製品、ドキュメント、プロセスのいずれかで取り除く
+    - ドキュメントと過去の質問への読み取り専用の権限をエージェントに与える
+    - リンク付きの回答案を書かせ、送信は自分で行う
+    - 月に 1 回、最も使われた記事の原因を取り除く
 adoption: []
-events:
-  - label: Knowledge-Centered Service が Knowledge-Centered Success に改称。理由の 1 つに AI と自動化を挙げる
+events: []
 ---
 
 ## 概要
 
-行き詰まった人がいる。誰かが原因を調べて答え、次の人が同じことで困らないように何を変えるかを決める。プラットフォームチームやサポートエンジニアが日常的に行っている仕事である。作りたいものやアラートからではなく、人から始まる。
+質問を受け、原因を調べて答え、得られた教訓をドキュメント、製品、プロセスのいずれかに戻す。
 
 ## 新しい点と既存の実践の再構成
 
-**この仕事には、[KCS](https://library.serviceinnovation.org/KCS/Knowledge-Centered_Success_Practices_Guide) という確立した手法がある。** 顧客サポートのために作られたもので、ガイドは、知識を扱う仕事全般に使えるとしている。
+この流れは、エージェント以前からある [KCS](https://library.serviceinnovation.org/KCS/Knowledge-Centered_Success_Practices_Guide) が扱っている。答える人は既存の記事を探し、改善するか、新しく書く。[Evolve Loop](https://library.serviceinnovation.org/KCS/Knowledge-Centered_Success_Practices_Guide/301-Evolve_Loop) では、その記事をもとに製品、サービス、プロセス、方針を直す。
 
-| 段階 | KCS の内容 |
-| --- | --- |
-| 問題を理解する | 解決を試みる前に、質問者の言葉で記録する |
-| 既知の答えを探す | 早い段階から何度も検索し、数回絞り込んでも見つからなければ打ち切る |
-| 原因を突き止める | 手元の道具で診断し、解決できなければ他の人に相談するか、エスカレーションする |
-| 答えて記録する | 使った記事を改善する。なければ新しく作る |
-| 教訓を戻す | よく使われる記事を見つけ、製品、プロセス、方針の側で原因を取り除く |
+診断の方法は各チームに任されている ("[Leverage any existing problem solving processes in your organization!](https://library.serviceinnovation.org/KCS/Knowledge-Centered_Success_Practices_Guide/301-Evolve_Loop/Practice_6_Process_Integration/Technique_6.1)")。[GitLab のハンドブック](https://handbook.gitlab.com/handbook/support/workflows/how-to-respond-to-tickets/)に、その公開例がある。
 
-診断の方法そのものは、KCS では各組織に任されている ("Leverage any existing problem solving processes in your organization!")。この部分の公開例に GitLab のハンドブックがある。事実を集める段階と仮説を検証する段階を交互に進め、集めた事実はバグの再現手順にもなる。また、すべてのチケットの最後に、ドキュメント、issue、マージリクエスト、サポート範囲の説明のいずれかへのリンクを付けることを求めている。
+[開発者リレーションズ](https://dev-rel.org/about/mission)と[プラットフォームチーム](https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/)はサポートを仕事に含めている。Team Topologies には、ほかのチームに教える [enabling team](https://teamtopologies.com/key-concepts) がある。読んだページには、この流れの手順は書かれていない。
 
-ほかの分野もこの仕事に触れているが、手順は示していない。
+次の点を定めた、特定の製品によらない手順は見つからなかった。
 
-- 開発者リレーションズ: Developer Relations Foundation は、技術サポートを仕事の一部に挙げている
-- プラットフォームチーム: CNCF の成熟度モデルは、利用者のサポートと教育をプラットフォームの運用に含めている
-- オンボーディング: Team Topologies の enabling team は、別のチームが技能を身につけるのを助け、終わると離れる
+- エージェントが承認なしで送ってよい回答
+- 回答で解決したかを確認する人と、教訓の戻し先を決める人
 
-**確立していない**のは、この一連の作業をエージェントと分担する方法である。次の点を定めた、製品から独立した手順は見つからなかった。
-
-- エージェントが承認なしで送ってよい回答の範囲
-- 回答で問題が解決したことを確認する人
-- 教訓をドキュメント、製品、プロセスのどれに戻すかを決める人
-
-調査はウェブ検索によるもので、網羅的ではない。KCS の会員向け資料は読んでいない。試作段階の手順も見つからなかったため、リンクは載せていない。
+試作段階のものも見つからなかった。調べたのは公開されているウェブページだけである。
 
 ## 向いている場面・向いていない場面
 
-仕事の種類を指す言葉なので、場面で選ぶものではない。同じ質問が繰り返され、答えがチャットや個人の記憶にしかない場合は、KCS を使う。
-
-ほとんどの質問が初めてのものである場合、再利用できる記事が少ないため、KCS の効果は小さい。新しく入った人に技能を教える手法でもない。その場合は enabling team を参照する。
+KCS は、同じ質問が繰り返される場合に効果がある。新しく入った人に技能を教えるものではない。
 
 ## 試し方
 
-エージェントには下書きだけを任せ、送信は人間が行うところから始める。製品の例は 2 つある。Intercom の Fin は顧客に直接答え、設定した場合に人間へ引き継ぐ。Microsoft の Customer Knowledge Management Agent は、解決済みの案件から記事の下書きを作り、人間の確認に回す。どちらも例であり、手法ではない。
+この流れの一部を担う製品に、[Fin](https://www.intercom.com/help/en/articles/12396892-manage-fin-ai-agent-s-escalation-guidance-and-rules) と Microsoft の [Customer Knowledge Management Agent](https://learn.microsoft.com/en-us/dynamics365/customer-service/use/admin-km-agent-review) がある。

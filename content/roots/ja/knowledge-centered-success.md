@@ -12,8 +12,8 @@ firstSeen:
 
 ## 考え方
 
-2 つのループからなる。Solve Loop では、質問に答える人が既存の記事を探し、再利用または改善する。新しい記事は、該当するものがない場合だけ書く。Evolve Loop では、よく使われる記事を分析し、製品、プロセス、方針の側で原因を取り除く。
+Solve Loop では、質問に答える人が既存の記事を再利用または改善し、該当するものがない場合だけ新しく書く。Evolve Loop では、よく使われる記事から、製品やプロセスの直すべき点を見つける。
 
 ## AI 時代への継承
 
-Consortium は 2026 年 4 月に名称を変え、AI と自動化に合わせやすくするための変更だと説明している。同団体の記事は、Evolve Loop を "where we can start to look at managing AI Agents" とする発言を引用している。KCS v6 の認定は引き続き有効である。
+Consortium は、AI と自動化に合わせるため、2026 年 4 月に[名称を変えた](https://www.serviceinnovation.org/the-next-era-of-kcs/)。KCS v6 の認定は引き続き有効である。

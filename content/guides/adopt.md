@@ -46,7 +46,7 @@ Our advice. Take the last month of tickets and count them in five groups. The me
 | --- | --- | --- |
 | Development | Something to build | Most of them |
 | Requests | Someone asks for access, data or a setting | None |
-| Questions | Someone who is stuck | [Support](https://0-draft.github.io/ai-methods.sh/methods/support/), where KCS is the established method |
+| Questions | Someone who is stuck | [Support](https://0-draft.github.io/ai-methods.sh/methods/support/): KCS |
 | Incidents | An alert | [Agentic SRE](https://0-draft.github.io/ai-methods.sh/methods/agentic-sre/), a label with no procedure |
 | Changes | An upgrade, a patch or a migration | Development methods, when the change is code |
 

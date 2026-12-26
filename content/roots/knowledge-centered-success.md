@@ -34,8 +34,8 @@ updated: 2026-12-26
 
 ## The idea
 
-Two loops. In the Solve Loop, the person answering a question searches for an existing article, reuses or improves it, and writes a new one only when none exists. In the Evolve Loop, others look at which articles are used most and have the cause fixed in the product, a process or a policy.
+In the Solve Loop, the person answering reuses or improves an existing article and writes a new one only when none exists. In the Evolve Loop, the most used articles show what to fix in the product or a process.
 
 ## How it carried into the AI era
 
-The Consortium renamed the method in April 2026 and says the change is meant to fit AI and automation better. A quote in its post calls the Evolve Loop the place "where we can start to look at managing AI Agents". KCS v6 certifications remain valid.
+The Consortium [renamed the method](https://www.serviceinnovation.org/the-next-era-of-kcs/) in April 2026 to fit AI and automation better. KCS v6 certifications remain valid.

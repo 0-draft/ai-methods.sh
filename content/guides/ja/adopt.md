@@ -24,7 +24,7 @@ Benevity とカンリーの記事は v1.0.0 より前に書かれ、Dynata も v
 | --- | --- | --- |
 | 開発 | 作りたいもの | ほとんどの手法 |
 | 依頼 | 権限、データ、設定変更などの依頼 | なし |
-| 質問対応 | 行き詰まった人の質問 | [サポート](https://0-draft.github.io/ai-methods.sh/ja/methods/support/)。確立した手法に KCS がある |
+| 質問対応 | 行き詰まった人の質問 | [サポート](https://0-draft.github.io/ai-methods.sh/ja/methods/support/): KCS |
 | 障害対応 | アラート | [Agentic SRE](https://0-draft.github.io/ai-methods.sh/ja/methods/agentic-sre/)。手順を持たない呼び名 |
 | 変更作業 | アップグレード、パッチ、移行 | コードの変更であれば、開発の手法 |
 
