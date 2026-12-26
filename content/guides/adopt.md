@@ -40,16 +40,17 @@ All four began with a small group, and three of them say that group attended or 
 
 ## 1. List the work
 
-Our advice. Take the last month of tickets and count them in four groups. The methods on this site cover the first group well and the others poorly.
+Our advice. Take the last month of tickets and count them in five groups. The methods on this site cover the first group well and most of the others poorly.
 
 | Work | Starts from | Methods here |
 | --- | --- | --- |
 | Development | Something to build | Most of them |
 | Requests | Someone asks for access, data or a setting | None |
+| Questions | Someone who is stuck | [Support](https://0-draft.github.io/ai-methods.sh/methods/support/): KCS |
 | Incidents | An alert | [Agentic SRE](https://0-draft.github.io/ai-methods.sh/methods/agentic-sre/), a label with no procedure |
 | Changes | An upgrade, a patch or a migration | Development methods, when the change is code |
 
-If most of the month is requests and incidents, a development method covers little of it. ConnectiveRx does report "2-4x faster resolution for production support issues" with its AI tools, without saying how it was measured. Start with that work instead. Give the agent read-only access, let it collect the evidence and write a proposal, and have a person act. The [Agentic SRE page](https://0-draft.github.io/ai-methods.sh/methods/agentic-sre/) lists tools to try. The author of this site has also drafted [Bainbridge](https://github.com/kanywst/bainbridge), a method for this kind of work. No team has run it yet.
+If most of the month is requests and incidents, a development method covers little of it. ConnectiveRx does report "2-4x faster resolution for production support issues" with its AI tools, without saying how it was measured. Start with that work instead. Give the agent read-only access, let it collect the evidence and write a proposal, and have a person act. The [Agentic SRE page](https://0-draft.github.io/ai-methods.sh/methods/agentic-sre/) lists tools to try. The author of this site has also drafted [Bainbridge](https://github.com/kanywst/bainbridge), a method for this kind of work. No team has run it yet. The author's trial is on the [practice page](https://0-draft.github.io/ai-methods.sh/practice/).
 
 ## 2. Pick a method
 

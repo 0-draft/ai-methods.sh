@@ -2,7 +2,7 @@
 
 Who's driving? A sourced field guide to AI-driven development methods: spec-driven development, AI-DLC, BMAD, Superpowers, context engineering and the rest, compared on the same axes.
 
-[Site](https://0-draft.github.io/ai-methods.sh/) | [Methods](https://0-draft.github.io/ai-methods.sh/methods/) | [Compare](https://0-draft.github.io/ai-methods.sh/compare/) | [Radar](https://0-draft.github.io/ai-methods.sh/radar/) | [Adopt](https://0-draft.github.io/ai-methods.sh/adopt/) | [History](https://0-draft.github.io/ai-methods.sh/history/) | [Log (RSS)](https://0-draft.github.io/ai-methods.sh/log/rss.xml) | [日本語](README.ja.md)
+[Site](https://0-draft.github.io/ai-methods.sh/) | [Methods](https://0-draft.github.io/ai-methods.sh/methods/) | [Compare](https://0-draft.github.io/ai-methods.sh/compare/) | [Radar](https://0-draft.github.io/ai-methods.sh/radar/) | [Adopt](https://0-draft.github.io/ai-methods.sh/adopt/) | [Practice](https://0-draft.github.io/ai-methods.sh/practice/) | [History](https://0-draft.github.io/ai-methods.sh/history/) | [Log (RSS)](https://0-draft.github.io/ai-methods.sh/log/rss.xml) | [日本語](README.ja.md)
 
 [![Map of AI-driven development methods. Horizontal position shows who drives the work, from human on the left to AI on the right. Rows group umbrella terms, methodologies, practices and toolkits. Older ideas each method builds on sit at the bottom.](docs/map.svg)](https://0-draft.github.io/ai-methods.sh/)
 
@@ -23,6 +23,7 @@ New names for AI-assisted ways of building software show up every few weeks. Mos
 | [Agentic SDLC](https://0-draft.github.io/ai-methods.sh/methods/agentic-sdlc/) | Umbrella term | Not rated (umbrella term) | An umbrella term for a development lifecycle in which agents handle planning, implementation, testing, review, release and operations, while humans state the intent and oversee the results. | 1 |  |
 | [Agentic SRE](https://0-draft.github.io/ai-methods.sh/methods/agentic-sre/) | Umbrella term | Not rated (umbrella term) | An umbrella term for running production with agents that start from an alert, investigate it and propose or apply a mitigation, within limits set by humans. | 1 |  |
 | [AIDD](https://0-draft.github.io/ai-methods.sh/methods/aidd/) | Umbrella term | Not rated (umbrella term) | An umbrella term for making AI the main producer in development. There is no proposer and no standard definition, and its meaning ranges from "humans stay accountable" to "fully automated" depending on who uses it. | 0 |  |
+| [Support](https://0-draft.github.io/ai-methods.sh/methods/support/) | Umbrella term | Not rated (umbrella term) | Finding out why someone is stuck, answering, and fixing the cause in the docs, the product or a process. KCS is the established method. No shared procedure was found for the part agents do. | 0 |  |
 | [Verification](https://0-draft.github.io/ai-methods.sh/methods/verification/) | Umbrella term | Not rated (umbrella term) | Tests, conformance suites, evals and review used to check what an agent made. The techniques are established. No shared measure of "checked enough" was found. | 0 |  |
 
 Adopters counts reports from named organizations that adopted or restricted the method; the sources are on each method page. Stars as of 2026-12-23.
@@ -113,6 +114,7 @@ content/
   roots/      older ideas the methods build on (TDD, DDD, Working Backwards ...)
   history/    eras from before AI to now
   guides/     how to adopt a method in a team
+  trials/     methods used on real work: task, what happened, verdict
   glossary/   terms that get confused with each other
   log/        dated catch-up entries, also published as RSS
   data/       repo-stats.json, written by scripts/sync-repos.ts

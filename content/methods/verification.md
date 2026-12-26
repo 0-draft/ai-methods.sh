@@ -8,57 +8,57 @@ sources:
     url: https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8397.pdf
     title: "NISTIR 8397: Guidelines on Minimum Standards for Developer Verification of Software (2021)"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: wpt
     url: https://web-platform-tests.org/
     title: "web-platform-tests documentation"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: openid
     url: https://openid.net/certification/about-conformance-suite/
     title: "OpenID Foundation: About the conformance suite"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: compiler
     url: https://www.anthropic.com/research/building-c-compiler
     title: "Anthropic: Building a C compiler with a team of parallel Claudes"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: hypothesis
     url: https://hypothesis.readthedocs.io/en/latest/
     title: "Hypothesis documentation"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: evals
     url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
     title: "Anthropic: Demystifying evals for AI agents"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: metr
     url: https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/
     title: "METR: Many SWE-bench-Passing PRs Would Not Be Merged into Main (2026-03-10)"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: openai-swe
     url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
     title: "OpenAI: Why SWE-bench Verified no longer measures frontier coding capabilities (2026-02-23)"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: github
     url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
     title: "GitHub Docs: About protected branches"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: survey
     url: https://arxiv.org/abs/2612.11858
     title: "Wang et al.: Trustworthiness of Coding Agents: A Software Development Lifecycle-Oriented Survey (arXiv:2612.11858)"
     kind: secondary
-    checked: 2026-12-26
+    checked: 2026-12-27
   - id: faa
     url: https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentID/1032046
     title: "FAA AC 20-115D: Airborne Software Development Assurance Using ED-12( ) and DO-178( )"
     kind: primary
-    checked: 2026-12-26
+    checked: 2026-12-27
 driving:
   initiation:
     value: unknown
