@@ -1,12 +1,12 @@
 // Astro-side data access: English entries merged with their Japanese overlays.
 import { getCollection, render, type CollectionEntry } from 'astro:content';
-import type { Era, GlossaryEntry, Guide, LogEntry, Method, Root } from '../schema';
+import type { Era, GlossaryEntry, Guide, LogEntry, Method, Root, Trial } from '../schema';
 import { applyOverlay, type Lang } from '../schema/i18n';
 import stats from '../../content/data/repo-stats.json';
 import type { RepoStats } from '../schema/stats';
 
-type Base = 'methods' | 'roots' | 'history' | 'guides' | 'glossary' | 'log';
-type DataOf = { methods: Method; roots: Root; history: Era; guides: Guide; glossary: GlossaryEntry; log: LogEntry };
+type Base = 'methods' | 'roots' | 'history' | 'guides' | 'glossary' | 'log' | 'trials';
+type DataOf = { methods: Method; roots: Root; history: Era; guides: Guide; glossary: GlossaryEntry; log: LogEntry; trials: Trial };
 
 export interface Localized<T> {
   id: string;
@@ -57,6 +57,8 @@ export const getGuides = (lang: Lang) => localized('guides', lang);
 export const getGlossary = (lang: Lang) =>
   localized('glossary', lang).then((xs) => xs.sort((a, b) => a.data.term.localeCompare(b.data.term)));
 export const getLog = (lang: Lang) => localized('log', lang).then((xs) => xs.sort((a, b) => b.data.date.localeCompare(a.data.date)));
+export const getTrials = (lang: Lang) =>
+  localized('trials', lang).then((xs) => xs.sort((a, b) => b.data.started.localeCompare(a.data.started) || a.id.localeCompare(b.id)));
 
 /* ---------- repo stats ---------- */
 

@@ -19,6 +19,7 @@ Everything the site shows comes from Markdown files in `content/`. Each collecti
 | Adoption guide | `content/guides/` | `templates/guide.md` | `adopt.md`, the only one |
 | Glossary | `content/glossary/` | `templates/glossary.md` | `<id>.md` |
 | Catch-up log | `content/log/` | `templates/log.md` | `YYYY-MM-DD-<slug>.md` |
+| Trials | `content/trials/` | `templates/trial.md` | `YYYY-MM-DD-<slug>.md`, the start date |
 
 ### Sources
 
@@ -36,13 +37,23 @@ Everything the site shows comes from Markdown files in `content/`. Each collecti
 - Put numbers in `outcome` only as the source states them, in quotes, and say when the source gives no baseline.
 - Bans, restrictions and public incidents go in with `stance: restricted`.
 
+### Trials
+
+Copy `templates/trial.md` and fill in the fields. There is no body text.
+
+- Only real tasks.
+- `status` is `trial` for recurring work, `in-progress` for a single task, and `finished` once there is a verdict. Only `finished` has `ended` and `verdict`.
+- The verdict note names what in the task led to it.
+- `prototype: true` marks a method that is one author's draft.
+- `sources` holds the evidence. Leave out private links.
+
 ### Rings
 
 A ring change is a new row in `radar.history` with the date, the new ring, the movement (`in` or `out`) and a reason. The last row must match `radar.ring`. [docs/radar.md](docs/radar.md) describes when rings move.
 
 ### Japanese overlay
 
-English is the source of truth. The Japanese file at `content/<collection>/ja/<id>.md` holds only translated strings (`name`, `summary`, `note`, `what`, `rationale`, `how`, `label`, `minimal` and the like) and the Japanese body. Lists must have the same order and length as in the English file. Values, sources and dates are never repeated there. If you cannot write Japanese, say so in the pull request and someone will add it; CI will fail until then.
+English is the source of truth. The Japanese file at `content/<collection>/ja/<id>.md` holds only translated strings (`name`, `summary`, `task`, `now`, `note`, `what`, `rationale`, `how`, `label`, `minimal` and the like) and the Japanese body. Lists must have the same order and length as in the English file. Values, sources and dates are never repeated there. If you cannot write Japanese, say so in the pull request and someone will add it; CI will fail until then.
 
 ### Writing
 

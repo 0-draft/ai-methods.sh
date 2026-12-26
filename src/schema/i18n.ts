@@ -31,6 +31,11 @@ export const TRANSLATABLE = new Set([
   'difference',
   'org',
   'proposers',
+  'task',
+  'timeSpent',
+  'now',
+  'worked',
+  'heavy',
 ]);
 
 /** subtrees that are never translated (source titles stay in their original language) */
