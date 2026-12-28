@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-23T18:28:37.807Z",
+  "generatedAt": "2026-12-28T06:26:17.323Z",
   "repos": {
     "awslabs/aidlc-workflows": {
-      "stars": 6949,
-      "forks": 1239,
-      "openIssues": 432,
-      "pushedAt": "2026-12-23T05:04:11Z",
+      "stars": 7546,
+      "forks": 1313,
+      "openIssues": 456,
+      "pushedAt": "2026-12-28T02:19:15Z",
       "createdAt": "2025-11-13T22:05:08Z",
       "archived": false,
       "license": "MIT-0",
@@ -25,14 +25,18 @@
         {
           "date": "2026-12-23",
           "stars": 6949
+        },
+        {
+          "date": "2026-12-28",
+          "stars": 7546
         }
       ]
     },
     "bmad-code-org/BMAD-METHOD": {
-      "stars": 57255,
-      "forks": 6299,
-      "openIssues": 36,
-      "pushedAt": "2026-12-23T16:57:48Z",
+      "stars": 57445,
+      "forks": 6297,
+      "openIssues": 22,
+      "pushedAt": "2026-12-28T05:46:37Z",
       "createdAt": "2025-04-13T14:54:25Z",
       "archived": false,
       "license": "NOASSERTION",
@@ -52,14 +56,18 @@
         {
           "date": "2026-12-23",
           "stars": 57255
+        },
+        {
+          "date": "2026-12-28",
+          "stars": 57445
         }
       ]
     },
     "github/spec-kit": {
-      "stars": 156676,
-      "forks": 14045,
-      "openIssues": 235,
-      "pushedAt": "2026-12-22T16:27:22Z",
+      "stars": 157303,
+      "forks": 14094,
+      "openIssues": 254,
+      "pushedAt": "2026-12-24T21:53:14Z",
       "createdAt": "2025-08-21T22:54:31Z",
       "archived": false,
       "license": "MIT",
@@ -79,14 +87,18 @@
         {
           "date": "2026-12-23",
           "stars": 156676
+        },
+        {
+          "date": "2026-12-28",
+          "stars": 157303
         }
       ]
     },
     "obra/superpowers": {
-      "stars": 342800,
-      "forks": 30354,
-      "openIssues": 248,
-      "pushedAt": "2026-12-18T17:52:18Z",
+      "stars": 344650,
+      "forks": 30553,
+      "openIssues": 255,
+      "pushedAt": "2026-12-25T21:18:50Z",
       "createdAt": "2025-10-09T19:45:18Z",
       "archived": false,
       "license": "MIT",
@@ -106,6 +118,10 @@
         {
           "date": "2026-12-23",
           "stars": 342800
+        },
+        {
+          "date": "2026-12-28",
+          "stars": 344650
         }
       ]
     }
