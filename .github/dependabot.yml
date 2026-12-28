@@ -11,6 +11,10 @@ updates:
       - dependency-name: typescript
         update-types: [version-update:semver-major]
     groups:
+      # Patch updates merge by themselves, so they get their own pull request.
+      patch:
+        patterns: ["*"]
+        update-types: [patch]
       astro:
         patterns: ['astro', '@astrojs/*']
       tailwind:
