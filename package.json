@@ -22,7 +22,7 @@
     "@fontsource/biz-udgothic": "^5.3.1",
     "@fontsource/biz-udpgothic": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "tailwindcss": "^4.3.5",
     "yaml": "^2.9.1"
   },
