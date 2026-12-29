@@ -5,6 +5,7 @@ How this repository is run. The steps for adding or fixing an entry are in [CONT
 | File | What it covers |
 | --- | --- |
 | [style.md](style.md) | Writing style for English and Japanese text. |
+| [axes.md](axes.md) | What each axis records and how the data is stored. [日本語](axes.ja.md) |
 | [design.md](design.md) | How the site looks and what each mark means. |
 | [radar.md](radar.md) | What each ring means and how a ring change is recorded. |
 | [weekly.md](weekly.md) | Working through the weekly catch-up issue. |
