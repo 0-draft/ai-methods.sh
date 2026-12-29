@@ -81,6 +81,11 @@ events:
     src: [aidlc-rel]
     methods: [ai-dlc]
     roots: []
+  - date: "2026-10"
+    label: "Thoughtworks authors write the values and principles of Hyper-Agentic Engineering"
+    src: [hyper]
+    methods: [hyper-agentic-engineering]
+    roots: [architecture-decision-records]
   - date: "2026-11-29"
     label: "BMAD v7.0.0, rebuilt on Agent Skills"
     src: [bmad7]
@@ -186,7 +191,12 @@ sources:
     title: "BMAD-METHOD releases"
     kind: primary
     checked: 2026-12-26
-updated: 2026-12-26
+  - id: hyper
+    url: https://hyperagentic.org/
+    title: "Hyper-Agentic Engineering"
+    kind: primary
+    checked: 2026-12-29
+updated: 2026-12-29
 ---
 ## What happened
 
