@@ -19,6 +19,7 @@ AI を使った開発の方法には、数週間ごとに新しい名前が付�
 | [Superpowers](https://0-draft.github.io/ai-methods.sh/ja/methods/superpowers/) | ツールキット | Trial | コーディングエージェントに「設計 → 計画 → TDD での実装 → レビュー」の手順を skill として強制するプラグイン。人間は設計・計画・マージで承認する。 | 0 | [345k](https://github.com/obra/superpowers) |
 | [AI-DLC](https://0-draft.github.io/ai-methods.sh/ja/methods/ai-dlc/) | 方法論 | Assess | AWS が定義した開発ライフサイクル。AI が計画を提案して質問し、人間が各ステージの終わりで承認する。 | 6 | [7.5k](https://github.com/awslabs/aidlc-workflows) |
 | [BMAD Method](https://0-draft.github.io/ai-methods.sh/ja/methods/bmad-method/) | 方法論 | Assess | アナリスト・PM・アーキテクト・開発者などの役割を AI のペルソナに割り当て、アジャイルのチームのように企画から実装までを進めるフレームワーク。 | 4 | [57k](https://github.com/bmad-code-org/BMAD-METHOD) |
+| [Hyper-Agentic Engineering](https://0-draft.github.io/ai-methods.sh/ja/methods/hyper-agentic-engineering/) | 方法論 | Assess | コード・テスト・インフラはすべてエージェントが書く。人間は目標を決めて結果を判断し、出力を直す代わりに、エージェントを取り巻く検査とコンテキストを改善する。 | 0 |  |
 | [Vibe Coding](https://0-draft.github.io/ai-methods.sh/ja/methods/vibe-coding/) | 実践 | Hold | 生成されたコードを読まずにすべて受け入れ、動作の有無だけを確認しながら AI との対話で開発する方法。Karpathy が 2025 年 2 月に名付けた。 | 6 |  |
 | [Agentic SDLC](https://0-draft.github.io/ai-methods.sh/ja/methods/agentic-sdlc/) | 傘概念 | 対象外 (傘概念) | 計画・実装・テスト・レビュー・リリース・運用の各段階をエージェントが担い、人間は意図を示して結果を監督する、という開発ライフサイクルの総称。 | 1 |  |
 | [Agentic SRE](https://0-draft.github.io/ai-methods.sh/ja/methods/agentic-sre/) | 傘概念 | 対象外 (傘概念) | アラートを起点にエージェントが調査し、人間が決めた範囲の中で緩和策の提案や実行まで行う、本番運用の進め方の総称。 | 1 |  |

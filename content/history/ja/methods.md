@@ -17,6 +17,7 @@ events:
   - label: "AWS DevOps Agent が GA"
   - label: "Google SRE が運用の自律レベルを 5 段階で説明 (時期は Rootly の記事による)"
   - label: "AI-DLC v1.0.0"
+  - label: "Thoughtworks の著者らが Hyper-Agentic Engineering の values と principles を書く"
   - label: "BMAD v7.0.0。Agent Skills を土台に作り直される"
   - label: "AWS DevOps Agent が AWS Ops Agent に改称"
   - label: "AI-DLC v2.12.0。5 フェーズ、33 ステージ"
