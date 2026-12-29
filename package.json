@@ -19,7 +19,7 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource/biz-udgothic": "^5.3.1",
+    "@fontsource/biz-udgothic": "^6.0.0",
     "@fontsource/biz-udpgothic": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
