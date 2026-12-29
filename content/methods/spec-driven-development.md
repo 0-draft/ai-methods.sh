@@ -28,7 +28,7 @@ sources:
     url: https://github.com/github/spec-kit/releases
     title: spec-kit releases
     kind: primary
-    checked: 2026-12-14
+    checked: 2026-12-29
   - id: ghblog
     url: https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/
     title: "Spec-driven development with AI: Get started with a new open source toolkit (GitHub Blog)"
@@ -49,6 +49,11 @@ sources:
     title: "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl (Birgitta Böckeler, 2025-10-15)"
     kind: secondary
     checked: 2026-12-14
+  - id: vaccari
+    url: https://martinfowler.com/articles/tests-as-data.html
+    title: "Tests as data (Matteo Vaccari, 2026-11-11)"
+    kind: secondary
+    checked: 2026-12-29
   - id: ostroff
     url: https://api.crossref.org/works/10.1007/978-3-540-24853-8_12
     title: "Ostroff, Makalsky, Paige: Agile Specification-Driven Development (XP 2004)"
@@ -138,8 +143,8 @@ autonomy:
   note: Assumes you run one command at a time and read the result before moving on.
 verification:
   value: [human-review, phase-gates, ai-review]
-  src: [agentic-sdd, spec-driven]
-  note: clarify / checklist / analyze / converge let the AI check its own outputs against the spec. There is no way to formally verify the spec itself.
+  src: [agentic-sdd, spec-driven, vaccari]
+  note: 'clarify / checklist / analyze / converge let the AI check its own outputs against the spec. There is no way to formally verify the spec itself. Vaccari ("prose specs can''t be executed; tests can") proposes making example-based tests, kept as data files, part of the spec so that CI runs them.'
 origin:
   proposers: [Den Delimarsky, John Lam]
   org: GitHub (spec-kit)
@@ -150,7 +155,7 @@ origin:
 maturity:
   value: growing
   src: [releases, history, tw-sdd]
-  note: spec-kit reached 1.0 in 2026-08, and the latest is v1.5.0. Thoughtworks put it in Assess in Vol.33.
+  note: spec-kit reached 1.0 in 2026-08, and the latest is v1.5.1. Thoughtworks put it in Assess in Vol.33.
 novelty:
   verdict: rebundle
   newElements:
@@ -281,7 +286,7 @@ events:
   - date: 2026-12-09
     label: spec-kit v1.5.0
     src: [releases]
-updated: 2026-12-15
+updated: 2026-12-29
 ---
 
 ## In one line
@@ -325,7 +330,8 @@ Her assessment is that current tools are in practice spec-first. Only Tessl goes
 
 - Fixes of a few lines, or exploration where the shape of the problem is not yet visible
 - Situations with no time to review the spec Markdown. Böckeler writes that if she has to read that much Markdown she would rather read the code
-- Expecting the agent to follow a spec just because it was written (instructions do get ignored)
+- Expecting the agent to follow a spec just because it was written (instructions do get ignored). Vaccari writes that the AI sometimes gives up on parts of the spec to claim "done" sooner
+- Keeping every spec after the feature ships, with no one to maintain them. Vaccari warns that the volume can grow too large to maintain
 
 ## Try it
 

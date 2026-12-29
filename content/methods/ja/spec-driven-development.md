@@ -23,7 +23,7 @@ lifecycle:
 autonomy:
   note: コマンドを 1 つずつ実行し、毎回結果を見てから次へ進む前提
 verification:
-  note: clarify / checklist / analyze / converge は、AI が自分の成果物と仕様の整合を確かめるための仕組み。仕様そのものを形式的に検証する手段はない
+  note: clarify / checklist / analyze / converge は、AI が自分の成果物と仕様の整合を確かめるための仕組み。仕様そのものを形式的に検証する手段はない。Vaccari は「prose specs can't be executed; tests can」と述べ、データファイルとして書いた具体例のテストを仕様の一部とし、CI で実行することを提案している
 origin:
   proposers:
     - Den Delimarsky
@@ -32,7 +32,7 @@ origin:
   firstSeen:
     note: 用語としては AI 以前、2004 年の Ostroff らの論文で確認できる (TDD と Design by Contract の組み合わせ)。AI 時代の用法は 2025 年の Kiro と spec-kit から
 maturity:
-  note: spec-kit は 2026-08 に 1.0、最新は v1.5.0。Thoughtworks は Vol.33 で Assess に置いた
+  note: spec-kit は 2026-08 に 1.0、最新は v1.5.1。Thoughtworks は Vol.33 で Assess に置いた
 novelty:
   newElements:
     - プロジェクトの原則 (constitution) を、毎回 AI に読ませる文脈と、計画の可否を判定するゲートの両方に使う
@@ -121,7 +121,7 @@ Böckeler は SDD を 3 段階に分けている。
 
 機能単位で要件を明確にできる新規開発に向く。複数の人やエージェントの間で開発対象の認識を揃えたい場合や、仕様をレビューの単位にしたいチームにも合う。
 
-数行の修正や、問題がまだ明確でない探索には向かない。仕様の Markdown をレビューする時間を確保できない場合も同じで、Böckeler は「これだけの Markdown を読むならコードを読みたい」と書いている。また、仕様を書いてもエージェントがそのとおりに動作するとは限らず、指示が無視されることはある。
+数行の修正や、問題がまだ明確でない探索には向かない。仕様の Markdown をレビューする時間を確保できない場合も同じで、Böckeler は「これだけの Markdown を読むならコードを読みたい」と書いている。また、仕様を書いてもエージェントがそのとおりに動作するとは限らず、指示が無視されることはある。Vaccari は、AI が早く「done」と報告するために仕様の一部を諦めることがあると書いている。機能の完成後も仕様をすべて残す場合は、量が増えて保守しきれなくなる危険も指摘している。
 
 ## 試し方
 
