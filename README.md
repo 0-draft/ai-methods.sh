@@ -1,3 +1,5 @@
+<img src="assets/logo.png" alt="A sea otter on its back holding a red pocket knife with its tools fanned out" width="150" align="right">
+
 # AI Methods
 
 A guide to AI-driven development methods such as spec-driven development, AI-DLC, BMAD and Superpowers, compared on the same axes. Every value has a source and the date it was checked.

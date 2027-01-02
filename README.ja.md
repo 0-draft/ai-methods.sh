@@ -1,3 +1,5 @@
+<img src="assets/logo.png" alt="いろいろな刃を開いた赤い十徳ナイフを持つラッコ" width="150" align="right">
+
 # AI Methods
 
 仕様駆動開発、AI-DLC、BMAD、Superpowers など、AI 駆動開発の手法を同じ軸で比較するガイド。すべての値に出典と確認日を付けている。
